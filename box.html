@@ -316,7 +316,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={};
+var hayC={},APPV="12";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -737,6 +737,7 @@ function renderSet(){
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:#F2C14E"></i>국도·주요 도로</div><div class="lg"><i style="background:#C9CED6"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
   h+='<div class="h2">도구</div><div class="cardw"><button class="act" data-act="addmode"><span><b>박스 직접 추가</b><small>빠진 박스를 지도에서 눌러 내 지도에 올려요</small></span></button><button class="act" data-act="rnd"><span><b>안 가본 박스 뽑기</b><small>안 가본 박스 중 하나를 무작위로 골라요</small></span></button></div>';
   h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
+  h+='<p class="small">앱 버전 '+APPV+'</p>';
   h+='<div class="h2">목록 안내</div><div class="cardp">'+CFG.guide+'</div>';
   document.getElementById("sbody").innerHTML=h;
 }
@@ -954,7 +955,10 @@ document.addEventListener("keydown",function(e){
   if(!document.getElementById("chips").hidden){openRegs(false);document.getElementById("regb").focus();return;}
   if(pbox)closePlace();else if(sheet.classList.contains("show"))closeSheet();
 });
-try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});}catch(_){}
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(function(g){
+  /* 앱을 닫지 않고 다시 꺼내 봐도 새 버전을 확인 (글을 쓰거나 박스를 보는 중에는 안 함) */
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&!pbox&&!sheet.classList.contains("show")&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))g.update().catch(function(){});});
+}).catch(function(){});}catch(_){}
 /* ---------- 지도 안에 들어 있는 길·철도·강·시가지 (인터넷 없이 보임) ---------- */
 var DETP=null,detReq=0;
 function decDet(arrs,close){

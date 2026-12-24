@@ -1,12 +1,19 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v11";
+var V="dropin-v12";
 var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","dong.js","kr-detail.js","manifest.webmanifest",
   "icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 self.addEventListener("install",function(e){
-  e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){});}));}).then(function(){return self.skipWaiting();}));
+  e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(new Request(u,{cache:"reload"})).catch(function(){});}));}).then(function(){return self.skipWaiting();}));
 });
+/* 새 버전이 준비되면 예전 저장본을 지우고, 열려 있는 화면을 바로 새 버전으로 바꿈 */
 self.addEventListener("activate",function(e){
-  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));
+  e.waitUntil(caches.keys().then(function(ks){
+    var old=ks.filter(function(k){return k!==V&&/^dropin-/.test(k);});
+    return Promise.all(old.map(function(k){return caches.delete(k);})).then(function(){return self.clients.claim();}).then(function(){
+      if(!old.length)return;
+      return self.clients.matchAll({type:"window"}).then(function(cs){cs.forEach(function(c){if(c.navigate)c.navigate(c.url).catch(function(){});});});
+    });
+  }));
 });
 self.addEventListener("fetch",function(e){
   var r=e.request;if(r.method!=="GET")return;
@@ -18,9 +25,8 @@ self.addEventListener("fetch",function(e){
       return m||f;});}));
     return;
   }
-  /* 앱 파일: 저장본 먼저, 뒤에서 새 버전 받아 두기 */
-  e.respondWith(caches.match(r,{ignoreSearch:true}).then(function(m){
-    var f=fetch(r).then(function(res){if(res&&res.ok)caches.open(V).then(function(c){c.put(r,res.clone());});return res;}).catch(function(){return m;});
-    return m||f;
-  }));
+  /* 앱 파일: 이 버전의 저장본을 쓰고, 없을 때만 인터넷에서 받음 (버전이 섞이지 않게) */
+  e.respondWith(caches.open(V).then(function(c){return c.match(r,{ignoreSearch:true}).then(function(m){
+    return m||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res;});
+  });}));
 });

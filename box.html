@@ -70,7 +70,7 @@ body.placeon #tabs{display:none}
 #ctls button{width:36px;height:38px}#ctls button+button{border-top:1px solid var(--line)}
 .banner{position:absolute;left:16px;right:72px;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:7;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;box-shadow:var(--sh)}
 .banner button{border:1px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:4px 10px;font-size:12px}
-#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 44px);transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--sh)}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:calc(var(--nav) + 44px);transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--sh)}
 body.placeon #toast{bottom:120px}
 body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 122px)}
 /* 지도 핀 */
@@ -180,7 +180,7 @@ body.picking .pills,body.picking #ctlt,body.picking #ov .cl,body.picking #ov .pi
 .x{flex:none;border:0;background:#F1F4F9;border-radius:50%;width:36px;height:36px;font-size:15px;line-height:1}
 .pk-c{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .ch{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);background:#F1F4F9;border-radius:10px;padding:5px 9px}
-.ch.b{color:var(--acc);background:var(--accs)}.ch.g{color:var(--grn);background:var(--grns)}.ch.w{color:var(--wish);background:var(--wishs)}.ch.u{color:var(--wish);background:var(--wishs)}
+.ch.b{color:var(--acc);background:var(--accs)}.ch.g{color:var(--grn);background:var(--grns)}.ch.w{color:var(--wish);background:var(--wishs)}.ch.q{color:#B45309;background:#FEF3C7}.ch.u{color:var(--wish);background:var(--wishs)}
 .pk-b{display:flex;gap:10px;margin-top:14px;align-items:center}
 .bt{height:52px;border-radius:16px;border:0;font-size:16px;font-weight:700;padding:0 16px}
 .bt.pri{flex:1;background:var(--acc);color:#fff}
@@ -385,8 +385,8 @@ function oldToNew(x,y){
   var lon=(X*b[1]-a[1]*Y)/D,lat=(a[0]*Y-b[0]*X)/D;return prj(lon,lat);
 }
 
-/* 박스 목록: 이름 | 시도 | 동네 | 주소 | 지부 등록 햇수(0=미표기) | 공식 페이지 경로 | 지도 x,y */
-var boxes=BOXES.map(function(r,i){return {id:"b"+i,n:r[0],sd:r[1],d:r[2],a:r[3],y:r[4],u:r[5],x:r[6],y2:r[7],m:r[8]};});
+/* 박스 목록: 이름 | 시도 | 동네 | 주소 | 지부 등록 햇수(0=미표기) | 공식 페이지 경로 | 지도 x,y | 시군구 번호 | 표시(1 공식 명단에 없음, 2 영업 확인 필요, 4 대략 위치) */
+var boxes=BOXES.map(function(r,i){return {id:"b"+i,n:r[0],sd:r[1],d:r[2],a:r[3],y:r[4],u:r[5],x:r[6],y2:r[7],m:r[8],f:r[9]||0};});
 
 /* ---------- 저장 ---------- */
 function ld(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
@@ -415,11 +415,11 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="30";
+var hayC={},APPV="31";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
-  var p=[b.n],own=typeof KONAMES!=="undefined"&&!b.cu&&KONAMES[b.n];
+  var p=[b.n],own=typeof KONAMES!=="undefined"&&!b.cu&&KONAMES[b.id.slice(1)];
   if(own)own.split(",").forEach(function(k){p.push("크로스핏"+k+"크로스핏");});
   return hayC[key]=p.map(squash).join("|");
 }
@@ -603,8 +603,9 @@ function fitBox(minx,miny,maxx,maxy,pad,oy){
 }
 
 /* ---------- 핀·이름 ---------- */
+function clSize(n){return Math.round(32+Math.min(16,Math.sqrt(n)*3.4));}
 function cluster(list){
-  var R=z>5?26:(z>2.5?30:36),pts=list.map(function(b){return {b:b,sx:b.x*z+tx,sy:b.y2*z+ty,used:false};});
+  var R=z>5?26:(z>2.5?30:36),pts=list.map(function(b){return {b:b,sx:b.x*z+tx,sy:b.y2*z+ty,used:false};}).filter(function(p){return p.sx>-160&&p.sy>-160&&p.sx<vw+160&&p.sy<vh+160;});   /* 화면 밖은 계산하지 않음 */
   var out=[];
   pts.forEach(function(p){
     if(p.used)return;p.used=true;var m=[p];
@@ -612,6 +613,15 @@ function cluster(list){
     var sx=0,sy=0;m.forEach(function(q){sx+=q.sx;sy+=q.sy;});
     out.push({m:m.map(function(q){return q.b;}),sx:sx/m.length,sy:sy/m.length});
   });
+  /* 숫자 동그라미끼리 겹치면 하나로 합침 */
+  for(var again=true;again;){again=false;
+    for(var i=0;i<out.length;i++)for(var j=i+1;j<out.length;j++){
+      var p=out[i],q=out[j],dx=p.sx-q.sx,dy=p.sy-q.sy;if(dx>48||dx<-48||dy>48||dy<-48)continue;
+      var n=p.m.length,k=q.m.length;
+      if(Math.hypot(dx,dy)<(clSize(n)+clSize(k))/2*.92){
+        out.splice(j,1);p=out[i]={m:n>=k?p.m.concat(q.m):q.m.concat(p.m),sx:(p.sx*n+q.sx*k)/(n+k),sy:(p.sy*n+q.sy*k)/(n+k)};again=true;j=i;}
+    }
+  }
   return out;
 }
 function hit(a,b){return !(a[0]+a[2]<=b[0]||b[0]+b[2]<=a[0]||a[1]+a[3]<=b[1]||b[1]+b[3]<=a[1]);}
@@ -626,7 +636,7 @@ function paint(){
       h+='<div class="pin'+(s==="v"?' v':s==="w"?' w':'')+(b.cu?' c':'')+(sy?' sel':'')+'" data-k="p'+i+'" style="--pc:'+pmark(b.n)[1]+';'+T+'" title="'+esc(b.n)+'">'+(s==="w"?'★':pmark(b.n)[0])+'</div>';
       occ.push([c.sx-14,c.sy-14,28,28]);singles.push({b:b,x:c.sx,y:c.sy,s:s});
     }else{
-      var n=c.m.length,sz=Math.round(32+Math.min(16,Math.sqrt(n)*3.4)),vn=c.m.filter(function(b){return st(b.id)==="v";}).length;
+      var n=c.m.length,sz=clSize(n),vn=c.m.filter(function(b){return st(b.id)==="v";}).length;
       h+='<div class="cl" data-k="c'+i+'" style="--p:'+Math.round(vn/n*100)+'%;width:'+sz+'px;height:'+sz+'px;margin:-'+sz/2+'px 0 0 -'+sz/2+'px;font-size:'+(sz>42?15:13)+'px;'+T+'"><b>'+n+'</b></div>';
       occ.push([c.sx-sz/2,c.sy-sz/2,sz,sz]);
     }
@@ -679,9 +689,9 @@ var CFG={
  areaStat:function(a){var mv={},mt={};a.forEach(function(b){if(b.m==null)return;mt[b.m]=1;if(st(b.id)==="v")mv[b.m]=1;});return [Object.keys(mv).length,Object.keys(mt).length,"정복한 동네"];},
  zsel:function(){return 5;},
  ll:function(b){return [PRJ.B0-b.y2/PRJ.K,b.x/(PRJ.C*PRJ.K)+PRJ.L0];},
- posNote:"핀 위치는 동네(시·군·구) 기준이라 실제 건물과 조금 달라요. 정확한 위치는 길찾기로 확인하세요. 별점과 메모는 이 휴대폰에만 저장되는 내 기록이에요.",
+ posNote:"핀 위치는 주소로 찾은 자리라 실제 건물과 조금 다를 수 있어요. 가기 전에 길찾기로 확인하세요. 별점과 메모는 이 휴대폰에만 저장되는 내 기록이에요.",
  delCustom:function(id){custom=custom.filter(function(c){return c.id!==id;});delete rec[id];sv("cfdi3:custom",custom);saveRec();},
- guide:'<p class="small" style="margin-top:0">crossfit.com의 박스 페이지에서 하나씩 확인한 '+boxes.length+'곳이에요. 공식 전체 목록은 자동으로 가져올 수 없어서 빠진 박스가 있을 수 있어요. 문을 닫은 곳이 남아 있을 수도 있고요.</p><p class="small">행정구역 경계는 통계청 2018년 기준이에요. 지도의 빈 곳을 누르면 그 동네 이름과 박스 수가 나와요. 다녀온 동네는 초록색으로 칠해져요.</p><p class="small">빠진 박스는 “박스 직접 추가”로 올릴 수 있어요.</p>'
+ guide:'<p class="small" style="margin-top:0">공식 등록 박스와 직접 모은 목록을 합친 '+boxes.length+'곳이에요. 복싱·헬스·PT 등을 함께 하는 곳은 뺐어요. 문을 닫은 곳이 남아 있을 수 있으니 “영업 확인 필요” 표시가 있으면 먼저 확인하세요. 위치는 Overture Maps와 OpenStreetMap 공개 자료로 찾았어요.</p><p class="small">행정구역 경계는 통계청 2018년 기준이에요. 지도의 빈 곳을 누르면 그 동네 이름과 박스 수가 나와요. 다녀온 동네는 초록색으로 칠해져요.</p><p class="small">빠진 박스는 “박스 직접 추가”로 올릴 수 있어요.</p>'
 };
 var tab="map",lflt="all",lq="",lshow=120,pbox=null;
 function mono(b,sz){var m=pmark(b.n);return '<span class="mk'+(st(b.id)==="v"?' on':'')+'" style="--pc:'+m[1]+';width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.4)+'px">'+m[0]+'</span>';}
@@ -699,13 +709,14 @@ var IC={
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>'
 };
 function fp(p){return p>=10?String(Math.round(p)):p>=1?p.toFixed(1):p>0?p.toFixed(2):"0";}
+function kind(b,full){return b.cu?'<i class="ch u">직접 추가</i>':(b.f&1?'<i class="ch">공식 명단에 없음</i>':'<i class="ch b">'+(full?'크로스핏 ':'')+'공식 등록</i>')+(b.f&2?'<i class="ch q">영업 확인 필요</i>':'')+(b.f&4?'<i class="ch">대략 위치</i>':'');}
 function link(b){var o=CFG.official(b);return o;}
 
 /* 지도 아래 미리보기 */
 function peek(b,keep){
   var s=st(b.id),r=rec[b.id]||{};
   var h='<div class="pk-h">'+mono(b,48)+'<div class="pk-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(b.a?' · '+esc(b.a):'')+'</span></div><button class="x" data-act="close" aria-label="닫기">✕</button></div>';
-  h+='<div class="pk-c">'+(b.cu?'<i class="ch u">직접 추가</i>':'<i class="ch b">공식 등록</i>')+(b.y?'<i class="ch">'+esc(CFG.yrsText(b))+'</i>':'')+(s==="v"?'<i class="ch g">다녀왔어요'+(r.r?' · ★'+r.r:'')+'</i>':s==="w"?'<i class="ch w">가고싶어요</i>':'')+'</div>';
+  h+='<div class="pk-c">'+kind(b)+(b.y?'<i class="ch">'+esc(CFG.yrsText(b))+'</i>':'')+(s==="v"?'<i class="ch g">다녀왔어요'+(r.r?' · ★'+r.r:'')+'</i>':s==="w"?'<i class="ch w">가고싶어요</i>':'')+'</div>';
   h+='<div class="pk-b"><button class="bt ghost'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">★</button>';
   h+='<button class="bt pri'+(s==="v"?' done':'')+'" data-act="st" data-v="'+(s==="v"?'n':'v')+'" data-id="'+b.id+'">'+(s==="v"?'✓ 다녀왔어요':'다녀왔어요')+'</button>';
   h+='<button class="bt ghost txt" data-act="place" data-id="'+b.id+'">자세히 ›</button></div>';
@@ -766,7 +777,7 @@ function placeHtml(b){
   var r=rec[b.id]||{},s=st(b.id),m=pmark(b.n),lnk=link(b),map=CFG.mapLink(b),all0=all();
   var same=all0.filter(function(o){return CFG.regionOf(o)===CFG.regionOf(b);}),sameV=same.filter(function(o){return st(o.id)==="v";}).length;
   var h='<div class="ph" style="--pc:'+m[1]+'" data-l="'+esc(m[0])+'"><div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><div><button class="rb" data-act="share" data-id="'+b.id+'" aria-label="공유">'+ic(IC.share)+'</button><button class="rb'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">'+ic(IC.star)+'</button></div></div></div>';
-  h+='<div class="pb2"><div class="pk-c" style="margin:0">'+(b.cu?'<i class="ch u">직접 추가</i>':'<i class="ch b">크로스핏 공식 등록</i>')+'<i class="ch">'+esc(CFG.subOf(b)||"-")+'</i></div>';
+  h+='<div class="pb2"><div class="pk-c" style="margin:0">'+kind(b,1)+'<i class="ch">'+esc(CFG.subOf(b)||"-")+'</i></div>';
   h+='<h1>'+esc(b.n)+'</h1><div class="stl"><i class="'+(s==="v"?'v':s==="w"?'w':'')+'"></i><span>'+(s==="v"?'다녀왔어요'+(r.d?' · '+esc(r.d):''):s==="w"?'가고싶어요에 담았어요':'아직 안 가봤어요')+(b.y?' · '+esc(CFG.yrsText(b)):'')+'</span></div>';
   h+='<div class="qa"><a href="'+esc(map)+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>길찾기</a>';
   h+=(lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>공식 페이지</a>':'<a aria-disabled="true"><span>'+ic(IC.globe)+'</span>공식 페이지</a>');
@@ -776,9 +787,9 @@ function placeHtml(b){
   h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'><div class="tiles"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
   h+='<div class="cardw" style="margin-top:14px"><div class="irow">'+ic(IC.pin)+'<div><small>주소</small><span>'+esc(b.a||"주소 정보 없음")+'</span><span class="m">'+esc(CFG.subOf(b))+'</span></div>'+(b.a?'<button class="go" data-act="copy" data-id="'+b.id+'">복사</button>':'')+'</div>';
   h+='<div class="irow">'+ic(IC.clock)+'<div><small>지부 등록</small><span>'+(b.y?esc(CFG.yrsText(b)):'등록 연도 정보 없음')+'</span></div></div>';
-  h+='<div class="irow">'+ic(IC.globe)+'<div><small>공식 페이지</small><span style="color:var(--acc)">'+(lnk?esc(lnk.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):'공식 페이지 주소 없음')+'</span></div>'+(lnk?'<a class="go" href="'+esc(lnk)+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>';
+  h+='<div class="irow">'+ic(IC.globe)+'<div><small>공식 페이지</small><span style="color:var(--acc)">'+(lnk?esc(lnk.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):(b.f&1?'공식 명단에 없는 박스예요':'공식 페이지 주소 없음'))+'</span></div>'+(lnk?'<a class="go" href="'+esc(lnk)+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>';
   h+='<div class="irow">'+ic(IC.phone)+'<div><small>영업시간 · 전화 · 가격</small><span class="m">공식 페이지나 '+esc(CFG.mapName)+'에서 확인해요</span></div></div></div>';
-  h+='<p class="small">'+esc(CFG.posNote)+'</p></section>';
+  h+='<p class="small">'+(b.f&2?'문을 닫았거나 이름이 바뀌었을 수 있어요. 가기 전에 네이버 지도에서 확인하세요. ':'')+(b.f&4?'정확한 번지를 찾지 못해 근처에 찍은 위치예요. ':'')+esc(CFG.posNote)+'</p></section>';
   /* 내 기록 */
   h+='<section class="sec" id="pm"'+(ptab==="pm"?"":" hidden")+'><div class="cardp"><div class="seg3 n3" style="margin-top:0" role="group" aria-label="내 상태"><button data-act="st" data-v="n" data-id="'+b.id+'" aria-pressed="'+(s==="n")+'">아직</button><button data-act="st" data-v="v" data-id="'+b.id+'" aria-pressed="'+(s==="v")+'">다녀옴</button><button data-act="st" data-v="w" data-id="'+b.id+'" aria-pressed="'+(s==="w")+'">가고싶어요</button></div>';
   if(s==="v"){

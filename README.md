@@ -9,4 +9,4 @@
 - **아이폰:** 위 링크를 Safari로 열기 → 공유 버튼 → **홈 화면에 추가**
 - **안드로이드:** 위 링크를 Chrome으로 열기 → 오른쪽 위 ⋮ → **홈 화면에 추가** 또는 **앱 설치**
 
-지도 자료: © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자
+지도 자료: © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자, 박스 위치: Overture Maps Foundation(Meta, Microsoft, Foursquare 등)

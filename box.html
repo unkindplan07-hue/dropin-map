@@ -94,6 +94,15 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 .feelin{display:flex;gap:8px}.feelin input{flex:1;min-width:0;height:44px;border:0;border-radius:13px;padding:0 13px;background:#F5F7FB;font:inherit;font-size:16px;color:var(--ink);outline:0}.feelin input:focus{box-shadow:0 0 0 2px var(--acc)}
 .feelin button{flex:none;height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--acc);color:#fff;font-size:14px;font-weight:700}
 #feel .tags button{min-height:36px}
+/* 기술 지도 */
+.hero .tx span{word-break:keep-all}
+.ski{position:relative;margin:0 -8px}.ski svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 14px rgba(11,18,32,.1))}
+.skh{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:15px}.skh b{font-weight:900}.skh span{font-size:13px;font-weight:700;color:var(--mut)}
+.skn{position:absolute;width:86px;margin:-23px 0 0 -43px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.skn i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:900;background:#fff;border:2.5px solid #C5CDDB;color:#7A848C;box-shadow:0 3px 8px rgba(11,18,32,.12)}
+.skn span{font-size:12px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;max-width:84px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
+.skn.v i{background:#0B8A5B;border-color:#fff;color:#fff;font-size:20px}.skn.p i{background:#FFF4DB;border-color:#F59E0B;font-size:19px}.skn.nx i{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 5px rgba(47,91,255,.14)}
+.lr .mi{width:44px;height:44px;font-size:21px}.mi.mi-p{background:var(--wishs)}.mi.mi-v{background:var(--grns)}
 /* 캘린더 */
 .wk{margin-top:18px;border-radius:26px;background:var(--ink);color:#fff;padding:20px;box-shadow:0 14px 36px rgba(11,18,32,.22)}
 .wk-t{display:flex;justify-content:space-between;align-items:flex-end}.wk-t small{display:block;font-size:13px;font-weight:700;color:#C5CDDB;margin-bottom:6px}
@@ -378,7 +387,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="20";
+var hayC={},APPV="21";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -781,6 +790,7 @@ function growWod(el){
 }
 function hidePlace(){
   if(ED)edEnd();
+  if(SK){SK=null;uiRefresh();}
   pbox=null;document.getElementById("place").classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");
 }
 function closePlace(){var was=pbox;hidePlace();if(was&&history.state&&history.state.p){try{history.back();}catch(e){}}}
@@ -826,10 +836,11 @@ function renderList(){
   document.getElementById("lbody").innerHTML=h;
 }
 function renderRec(){
+  if(recView==="skill"){document.getElementById("rbody").innerHTML=recSeg()+skillHtml();return;}
   var a=all(),vis=a.filter(function(b){return st(b.id)==="v";}),wish=a.filter(function(b){return st(b.id)==="w";});
   var rated=vis.filter(function(b){return rec[b.id].r;}),avg=rated.length?(rated.reduce(function(s,b){return s+rec[b.id].r;},0)/rated.length).toFixed(1):"-";
   var pc0=a.length?vis.length/a.length*100:0,as=CFG.areaStat(a);
-  var h='<div class="hero"><div class="ring" style="background:conic-gradient(#34D399 0 '+Math.max(pc0,vis.length?1:0).toFixed(1)+'%,rgba(255,255,255,.16) 0)"><div><span class="num p">'+fp(pc0)+'%</span><small>정복</small></div></div><div class="tx"><span>정복한 박스</span><div class="num n">'+vis.length+'<i>/ '+a.length.toLocaleString()+'곳</i></div><span style="font-weight:400">'+(vis.length?'멋져요! 계속 가볼까요?':'아직 다녀온 곳이 없어요')+'</span></div></div>';
+  var h=recSeg()+'<div class="hero"><div class="ring" style="background:conic-gradient(#34D399 0 '+Math.max(pc0,vis.length?1:0).toFixed(1)+'%,rgba(255,255,255,.16) 0)"><div><span class="num p">'+fp(pc0)+'%</span><small>정복</small></div></div><div class="tx"><span>정복한 박스</span><div class="num n">'+vis.length+'<i>/ '+a.length.toLocaleString()+'곳</i></div><span style="font-weight:400">'+(vis.length?'멋져요! 계속 가볼까요?':'아직 다녀온 곳이 없어요')+'</span></div></div>';
   h+='<div class="tiles"><div class="tile"><span>'+esc(as[2])+'</span><b class="num">'+as[0]+'<i>곳</i></b></div><div class="tile"><span>평균 별점</span><b class="num">'+avg+'</b></div><div class="tile"><span>가고싶어요</span><b class="num" style="color:var(--wish)">'+wish.length+'<i>곳</i></b></div></div>';
   var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);cnt[k]=(cnt[k]||0)+1;if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;});
   var keys=CFG.order(Object.keys(cnt),cnt,vc).slice(0,CFG.maxBars);
@@ -960,7 +971,7 @@ function setStatus(id,v){
   saveRec();
 }
 function exportRec(btn){
-  var txt=JSON.stringify({v:4,rec:rec,custom:custom,places:my.list,log:cal.list,goal:cal.goal});
+  var txt=JSON.stringify({v:5,skill:skl.o,rec:rec,custom:custom,places:my.list,log:cal.list,goal:cal.goal});
   function fallback(){
     var ta=document.createElement("textarea");ta.value=txt;ta.rows=3;ta.style.cssText="width:100%;margin-top:8px;font-size:12px";
     btn.parentNode.parentNode.insertBefore(ta,btn.parentNode.nextSibling);ta.focus();ta.select();toast("글자를 길게 눌러 복사하세요");
@@ -980,6 +991,7 @@ function importRec(){
     if(!e)return;n++;var i=cal.list.map(function(q){return q.id;}).indexOf(e.id);if(i<0)cal.list.push(e);else cal.list[i]=e;
   });
   if(o.goal>=1&&o.goal<=7)cal.goal=Math.floor(o.goal);
+  if(o.skill){var sk=skl.clean(o.skill);Object.keys(sk).forEach(function(k){skl.o[k]=sk[k];n++;});saveSk();}
   saveCal();saveMy();saveRec();sv("cfdi3:custom",custom);stats();paint();drawMap();toast(n+"개 기록을 불러왔어요");mineSheet();
 }
 document.getElementById("zi").onclick=function(){flyTo(z*1.8,(vw/2-tx)/z,(vh/2-ty)/z);};
@@ -1344,6 +1356,7 @@ function calDays(){
     var same=own[b.id+r.d],x=same&&!r.w?D[r.d]:put(r.d,{k:"b",b:b,r:r});
     if(!same)x.w++;x.dr[b.id]=1;x.pay+=+r.p||0;});
   my.list.forEach(function(p){if(p.s==="v")p.vs.forEach(function(v){var x=put(v.d,{k:"p",p:p,v:v});if(!x)return;x.pay+=+v.p||0;if(p.c==="gym")x.w++;else x.etc++;});});
+  Object.keys(skl.o).forEach(function(k){var o=skl.o[k];if(o.s==="v"&&isDay(o.d))put(o.d,{k:"s",s:SKI[k],o:o}).etc++;});
   return D;
 }
 function weekCount(D,w){var n=0;for(var i=0;i<7;i++){var x=D[dAdd(w,i)];if(x&&x.w)n++;}return n;}
@@ -1357,6 +1370,7 @@ function entRow(e){
 }
 function dayRow(o){
   if(o.k==="e")return entRow(o.e);
+  if(o.k==="s")return '<div class="er"><button class="lr" data-sk="open" data-id="'+o.s.id+'"><span class="mi mi-v">🏅</span><span class="lr-t"><b>'+esc(o.s.n)+' 정복!</b><span>'+esc("기술 지도 · "+SKILL[o.s.g][0]+(o.o.r?" · "+o.o.r:""))+'</span></span></button></div>';
   if(o.k==="p")return '<div class="er"><button class="lr" data-my="open" data-id="'+o.p.id+'">'+myIcon(o.p,44)+'<span class="lr-t"><b>'+esc(o.p.n)+'</b><span>'+esc(MCAT[o.p.c][1]+(o.v.t?" · "+o.v.t:"")+(o.v.p?" · "+(+o.v.p).toLocaleString()+"원":""))+'</span></span></button></div>';
   return '<div class="er"><button class="lr" data-cal="box" data-id="'+o.b.id+'">'+mono(o.b,44)+'<span class="lr-t"><b>'+esc(o.b.n)+'</b><span>'+esc("드랍인 · "+CFG.subOf(o.b))+'</span>'+(o.r.w?'<span>'+esc(o.r.w.replace(/\n+/g," / ").slice(0,80))+'</span>':'')+'</span>'+(o.r.r?'<span class="stv" style="color:var(--wish);font-size:13px;font-weight:700">★'+o.r.r+'</span>':'')+'</button></div>';
 }
@@ -1371,7 +1385,7 @@ function renderCal(){
     if(x&&!out){if(x.w)wdN++;dr+=Object.keys(x.dr).length;pay+=x.pay;}
     h+='<button data-cal="day" data-d="'+d+'" class="'+(out?'o ':'')+(x&&x.w?'w ':'')+(d===T?'t ':'')+(d===cal.day?'s ':'')+(i%7===0?'su':i%7===6?'sa':'')+'" aria-label="'+dText(d)+(x?', 기록 '+x.a.length+'개':'')+'"'+(d===cal.day?' aria-current="date"':'')+'><b>'+(+d.slice(8))+'</b><i>'+(x&&Object.keys(x.dr).length?'<u class="d1"></u>':'')+(x&&x.etc?'<u class="d2"></u>':'')+(x&&x.plan?'<u class="d3"></u>':'')+'</i></button>';
   }
-  h+='</div><div class="ck"><span><em></em>운동한 날</span><span><u class="d1"></u>드랍인</span><span><u class="d2"></u>장소·메모</span><span><u class="d3"></u>일정</span></div></div>';
+  h+='</div><div class="ck"><span><em></em>운동한 날</span><span><u class="d1"></u>드랍인</span><span><u class="d2"></u>장소·메모·기술</span><span><u class="d3"></u>일정</span></div></div>';
   /* 고른 날 */
   x=D[cal.day];h+='<div class="h2" id="cday">'+dText(cal.day)+'<span>'+(cal.day===T?'오늘':'')+'</span></div><div class="cardw">'+(x?x.a.map(dayRow).join(""):'<p class="empty">'+(cal.day>T?'잡아둔 일정이 없어요.':'기록이 없어요.')+'</p>')+'</div><div class="row two" style="margin-top:10px">'+(cal.day<=T?'<button class="btn go" data-cal="new" data-c="wod">+ 운동 기록</button><button class="btn" data-cal="new" data-c="memo">+ 메모</button>':'<button class="btn go" data-cal="new" data-c="plan">+ 드랍인 예정</button><button class="btn" data-cal="new" data-c="race">+ 대회</button>')+'</div>';
   /* 이번 주 목표 */
@@ -1488,6 +1502,168 @@ document.addEventListener("input",function(ev){
   if(t.id==="edq"){edQ=t.value;document.getElementById("edb").innerHTML=edBoxes();return;}
   f=t.getAttribute&&t.getAttribute("data-ef");if(!f||f==="d"&&!isDay(t.value))return;
   ED[f]=t.value;edSave();if(f==="m")growWod(t);
+});
+
+/* ---------- 기술 지도: 크로스핏 동작을 단계별로 정복 ----------
+   [id, 이름, 성공 기준, 연습 도움말]. id는 저장된 기록과 이어지므로 바꾸지 말 것 */
+var SKILL=[
+ ["풀업 숲","🧗",[
+  ["pu1","매달리기","철봉에 30초 매달리기","어깨를 귀에서 멀리 끌어내린 채 버텨요."],
+  ["pu2","링로우","몸을 곧게 펴고 10번","발을 앞으로 옮길수록 어려워져요."],
+  ["pu3","네거티브 풀업","3초 넘게 버티며 내려오기 5번","점프해서 올라간 뒤 천천히 내려와요."],
+  ["pu4","스트릭트 풀업","반동 없이 1번","턱이 봉 위로 올라오면 성공이에요."],
+  ["pu5","스트릭트 5개","반동 없이 이어서 5번","반동 동작을 배우기 전에 갖추면 어깨를 지키는 데 도움이 돼요."],
+  ["pu6","키핑 풀업","반동으로 이어서 5번","할로우와 아치 자세를 크게 오가며 박자를 만들어요."],
+  ["pu7","체스트투바","가슴이 봉에 닿게 5번","끝까지 당기며 팔꿈치를 뒤로 보내요."],
+  ["pu8","버터플라이","멈춤 없이 이어서 5번","키핑 풀업이 편해진 뒤에 시작해요."]]],
+ ["머슬업 봉우리","💪",[
+  ["mu1","푸시업","가슴이 바닥에 닿게 10번","몸이 꺾이지 않게 한 덩어리로 움직여요."],
+  ["mu2","바 딥","평행봉에서 5번","어깨가 팔꿈치보다 낮아질 때까지 내려가요."],
+  ["mu3","링 딥","링에서 5번","올라와서 팔을 끝까지 펴고 링을 몸에 붙여요."],
+  ["mu4","전환 연습","낮은 링에서 발을 대고 전환 5번","링을 몸 가까이 두고 가슴을 빠르게 앞으로 넘겨요."],
+  ["mu5","바 머슬업","1번","체스트투바와 딥이 편해진 뒤에 도전해요."],
+  ["mu6","링 머슬업","1번","당기고 넘기고 밀기를 한 번에 이어요."],
+  ["mu7","연속 머슬업","링이나 봉에서 이어서 5번","내려올 때의 힘을 다음 반동으로 써요."]]],
+ ["물구나무 언덕","🤸",[
+  ["hs1","파이크 푸시업","엉덩이를 높이 들고 8번","정수리가 손보다 조금 앞에 닿게 내려가요."],
+  ["hs2","월워크","벽을 타고 올라갔다 내려오기 3번","허리가 꺾이지 않게 천천히 움직여요."],
+  ["hs3","벽 물구나무","벽에 기대 30초","바닥을 밀어내는 느낌으로 어깨를 올려요."],
+  ["hs4","키핑 푸시업","물구나무 키핑 푸시업 3번","머리가 세게 닿지 않게 조절하며 내려와요."],
+  ["hs5","스트릭트 푸시업","물구나무에서 반동 없이 1번","매트를 쌓아 깊이를 줄이며 연습해요."],
+  ["hs6","물구나무 걷기 5m","벽 없이 5m","체중을 손가락 쪽으로 옮기며 작게 걸어요."],
+  ["hs7","물구나무 걷기 15m","쉬지 않고 15m","시선은 손 사이 바닥, 다리는 모아요."]]],
+ ["토투바 골짜기","🎯",[
+  ["tb1","할로우 홀드","허리를 바닥에 붙이고 30초","힘들면 무릎을 굽혀요."],
+  ["tb2","행잉 니레이즈","매달려 무릎 올리기 10번","몸이 흔들리지 않게 해요."],
+  ["tb3","니투엘보","무릎이 팔꿈치에 닿게 5번","봉을 아래로 누르며 몸을 뒤로 보내요."],
+  ["tb4","토투바","두 발끝이 봉에 닿게 1번","발만 차지 말고 등으로 봉을 눌러요."],
+  ["tb5","연속 토투바","이어서 10번","내려올 때 발을 뒤로 보내 박자를 이어요."],
+  ["tb6","L싯","다리를 펴고 10초","처음에는 한 다리씩 펴요."]]],
+ ["로프 절벽","🪢",[
+  ["rp1","로프 매달리기","로프를 잡고 10초","손을 높이 모아 잡고 가슴을 붙여요."],
+  ["rp2","발 감기","앉거나 매달려 발로 로프 고정하기","J훅이나 S랩 중 편한 것부터 배워요."],
+  ["rp3","로프 클라임","끝까지 1번","무릎을 높이 당기고 발로 일어서요. 내려올 때 미끄러지지 마세요."],
+  ["rp4","로프 클라임 3번","한 와드에서 3번","내려오는 길에 힘을 아껴요."],
+  ["rp5","레그리스","발을 쓰지 않고 1번","내려올 힘을 남겨두고 도전해요."]]],
+ ["줄넘기 해변","🌊",[
+  ["du1","싱글 언더","이어서 50번","손목만 돌리고 낮게 뛰어요."],
+  ["du2","더블 언더","한 번 뛸 때 줄 두 바퀴 1번","무릎을 접지 말고 조금 더 높이 뛰어요."],
+  ["du3","더블 10개","이어서 10번","싱글을 섞지 않고 이어요."],
+  ["du4","더블 50개","이어서 50번","어깨에 힘을 빼고 숨을 참지 않아요."],
+  ["du5","크로스오버","팔을 엇갈려 이어서 10번","손을 엉덩이 옆까지 깊이 엇갈려요."],
+  ["du6","트리플 언더","한 번 뛸 때 줄 세 바퀴 1번","더블이 아주 편해진 뒤에 도전해요."]]],
+ ["하체 평야","🦵",[
+  ["lg1","에어 스쿼트","끝까지 앉아 20번","엉덩이가 무릎보다 낮아지고, 일어서서 끝까지 펴요."],
+  ["lg2","월볼","10번 이어서","스쿼트로 일어서는 힘을 공까지 이어요."],
+  ["lg3","박스점프","10번","위에서 엉덩이를 다 펴요. 내려올 때는 한 발씩 내려와도 돼요."],
+  ["lg4","잡고 피스톨","기둥이나 밴드를 잡고 양쪽 5번","발뒤꿈치를 바닥에 붙여요."],
+  ["lg5","피스톨","한 발 스쿼트 양쪽 1번","반대쪽 다리는 앞으로 뻗고 균형을 잡아요."],
+  ["lg6","피스톨 10개","번갈아 10번","발목이 뻣뻣하면 역도화가 도움이 돼요."]]],
+ ["역도 산맥","🏋️",[
+  ["wl1","파워 클린","빈 바로 정확하게 5번","바를 몸 가까이 두고 엉덩이를 먼저 펴요."],
+  ["wl2","스쿼트 클린","앉아서 받기 3번","팔꿈치를 빠르게 앞으로 돌려요."],
+  ["wl3","스플릿 저크","두 발을 벌려 받기 3번","머리 위에서 멈춘 뒤 앞발부터 돌아와요."],
+  ["wl4","오버헤드 스쿼트","빈 바로 5번","바를 계속 밀어 올리며 앉아요."],
+  ["wl5","파워 스내치","빈 바로 정확하게 5번","넓게 잡고 바를 한 번에 머리 위로 보내요."],
+  ["wl6","스쿼트 스내치","앉아서 받기 3번","오버헤드 스쿼트가 안정된 뒤에 도전해요."],
+  ["wl7","체중 클린앤저크","내 몸무게로 1번","코치가 있는 곳에서 도전해요."]]],
+ ["힘 고원","🪨",[
+  ["st1","프레스 0.5배","몸무게의 절반을 1번","허리를 꺾지 말고 배에 힘을 줘요."],
+  ["st2","백스쿼트 1배","내 몸무게로 1번","안전바를 두고 도전해요."],
+  ["st3","데드리프트 1.5배","몸무게의 1.5배로 1번","등을 곧게 펴고 바를 다리에 붙여요."],
+  ["st4","백스쿼트 1.5배","몸무게의 1.5배로 1번","무게는 조금씩 올려요."],
+  ["st5","데드리프트 2배","몸무게의 2배로 1번","자세가 무너지면 바로 내려놓아요."],
+  ["st6","백스쿼트 2배","몸무게의 2배로 1번","오래 걸리는 목표예요. 천천히 쌓아요."]]],
+ ["이름난 와드 항구","⏱️",[
+  ["wd1","신디 10라운드","20분: 풀업 5, 푸시업 10, 스쿼트 15","기록 칸에 라운드 수를 적어요."],
+  ["wd2","헬렌","3라운드: 달리기 400m, 케틀벨 스윙 21, 풀업 12","기준 무게는 남자 24kg, 여자 16kg이에요."],
+  ["wd3","그레이스","클린앤저크 30번을 빠르게","기준 무게는 남자 61kg, 여자 43kg이에요."],
+  ["wd4","프란","21-15-9: 스러스터, 풀업","기준 무게는 남자 43kg, 여자 29kg이에요."],
+  ["wd5","아만다","9-7-5: 링 머슬업, 스쿼트 스내치","기준 무게는 남자 61kg, 여자 43kg이에요."],
+  ["wd6","머프","달리기 1.6km, 풀업 100, 푸시업 200, 스쿼트 300, 달리기 1.6km","처음에는 조끼 없이, 나눠서 해요."]]]
+];
+var SKI={},SKN=0;SKILL.forEach(function(g,gi){g[2].forEach(function(k,i){SKI[k[0]]={id:k[0],n:k[1],q:k[2],tip:k[3],g:gi,i:i};SKN++;});});
+var skl=(function(){
+  function clean(o){var r={};if(o&&typeof o==="object")Object.keys(SKI).forEach(function(k){var v=o[k];if(!v||typeof v!=="object"||v.s!=="v"&&v.s!=="p"&&!v.r&&!v.m)return;r[k]={s:v.s==="v"||v.s==="p"?v.s:"",d:isDay(v.d)?v.d:"",r:String(v.r||"").slice(0,80),m:String(v.m||"").slice(0,1000)};});return r;}
+  return {clean:clean,o:clean(ld("cfdi3:skill",{}))};
+})();
+function saveSk(){try{localStorage.setItem("cfdi3:skill",JSON.stringify(skl.o));return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
+function skS(id){return skl.o[id]?skl.o[id].s:"";}
+function skNext(g){return g[2].filter(function(k){return skS(k[0])!=="v";})[0];}
+function setSk(id,s){
+  var o=skl.o[id]||(skl.o[id]={s:"",d:"",r:"",m:""});o.s=s;if(s==="v"&&!o.d)o.d=today();if(s!=="v")o.d="";
+  if(!o.s&&!o.r&&!o.m)delete skl.o[id];saveSk();
+}
+var recView="box",SK=null;
+function recSeg(){return '<div class="seg3 n2" role="group" aria-label="보기"><button data-sk="view" data-v="box" aria-pressed="'+(recView==="box")+'">박스 정복</button><button data-sk="view" data-v="skill" aria-pressed="'+(recView==="skill")+'">기술 지도</button></div>';}
+/* 섬 모양: 지역마다 들쭉날쭉한 경계선을 만들고 위아래 지역이 같은 선을 나눠 씀 */
+var SKM=(function(){
+  var seed=7,W=350,PER=4,ROW=106,HEAD=52,ys=[14],bs=[],i,j,y;
+  function rnd(a){seed=(seed*16807)%2147483647;return (seed/2147483647-.5)*2*a;}
+  SKILL.forEach(function(g){ys.push(ys[ys.length-1]+HEAD+Math.ceil(g[2].length/PER)*ROW);});
+  function side(x,y0,y1){var a=[],n=Math.max(4,Math.round((y1-y0)/17));for(var k=1;k<n;k++)a.push([x+rnd(4.5),y0+(y1-y0)*k/n+rnd(3)]);return a;}
+  for(i=0;i<ys.length;i++){var b=[],edge=i===0||i===ys.length-1;for(j=0;j<=20;j++)b.push([7+(W-14)*j/20+(j&&j<20?rnd(5):rnd(3)),ys[i]+rnd(edge?8:6)]);bs.push(b);}
+  var regs=SKILL.map(function(g,k){
+    var L=side(7,ys[k],ys[k+1]),R=side(W-7,ys[k],ys[k+1]),pts=bs[k].concat(R,bs[k+1].slice().reverse(),L.slice().reverse());
+    var nodes=g[2].map(function(s,n){var r=Math.floor(n/PER),c=n%PER;if(r%2)c=PER-1-c;return [W*(.145+c*.2367),ys[k]+HEAD+r*ROW+26+((n*37+k*13)%9-4)];});
+    return {d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join("L")+"Z",y:ys[k],nodes:nodes};
+  });
+  return {W:W,H:ys[ys.length-1]+16,regs:regs};
+})();
+function skTrail(a,b){return "M"+a[0].toFixed(1)+" "+a[1].toFixed(1)+"Q"+((a[0]+b[0])/2+(Math.abs(a[0]-b[0])<20?(a[0]>175?16:-16):0)).toFixed(1)+" "+((a[1]+b[1])/2-(Math.abs(a[0]-b[0])<20?0:9)).toFixed(1)+" "+b[0].toFixed(1)+" "+b[1].toFixed(1);}
+function skillHtml(){
+  var ids=Object.keys(SKI),done=ids.filter(function(k){return skS(k)==="v";}).length,ing=ids.filter(function(k){return skS(k)==="p";}),full=SKILL.filter(function(g){return !skNext(g);}).length,pc=done/SKN*100;
+  var h='<div class="hero"><div class="ring" style="background:conic-gradient(#34D399 0 '+Math.max(pc,done?1:0).toFixed(1)+'%,rgba(255,255,255,.16) 0)"><div><span class="num p">'+fp(pc)+'%</span><small>정복</small></div></div><div class="tx"><span>정복한 기술</span><div class="num n">'+done+'<i>/ '+SKN+'개</i></div><span style="font-weight:400">'+(full?'완전히 정복한 지역 '+full+'곳':done?'좋아요! 다음 단계로 가볼까요?':'할 수 있는 동작부터 눌러보세요')+'</span></div></div>';
+  if(ing.length)h+='<div class="h2">연습 중<span>'+ing.length+'개</span></div><div class="cardw">'+ing.map(function(k){var s=SKI[k];return '<button class="lr" data-sk="open" data-id="'+k+'"><span class="mi mi-p">'+SKILL[s.g][1]+'</span><span class="lr-t"><b>'+s.n+'</b><span>'+s.q+'</span></span></button>';}).join("")+'</div>';
+  h+='<div class="h2">크로스핏 섬<span>동작을 눌러 기록하세요</span></div><div class="ski" style="height:'+SKM.H+'px"><svg viewBox="0 0 '+SKM.W+' '+SKM.H+'" preserveAspectRatio="none" aria-hidden="true">';
+  SKILL.forEach(function(g,k){var r=SKM.regs[k],n=g[2].filter(function(s){return skS(s[0])==="v";}).length;h+='<path d="'+r.d+'" fill="'+(n===g[2].length?'#BFEBCF':n?'#EAF7EE':TINT[k%2?3:0])+'" stroke="#2A3036" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';});
+  SKILL.forEach(function(g,k){var N=SKM.regs[k].nodes;for(var i=1;i<N.length;i++){var on=skS(g[2][i-1][0])==="v"&&skS(g[2][i][0])==="v";h+='<path d="'+skTrail(N[i-1],N[i])+'" fill="none" stroke="'+(on?'#0B8A5B':'#A9B2BA')+'" stroke-width="'+(on?4:2.5)+'" stroke-linecap="round"'+(on?'':' stroke-dasharray="1 7"')+' vector-effect="non-scaling-stroke"/>';}});
+  h+='</svg>';
+  SKILL.forEach(function(g,k){
+    var r=SKM.regs[k],nx=skNext(g),n=g[2].filter(function(s){return skS(s[0])==="v";}).length;
+    h+='<div class="skh" style="top:'+(r.y+14)+'px"><b>'+g[1]+' '+g[0]+'</b><span>'+(nx?n+' / '+g[2].length:'👑 정복 완료')+'</span></div>';
+    g[2].forEach(function(s,i){var v=skS(s[0]),p=r.nodes[i],isN=nx===s&&v!=="p";
+      h+='<button class="skn'+(v?' '+v:'')+(isN?' nx':'')+'" data-sk="open" data-id="'+s[0]+'" style="left:'+(p[0]/SKM.W*100).toFixed(2)+'%;top:'+p[1].toFixed(0)+'px" aria-label="'+s[1]+', '+(v==="v"?'성공':v==="p"?'연습 중':isN?'다음 단계':'아직')+'"><i>'+(v==="v"?'✓':v==="p"?'🔥':i+1)+'</i><span>'+s[1]+'</span></button>';});
+  });
+  h+='</div><div class="ck" style="padding-top:14px"><span><em style="background:#0B8A5B"></em>성공</span><span><em style="background:#F59E0B"></em>연습 중</span><span><em style="background:#fff;box-shadow:inset 0 0 0 2.5px var(--acc)"></em>다음 단계</span></div>';
+  h+='<p class="small">순서는 흔히 쓰는 연습 순서예요. 사람마다 다를 수 있으니 순서와 상관없이 표시해도 돼요. 새 동작이나 무거운 무게는 코치에게 배우고 도전하세요.</p>';
+  return h;
+}
+function skPage(id){
+  var s=SKI[id],g=SKILL[s.g],o=skl.o[id]||{},v=o.s||"",I=' data-id="'+id+'"',before=g[2].slice(0,s.i).filter(function(k){return skS(k[0])!=="v";}),nx=g[2][s.i+1];
+  var h='<div class="ph" style="--pc:'+(v==="v"?'#0B8A5B':v==="p"?'#B45309':'#334155')+'" data-l=""><div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button></div><div class="pl2" style="font-size:64px;line-height:1">'+g[1]+'</div></div><div class="pb2">';
+  h+='<div class="pk-c" style="margin:0"><i class="ch">'+g[0]+' '+(s.i+1)+'단계</i>'+(v==="v"?'<i class="ch g">정복했어요</i>':v==="p"?'<i class="ch w">연습 중</i>':'')+'</div><h1>'+s.n+'</h1>';
+  h+='<div class="cardp" style="margin-top:18px"><b style="font-size:13px;color:var(--mut)">성공 기준</b><p style="margin:4px 0 0;font-size:17px;font-weight:700">'+s.q+'</p><p class="small">💡 '+s.tip+'</p></div>';
+  h+='<div class="seg3 n3" role="group" aria-label="상태"><button data-sk="set" data-v=""'+I+' aria-pressed="'+(v==="")+'">아직</button><button data-sk="set" data-v="p"'+I+' aria-pressed="'+(v==="p")+'">연습 중</button><button data-sk="set" data-v="v"'+I+' aria-pressed="'+(v==="v")+'">성공!</button></div>';
+  if(v==="v"&&before.length)h+='<button class="more" data-sk="fill"'+I+'>앞의 '+before.length+'단계도 성공으로 표시</button>';
+  h+='<div class="cardp" style="margin-top:14px"><div class="two">'+(v==="v"?'<label class="fld" style="margin-top:0">성공한 날<input type="date" data-sf="d"'+I+' value="'+esc(o.d||"")+'"></label>':'')+'<label class="fld" style="margin-top:0">최고 기록<input type="text" maxlength="80" data-sf="r"'+I+' value="'+esc(o.r||"")+'" placeholder="예) 7개, 60kg, 5분 30초"></label></div><label class="fld">메모<textarea rows="3" maxlength="1000" data-sf="m"'+I+' placeholder="코치가 알려준 점, 다음에 고칠 점 등">'+esc(o.m||"")+'</textarea></label></div>';
+  h+='<div class="row two"><button class="btn go" data-sk="log"'+I+'>+ 오늘 연습 기록</button><a class="btn" style="text-decoration:none" href="https://www.youtube.com/results?search_query='+encodeURIComponent("크로스핏 "+s.n.replace(/ \d.*$/,"")+" 배우기")+'" target="_blank" rel="noopener">영상 찾기 ↗</a></div>';
+  if(nx)h+='<div class="h2">다음 단계</div><div class="cardw"><button class="lr" data-sk="open" data-id="'+nx[0]+'"><span class="mi">'+g[1]+'</span><span class="lr-t"><b>'+nx[1]+'</b><span>'+nx[2]+'</span></span></button></div>';
+  return h+'</div>';
+}
+function openSk(id,keep){
+  var pl=document.getElementById("place"),y=pl.scrollTop;if(pbox&&!SK)hidePlace();
+  SK=id;pbox="sk-"+id;document.getElementById("pbody").innerHTML=skPage(id);document.getElementById("pbar").classList.remove("on");
+  pl.classList.add("on");document.body.classList.add("placeon");pl.scrollTop=keep?y:0;
+  if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest&&ev.target.closest("[data-sk]");if(!t)return;
+  var act=t.getAttribute("data-sk"),v=t.getAttribute("data-v"),id=t.getAttribute("data-id"),s=id&&SKI[id];
+  if(act==="view"){recView=v;renderRec();return;}
+  if(!s)return;
+  if(act==="open")openSk(id);
+  else if(act==="set"){
+    var was=skS(id);setSk(id,v);openSk(id,true);
+    if(v==="v"&&was!=="v")toast(skNext(SKILL[s.g])?"🎉 "+s.n+" 정복!":"👑 "+SKILL[s.g][0]+" 완전 정복!");
+  }
+  else if(act==="fill"){SKILL[s.g][2].slice(0,s.i).forEach(function(k){if(skS(k[0])!=="v"){setSk(k[0],"v");skl.o[k[0]].d="";}});saveSk();openSk(id,true);toast("앞 단계도 성공으로 표시했어요");}
+  else if(act==="log"){if(skS(id)===""){setSk(id,"p");}var e=newEnt({c:"wod",d:today()});e.t=s.n+" 연습";openEnt(e);edSave();}
+});
+document.addEventListener("input",function(ev){
+  var t=ev.target,f=t.getAttribute&&t.getAttribute("data-sf"),id=f&&t.getAttribute("data-id");if(!f||!SKI[id])return;
+  if(f==="d"&&t.value&&!isDay(t.value))return;
+  var o=skl.o[id]||(skl.o[id]={s:"",d:"",r:"",m:""});o[f]=t.value;if(!o.s&&!o.r&&!o.m)delete skl.o[id];saveSk();
 });
 
 /* 시작 */
@@ -1737,6 +1913,6 @@ if(window.ResizeObserver)new ResizeObserver(function(){measure();}).observe(vp);
 measure();
 try{if(!localStorage.getItem("app:tip13")){localStorage.setItem("app:tip13","1");setTimeout(function(){toast("지도를 길게 누르면 내 장소를 저장해요");},1200);}}catch(_){}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawMap();});
-window.__cfdi={draw:drawMap,fly:flyTo,get z(){return z;},boxes:boxes,rec:rec,parse:parseShare,addr:findAddr,get places(){return my.list;},cal:cal,ics:icsText};
+window.__cfdi={draw:drawMap,fly:flyTo,get z(){return z;},boxes:boxes,rec:rec,parse:parseShare,addr:findAddr,get places(){return my.list;},cal:cal,ics:icsText,skill:skl};
 })();
 </script>

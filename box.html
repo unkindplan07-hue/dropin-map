@@ -271,6 +271,7 @@ body.sheeton #attr{display:none}
 <script src="street.js"></script>
 <script src="geo.js"></script>
 <script src="data.js"></script>
+<script src="names-ko.js"></script>
 <script>
 (function(){
 "use strict";
@@ -314,14 +315,36 @@ var vw=360,vh=500,z=1,tx=0,ty=0,zmin=.3,PT=150,PB=210;
 var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
+/* ---------- 검색: 영어·한글 이름, 지역, 주소. 띄어쓰기와 대소문자는 상관없음 ---------- */
+var SDFULL={"서울":"서울시 서울특별시","경기":"경기도","인천":"인천시 인천광역시","세종":"세종시","강원":"강원도","충북":"충청북도","충남":"충청남도","대전":"대전시 대전광역시","광주":"광주시 광주광역시","전북":"전라북도","전남":"전라남도","경북":"경상북도","경남":"경상남도","대구":"대구시 대구광역시","울산":"울산시 울산광역시","부산":"부산시 부산광역시","제주":"제주도"};
+var hayC={};
+function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
+function hay(b){
+  var key=b.id+"|"+b.n+"|"+b.d+"|"+b.a;if(hayC[key])return hayC[key];
+  var p=[b.n,b.sd,SDFULL[b.sd]||"",b.d,b.a||"",b.sd+b.d],c=String(b.d||"").split(" ")[0],own=typeof KONAMES!=="undefined"&&!b.cu&&KONAMES[b.n];
+  if(c&&!/[시군구]$/.test(c))p.push(c+"시",c+"군");
+  if(own)own.split(",").forEach(function(k){p.push("크로스핏"+k+"크로스핏");});
+  return hayC[key]=p.map(squash).join("|");
+}
+/* 한글을 자모로 풀기: "강나"까지만 쳐도 "강남"이 나오게 */
+var CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ".split(""),JUNGS=["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅗㅏ","ㅗㅐ","ㅗㅣ","ㅛ","ㅜ","ㅜㅓ","ㅜㅔ","ㅜㅣ","ㅠ","ㅡ","ㅡㅣ","ㅣ"],JONG=["","ㄱ","ㄲ","ㄱㅅ","ㄴ","ㄴㅈ","ㄴㅎ","ㄷ","ㄹ","ㄹㄱ","ㄹㅁ","ㄹㅂ","ㄹㅅ","ㄹㅌ","ㄹㅍ","ㄹㅎ","ㅁ","ㅂ","ㅂㅅ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+function jamo(t){return t.replace(/[가-힣]/g,function(c){var n=c.charCodeAt(0)-44032;return CHO[Math.floor(n/588)]+JUNGS[Math.floor(n%588/28)]+JONG[n%28];});}
+/* 검색어로 박스를 거르는 함수를 돌려줌. 빈 검색어면 null */
+function finder(text){
+  var w=text.trim().split(/\s+/).map(squash).filter(Boolean),one=w.join("");if(!one)return null;
+  function exact(b){var h=hay(b);return h.indexOf(one)>=0||w.every(function(x){return h.indexOf(x)>=0;});}
+  if(!/[ㄱ-ㅣ가-힣]/.test(one)||all().some(exact))return exact;
+  var j=jamo(one),jw=w.map(jamo);
+  return function(b){var h=jamo(hay(b));return h.indexOf(j)>=0||jw.every(function(x){return h.indexOf(x)>=0;});};
+}
 function visible(){
-  var q=qs.trim().toLowerCase();
+  var q=finder(qs);
   return all().filter(function(b){
     var s=st(b.id);
     if(flt==="v"&&s!=="v")return false;
     if(flt==="w"&&s!=="w")return false;
     if(flt==="n"&&s==="v")return false;
-    if(q&&(b.n+" "+b.sd+" "+b.d+" "+b.a).toLowerCase().indexOf(q)<0)return false;
+    if(q&&!q(b))return false;
     return true;
   });
 }
@@ -673,12 +696,12 @@ function setTab(t){
 }
 function groupKeys(groups){return CFG.order(Object.keys(groups),groups);}
 function renderList(){
-  var q=lq.trim().toLowerCase(),a=all(),v=a.filter(function(b){return st(b.id)==="v";}).length;
+  var q=finder(lq),a=all(),v=a.filter(function(b){return st(b.id)==="v";}).length;
   document.getElementById("lsub").textContent="전체 "+a.length.toLocaleString()+"곳 중 "+v+"곳을 다녀왔어요";
   var rows=a.filter(function(b){
     var s=st(b.id);
     if(lflt==="v"&&s!=="v")return false;if(lflt==="w"&&s!=="w")return false;if(lflt==="n"&&s==="v")return false;
-    if(q&&(b.n+" "+CFG.subOf(b)+" "+(b.a||"")).toLowerCase().indexOf(q)<0)return false;
+    if(q&&!q(b))return false;
     return true;
   });
   var groups={};rows.forEach(function(b){var k=CFG.regionOf(b);(groups[k]||(groups[k]=[])).push(b);});

@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-:root{--bg:#F3F5F9;--ink:#0B1220;--mut:#5B6577;--line:#E3E8F0;--acc:#2F5BFF;--accs:#E8EEFF;--grn:#0B8A5B;--grns:#E3F6EE;--wish:#B45309;--wishs:#FEF3C7;--star:#F59E0B;--sea:#FFFFFF;--card:#fff;--sh:0 8px 28px rgba(11,18,32,.12);--sh2:0 2px 10px rgba(11,18,32,.08);--nav:calc(max(16px,env(safe-area-inset-bottom,0px)) + 64px);color-scheme:light}
+:root{--bg:#F3F5F9;--ink:#0B1220;--mut:#5B6577;--line:#E3E8F0;--acc:#2F5BFF;--accs:#E8EEFF;--grn:#0B8A5B;--grns:#E3F6EE;--wish:#B45309;--wishs:#FEF3C7;--star:#F59E0B;--sea:#FFFFFF;--card:#fff;--sh:0 8px 28px rgba(11,18,32,.12);--sh2:0 2px 10px rgba(11,18,32,.08);--tab:#FF4F00;--nav:calc(env(safe-area-inset-bottom,0px) + 62px);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -25,11 +25,10 @@ a{color:inherit;text-decoration:none}
 .scr h1{margin:0;font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-.01em}
 .scr .sub{margin:4px 0 0;font-size:14px;color:var(--mut)}
 /* 하단 탭 */
-#tabs{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));height:64px;z-index:30;border-radius:24px;background:var(--ink);box-shadow:0 12px 32px rgba(11,18,32,.28);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;max-width:560px;margin:0 auto}
-#tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
-#tabs button{border:0;background:transparent;color:#C5CDDB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;font-size:11px;font-weight:500;padding:0}
-#tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tabs button[aria-selected="true"]{background:var(--acc);color:#fff;font-weight:700}
+#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);z-index:30;background:#fff;border-top:1px solid #E6E7EA;padding:0 max(8px,calc(50% - 300px)) env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#tabs button{border:0;background:transparent;color:#7A7F87;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;padding:0}
+#tabs button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-selected="true"]{color:var(--tab)}
 body.placeon #tabs{display:none}
 /* 지도 위 */
 #vp{position:absolute;inset:0;background:var(--sea);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -342,10 +341,10 @@ body.sheeton #attr{display:none}
 
 <div id="memo" hidden></div>
 <nav id="tabs" aria-label="화면 이동">
-  <button data-act="tab" data-t="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>지도</button>
+  <button data-act="tab" data-t="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg>지도</button>
   <button data-act="tab" data-t="list" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>목록</button>
   <button data-act="tab" data-t="cal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더</button>
-  <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/></svg>내 기록</button>
+  <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg>내 기록</button>
   <button data-act="tab" data-t="set" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>설정</button>
 </nav>
 
@@ -415,7 +414,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="32";
+var hayC={},APPV="33";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];

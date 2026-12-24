@@ -263,11 +263,12 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .pb2 h1{margin:10px 0 0;font-size:28px;line-height:1.2;font-weight:900;letter-spacing:-.01em;overflow-wrap:anywhere}
 .stl{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mut)}
 .stl i{width:16px;height:16px;border-radius:50%;border:2.5px solid #CBCBCB;flex:none}.stl i.v{background:var(--grn);border-color:var(--grn)}.stl i.w{background:var(--star);border-color:var(--star)}
-.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
-.qa a,.qa button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;font-size:12px;font-weight:700;color:var(--ink)}
-.qa a span,.qa button span{width:56px;height:56px;border-radius:20px;background:#fff;box-shadow:var(--sh2);display:grid;place-items:center}
+.qa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:20px}
+.qa a,.qa button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:-.02em;color:var(--ink)}
+.qa a span,.qa button span{width:52px;height:52px;border-radius:18px;background:#fff;box-shadow:var(--sh2);display:grid;place-items:center}
 .qa svg{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qa [aria-disabled="true"]{opacity:.4}
+@media(max-width:360px){.qa a,.qa button{font-size:10.5px;letter-spacing:-.05em}.qa a span,.qa button span{width:48px;height:48px}}
 .ptabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1.5px solid #DEDEDE;margin-top:22px}
 .ptabs button{height:46px;border:0;background:transparent;font-size:15px;color:var(--mut);margin-bottom:-1.5px}
 .ptabs button[aria-selected="true"]{font-weight:900;color:var(--ink);border-bottom:3px solid var(--ink)}
@@ -352,6 +353,7 @@ body.sheeton #attr{display:none}
 <script src="promo.js"></script>
 <script src="events.js"></script>
 <script src="dropin.js"></script>
+<script src="insta.js"></script>
 <script>
 (function(){
 "use strict";
@@ -414,7 +416,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="42";
+var hayC={},APPV="43";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -703,7 +705,7 @@ function ic(path){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</
 var IC={
   back:'<path d="M15 5l-7 7 7 7"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>',
   star:'<path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.3 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8z"/>',
-  nav:'<path d="M4 12l16-8-8 16-2-6z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  nav:'<path d="M4 12l16-8-8 16-2-6z"/>',insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.4 7.6h.01"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>'
@@ -773,6 +775,9 @@ function feelAdd(id){
 }
 
 /* 박스 상세 (전체 화면) */
+/* 인스타그램 (insta.js). 계정을 모르면 검색으로 연결 */
+function insta(b){return typeof INSTA!=="undefined"&&!b.cu&&INSTA[b.id]||"";}
+function instaUrl(b){var a=insta(b);return a?"https://www.instagram.com/"+a+"/":"https://www.google.com/search?q="+encodeURIComponent(b.n+(/crossfit|크로스핏/i.test(b.n)?"":" 크로스핏")+" "+(CFG.subOf(b)||"")+" 인스타그램");}
 /* 드랍인 정보 (dropin.js) */
 function drop(b){return typeof DROPIN!=="undefined"&&!b.cu&&DROPIN[b.id]||null;}
 function dropP(d){return d.p?d.p.toLocaleString()+"원"+(d.f?"부터":""):"가능 · 가격 문의";}
@@ -793,13 +798,15 @@ function placeHtml(b){
   h+='<h1>'+esc(b.n)+'</h1><div class="stl"><i class="'+(s==="v"?'v':s==="w"?'w':'')+'"></i><span>'+(s==="v"?'다녀왔어요'+(r.d?' · '+esc(r.d):''):s==="w"?'가고싶어요에 담았어요':'아직 안 가봤어요')+(b.y?' · '+esc(CFG.yrsText(b)):'')+'</span></div>';
   h+='<div class="qa"><a href="'+esc(map)+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>길찾기</a>';
   h+=(lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>공식 페이지</a>':'<a aria-disabled="true"><span>'+ic(IC.globe)+'</span>공식 페이지</a>');
-  h+='<button data-act="copy" data-id="'+b.id+'"><span>'+ic(IC.copy)+'</span>주소 복사</button><button data-act="open" data-id="'+b.id+'"><span>'+ic(IC.pin)+'</span>지도에서 보기</button></div>';
+  h+='<a href="'+esc(instaUrl(b))+'" target="_blank" rel="noopener"><span>'+ic(IC.insta)+'</span>'+(insta(b)?'인스타그램':'인스타 찾기')+'</a>';
+  h+='<button data-act="copy" data-id="'+b.id+'"><span>'+ic(IC.copy)+'</span>주소 복사</button><button data-act="open" data-id="'+b.id+'"><span>'+ic(IC.pin)+'</span>지도 보기</button></div>';
   h+='<div class="ptabs" role="tablist"><button role="tab" data-act="ptab" data-t="pi" aria-selected="'+(ptab==="pi")+'">정보</button><button role="tab" data-act="ptab" data-t="pm" aria-selected="'+(ptab==="pm")+'">내 기록</button></div>';
   /* 정보 */
   h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'>'+dropHtml(b)+'<div class="tiles" style="margin-top:14px"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
   h+='<div class="cardw" style="margin-top:14px"><div class="irow">'+ic(IC.pin)+'<div><small>주소</small><span>'+esc(b.a||"주소 정보 없음")+'</span><span class="m">'+esc(CFG.subOf(b))+'</span></div>'+(b.a?'<button class="go" data-act="copy" data-id="'+b.id+'">복사</button>':'')+'</div>';
   h+='<div class="irow">'+ic(IC.clock)+'<div><small>지부 등록</small><span>'+(b.y?esc(CFG.yrsText(b)):'등록 연도 정보 없음')+'</span></div></div>';
   h+='<div class="irow">'+ic(IC.globe)+'<div><small>공식 페이지</small><span style="color:var(--acct)">'+(lnk?esc(lnk.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):(b.f&1?'공식 명단에 없는 박스예요':'공식 페이지 주소 없음'))+'</span></div>'+(lnk?'<a class="go" href="'+esc(lnk)+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>';
+  h+='<div class="irow">'+ic(IC.insta)+'<div><small>인스타그램</small><span'+(insta(b)?' style="color:var(--acct)">@'+esc(insta(b)):'>아직 계정을 못 찾았어요')+'</span></div><a class="go" href="'+esc(instaUrl(b))+'" target="_blank" rel="noopener">'+(insta(b)?'열기':'찾기')+' ↗</a></div>';
   h+='<div class="irow">'+ic(IC.phone)+'<div><small>영업시간 · 전화</small><span class="m">공식 페이지나 '+esc(CFG.mapName)+'에서 확인해요</span></div></div></div>';
   h+='<p class="small">'+(b.f&2?'문을 닫았거나 이름이 바뀌었을 수 있어요. 가기 전에 네이버 지도에서 확인하세요. ':'')+(b.f&4?'정확한 번지를 찾지 못해 근처에 찍은 위치예요. ':'')+esc(CFG.posNote)+'</p></section>';
   /* 내 기록 */

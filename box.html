@@ -307,6 +307,16 @@ var FEEL=[
   ["총평",["또 가고 싶음","친구에게 추천","여행 때 추천","대회 준비에 좋음"]],
   ["아쉬운 점",["붐빔","공간 좁음","장비 부족","샤워실 없음","주차 어려움","가격 비쌈","예약 어려움","찾기 어려움","시끄러움","더움 · 추움"]]
 ];
+/* 내 장소 느낌 (종류별). 운동은 위의 박스 느낌을 같이 씀 */
+var FEELP={
+  food:[["맛",["맛있음","국물 진함","재료 신선","양 많음","반찬 맛있음","매콤함","담백함","집밥 같음","고기 좋음","해산물 신선"]],["분위기 · 서비스",["친절함","분위기 좋음","깔끔함","조용함","오래된 맛집","현지인 맛집","뷰 좋음","음식 빨리 나옴"]],["이런 때 좋아요",["혼밥하기 좋음","운동 뒤 먹기 좋음","단백질 든든","가족과 가기 좋음","데이트","단체 모임","아침 식사 가능","늦게까지 함"]],["이용",["가성비 좋음","주차 편함","예약 가능","포장 가능","또 가고 싶음","친구에게 추천"]],["아쉬운 점",["웨이팅 있음","가격 비쌈","양 적음","짠 편","불친절","주차 어려움","자리 좁음","시끄러움"]]],
+  cafe:[["맛",["커피 맛있음","디저트 맛있음","빵 맛있음","음료 다양","디카페인 있음"]],["분위기",["분위기 좋음","조용함","뷰 좋음","사진 찍기 좋음","음악 좋음","깔끔함","친절함"]],["이용",["작업하기 좋음","콘센트 많음","와이파이 빠름","자리 넓음","야외 자리","주차 편함","반려동물 가능","아침 일찍 영업","늦게까지 함","또 가고 싶음"]],["아쉬운 점",["자리 없음","가격 비쌈","시끄러움","주차 어려움"]]],
+  bar:[["맛",["안주 맛있음","술 종류 많음","맥주 맛있음","칵테일 맛있음","와인 좋음","전통주 있음"]],["분위기",["분위기 좋음","조용함","활기참","음악 좋음","뷰 좋음","친절함"]],["이용",["혼술하기 좋음","단체 모임","데이트","늦게까지 함","예약 가능","가성비 좋음","또 가고 싶음"]],["아쉬운 점",["가격 비쌈","시끄러움","자리 좁음","웨이팅 있음"]]],
+  shop:[["물건",["물건 다양","품질 좋음","가격 저렴","신선함","선물 사기 좋음","운동용품 있음","여기만 파는 것"]],["이용",["친절함","깔끔함","주차 편함","늦게까지 함","교환 · 환불 쉬움","또 가고 싶음"]],["아쉬운 점",["가격 비쌈","물건 적음","불친절","주차 어려움","붐빔"]]],
+  stay:[["방",["깨끗함","침대 편함","방 넓음","뷰 좋음","조용함","욕실 좋음","냉난방 좋음"]],["이용",["친절함","조식 맛있음","박스와 가까움","역에서 가까움","주차 편함","헬스장 있음","세탁 가능","취사 가능","체크인 쉬움","가성비 좋음","또 가고 싶음"]],["아쉬운 점",["방음 안 됨","방 좁음","가격 비쌈","낡음","주차 어려움","냄새 남"]]],
+  park:[["요금",["무료","요금 저렴","무료 시간 있음","할인 가능","하루 최대 요금 있음"]],["이용",["자리 넉넉","24시간","실내 주차","넓은 칸","전기차 충전","입구 찾기 쉬움","화장실 있음","박스와 가까움","밝고 안전함"]],["아쉬운 점",["자리 없음","요금 비쌈","칸 좁음","입구 찾기 어려움","경사 심함","기계식","큰 차 불가","주말에 붐빔"]]],
+  etc:[["좋은 점",["분위기 좋음","경치 좋음","사진 찍기 좋음","조용함","깨끗함","친절함","무료","아이와 가기 좋음","산책하기 좋음","주차 편함"]],["총평",["또 가고 싶음","친구에게 추천","여행 때 추천"]],["아쉬운 점",["붐빔","찾기 어려움","가격 비쌈","주차 어려움","시끄러움"]]]
+};
 function prj(lon,lat){return [(lon-PRJ.L0)*PRJ.C*PRJ.K,(PRJ.B0-lat)*PRJ.K];}
 /* 이전 지도(그림) 좌표 → 위·경도 → 새 지도 좌표 */
 function oldToNew(x,y){
@@ -344,7 +354,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="17";
+var hayC={},APPV="18";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -657,28 +667,37 @@ function rowHtml(b,act){
 
 /* 느낌: 고른 것만 보여주고, 버튼을 누르면 목록이 열림. 직접 적은 느낌은 다음에도 고를 수 있음 */
 var feelOn=false,feelTxt="";
-function feelMine(){
-  var all0={},out=[];FEEL.forEach(function(g){g[1].forEach(function(t){all0[t]=1;});});
-  Object.keys(rec).forEach(function(k){(Array.isArray(rec[k].t)?rec[k].t:[]).forEach(function(t){if(!all0[t]){all0[t]=1;out.push(t);}});});
-  return out;
+/* 박스 기록과 내 장소가 같은 목록을 쓰도록 묶음. t: 고른 느낌, sets: 선택지, all: 직접 적은 느낌을 모을 기록들 */
+function feelOf(id){
+  var p=myById(id);
+  if(p)return {o:p,sets:FEELP[p.c]||FEEL,all:my.list.filter(function(q){return q.c===p.c;}),ex:p.c==="cafe"?'라떼 맛있음':p.c==="park"?'엘리베이터 옆':p.c==="stay"?'수영장 있음':p.c==="food"?'김치 맛있음':'직원 친절',
+    done:function(){saveMy();openMy(p,true);myChanged(p);}};
+  if(!rec[id])return null;
+  return {o:rec[id],sets:FEEL,all:Object.keys(rec).map(function(k){return rec[k];}),ex:'커피 맛있음',done:function(){saveRec();refreshAfter(id);}};
 }
-function feelHtml(b,sel0){
-  var I=' data-id="'+b.id+'"',mine=feelMine();
-  function chip(t){var on=sel0.indexOf(t)>=0;return '<button data-act="tag" data-t="'+esc(t)+'"'+I+' aria-pressed="'+on+'">'+esc(t)+'</button>';}
+var FEELALL=(function(){var o={};[FEEL].concat(Object.keys(FEELP).map(function(k){return FEELP[k];})).forEach(function(g){g.forEach(function(x){x[1].forEach(function(t){o["_"+t]=1;});});});return o;})();
+function feelHtml(id){
+  var F=feelOf(id),sel0=Array.isArray(F.o.t)?F.o.t:[],I=' data-id="'+id+'"',seen={},mine=[],known={};
+  F.sets.forEach(function(g){g[1].forEach(function(t){known["_"+t]=1;});});
+  F.all.forEach(function(r){(Array.isArray(r.t)?r.t:[]).forEach(function(t){if(!known["_"+t]&&!FEELALL["_"+t]&&!seen["_"+t]){seen["_"+t]=1;mine.push(t);}});});
+  function chip(t){return '<button data-act="tag" data-t="'+esc(t)+'"'+I+' aria-pressed="'+(sel0.indexOf(t)>=0)+'">'+esc(t)+'</button>';}
   var h='<span class="fld" style="margin-top:14px">느낌'+(sel0.length?' · '+sel0.length+'개':'')+'</span>';
   if(sel0.length)h+='<div class="tags">'+sel0.map(function(t){return '<button data-act="tag" data-t="'+esc(t)+'"'+I+' aria-pressed="true" aria-label="'+esc(t)+' 빼기">'+esc(t)+' ✕</button>';}).join("")+'</div>';
   h+='<button class="feelb" data-act="feel"'+I+' aria-expanded="'+feelOn+'" aria-controls="feel"><span>'+(feelOn?'목록 닫기':sel0.length?'느낌 더 고르기':'느낌 고르기')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
   if(!feelOn)return h;
-  h+='<div id="feel"><div class="feelin"><input id="feelt" type="text" maxlength="20" enterkeyhint="done"'+I+' placeholder="직접 입력 (예: 커피 맛있음)" aria-label="느낌 직접 입력" value="'+esc(feelTxt)+'"><button data-act="feeladd"'+I+'>추가</button></div>';
-  (mine.length?[["직접 적은 느낌",mine]]:[]).concat(FEEL).forEach(function(g){h+='<span class="fld">'+g[0]+'</span><div class="tags">'+g[1].map(chip).join("")+'</div>';});
+  h+='<div id="feel"><div class="feelin"><input id="feelt" type="text" maxlength="20" enterkeyhint="done"'+I+' placeholder="직접 입력 (예: '+F.ex+')" aria-label="느낌 직접 입력" value="'+esc(feelTxt)+'"><button data-act="feeladd"'+I+'>추가</button></div>';
+  (mine.length?[["직접 적은 느낌",mine]]:[]).concat(F.sets).forEach(function(g){h+='<span class="fld">'+g[0]+'</span><div class="tags">'+g[1].map(chip).join("")+'</div>';});
   return h+'<button class="btn" data-act="feel"'+I+' style="width:100%;margin-top:16px">다 골랐어요</button></div>';
 }
+function feelSet(id,t,addOnly){
+  var F=feelOf(id);if(!F)return;if(!Array.isArray(F.o.t))F.o.t=[];
+  var i=F.o.t.indexOf(t);if(i<0)F.o.t.push(t);else if(!addOnly)F.o.t.splice(i,1);
+  F.done();
+}
 function feelAdd(id){
-  var t=feelTxt.replace(/\s+/g," ").trim().slice(0,20),el;if(!rec[id])return;
+  var t=feelTxt.replace(/\s+/g," ").trim().slice(0,20),el;
   if(!t){toast("느낌을 적어주세요");el=document.getElementById("feelt");if(el)el.focus();return;}
-  if(!Array.isArray(rec[id].t))rec[id].t=[];
-  if(rec[id].t.indexOf(t)<0)rec[id].t.push(t);
-  feelTxt="";saveRec();refreshAfter(id);el=document.getElementById("feelt");if(el)el.focus({preventScroll:true});
+  feelTxt="";feelSet(id,t,true);el=document.getElementById("feelt");if(el)el.focus({preventScroll:true});
 }
 
 /* 박스 상세 (전체 화면) */
@@ -705,7 +724,7 @@ function placeHtml(b){
     h+='<div class="stars" style="margin-top:16px"><b style="font-size:14px">별점</b><div role="group" aria-label="별점">';
     for(var i=1;i<=5;i++)h+='<button data-act="star" data-n="'+i+'" data-id="'+b.id+'" class="'+(r.r>=i?'on':'')+'" aria-label="'+i+'점">★</button>';
     h+='</div></div>';
-    h+=feelHtml(b,r.t||[]);
+    h+=feelHtml(b.id);
     h+='<div class="two"><label class="fld">방문한 날<input type="date" data-f="d" data-id="'+b.id+'" value="'+esc(r.d||"")+'"></label><label class="fld">드랍인 비용 ('+CFG.unit+')<input type="number" inputmode="decimal" min="0" data-f="p" data-id="'+b.id+'" placeholder="'+esc(CFG.ph)+'" value="'+esc(r.p||"")+'"></label></div>';
     h+='<label class="fld">그날 와드<input type="text" maxlength="120" data-f="w" data-id="'+b.id+'" placeholder="예) Fran, 21-15-9" value="'+esc(r.w||"")+'"></label>';
     h+='<label class="fld">메모<textarea rows="3" maxlength="400" data-f="m" data-id="'+b.id+'" placeholder="코치, 분위기, 시설, 다시 갈지 등">'+esc(r.m||"")+'</textarea></label>';
@@ -1001,7 +1020,7 @@ var my=(function(){
   function clean(o){
     if(!o||typeof o!=="object"||!/^p[\w-]{1,40}$/.test(o.id)||!o.n)return null;
     var la=num(o.la,32,40),lo=num(o.lo,123,133);if(la==null||lo==null)return null;
-    return {id:o.id,n:str(o.n,60),c:MCAT.hasOwnProperty(o.c)?o.c:"etc",la:la,lo:lo,a:str(o.a,120),u:/^https?:\/\//i.test(o.u||"")?str(o.u,600):"",s:o.s==="v"?"v":"w",r:num(o.r,0,5)||0,m:str(o.m,1000),
+    return {id:o.id,n:str(o.n,60),c:MCAT.hasOwnProperty(o.c)?o.c:"etc",la:la,lo:lo,a:str(o.a,120),u:/^https?:\/\//i.test(o.u||"")?str(o.u,600):"",s:o.s==="v"?"v":"w",r:num(o.r,0,5)||0,m:str(o.m,1000),t:(Array.isArray(o.t)?o.t:[]).slice(0,80).map(function(t){return str(t,20);}).filter(Boolean),
       vs:(Array.isArray(o.vs)?o.vs:[]).slice(0,300).map(function(v){return {d:str(v&&v.d,10),t:str(v&&v.t,200),p:str(v&&v.p,12)};})};
   }
   var list=(ld("cfdi3:places",[])||[]).map(clean).filter(Boolean);
@@ -1125,7 +1144,7 @@ function myPlaceHtml(p){
   h+='<div class="qa"><button data-my="onmap"'+I+'><span>'+ic(IC.pin)+'</span>지도에서</button><a href="https://map.kakao.com/link/to/'+encodeURIComponent(p.n.replace(/[,\/]/g," "))+','+ll+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>길찾기</a><a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>네이버</a>'+(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>저장한 링크</a>':'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>구글</a>')+'</div>';
   h+='<div class="cardp" style="margin-top:22px"><div class="seg3 n2" style="margin-top:0" role="group" aria-label="상태"><button data-my="st" data-v="v"'+I+' aria-pressed="'+(p.s==="v")+'">다녀왔어요</button><button data-my="st" data-v="w"'+I+' aria-pressed="'+(p.s==="w")+'">가고싶어요</button></div><div class="stars" style="margin-top:16px"><b style="font-size:14px">별점</b><div role="group" aria-label="별점">';
   for(var i=1;i<=5;i++)h+='<button data-my="star" data-v="'+i+'"'+I+' class="'+(p.r>=i?'on':'')+'" aria-label="'+i+'점">★</button>';
-  h+='</div></div><label class="fld">메모<textarea rows="3" maxlength="1000" data-mf="m"'+I+' placeholder="'+(p.c==="park"?'요금, 무료 시간, 입구 위치, 자리 여유 등':'맛, 분위기, 주차, 다음에 먹을 메뉴 등')+'">'+esc(p.m)+'</textarea></label></div>';
+  h+='</div></div>'+feelHtml(p.id)+'<label class="fld">메모<textarea rows="3" maxlength="1000" data-mf="m"'+I+' placeholder="'+(p.c==="park"?'요금, 무료 시간, 입구 위치, 자리 여유 등':'맛, 분위기, 주차, 다음에 먹을 메뉴 등')+'">'+esc(p.m)+'</textarea></label></div>';
   h+='<div class="h2">방문 기록<span>'+(p.vs.length?p.vs.length+'번':'')+'</span></div>';
   h+=p.vs.map(function(v,k){var K=I+' data-k2="'+k+'"';return '<div class="cardp vis"><div class="two"><label class="fld">날짜<input type="date" data-mf="d"'+K+' value="'+esc(v.d)+'"></label><label class="fld">'+(p.c==="park"?'주차비 (원)':'쓴 돈 (원)')+'<input type="number" inputmode="numeric" min="0" data-mf="p"'+K+' value="'+esc(v.p)+'" placeholder="예) 12000"></label></div><label class="fld">'+(p.c==="park"?'주차 메모':'먹은 것 · 한 일')+'<input type="text" maxlength="200" data-mf="t"'+K+' value="'+esc(v.t)+'" placeholder="'+(p.c==="park"?'예) 지하 2층 B구역, 2시간':'예) 순대국밥, 친구랑')+'"></label><button class="del" data-my="vdel"'+K+'>이 기록 지우기</button></div>';}).join("");
   h+='<button class="more" data-my="vadd"'+I+'>+ 방문 기록 추가</button>';
@@ -1134,6 +1153,7 @@ function myPlaceHtml(p){
   return h;
 }
 function openMy(p,keep){
+  if(!keep){feelOn=false;feelTxt="";}
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
   pbox=p.id;document.getElementById("pbody").innerHTML=myPlaceHtml(p);document.getElementById("pbar").classList.remove("on");
   pl.classList.add("on");document.body.classList.add("placeon");pl.scrollTop=keep?y:0;
@@ -1273,12 +1293,12 @@ document.addEventListener("click",function(e){
   else if(act==="open"){if(b){if(tab!=="map")setTab("map");hidePlace();select(b,true);}}
   else if(act==="place"){if(b)openPlace(b);}
   else if(act==="pclose"){closePlace();}
-  else if(act==="feel"){feelOn=!feelOn;if(b)openPlace(b,true);if(!feelOn){var fb=document.querySelector(".feelb");if(fb)fb.scrollIntoView({block:"center"});}}
+  else if(act==="feel"){feelOn=!feelOn;if(b)openPlace(b,true);else if(myById(id))openMy(myById(id),true);if(!feelOn){var fb=document.querySelector(".feelb");if(fb)fb.scrollIntoView({block:"center"});}}
   else if(act==="feeladd"){feelAdd(id);}
   else if(act==="ptab"){ptab=t.getAttribute("data-t");if(pbox&&boxById(pbox))openPlace(boxById(pbox),true);}
   else if(act==="st"){if(!b)return;var sv0=t.getAttribute("data-v");setStatus(id,sv0);if(sv0==="v"&&pbox===id)ptab="pm";refreshAfter(id);}
   else if(act==="star"){var n=+t.getAttribute("data-n");if(!rec[id])return;rec[id].r=rec[id].r===n?0:n;saveRec();refreshAfter(id);}
-  else if(act==="tag"){if(!rec[id])return;var tg=t.getAttribute("data-t"),a=rec[id].t||(rec[id].t=[]),i=a.indexOf(tg);if(i>=0)a.splice(i,1);else a.push(tg);saveRec();refreshAfter(id);}
+  else if(act==="tag"){feelSet(id,t.getAttribute("data-t"));}
   else if(act==="del"){CFG.delCustom(id);hidePlace();closeSheet();stats();paint();drawMap();toast("지웠어요");}
   else if(act==="save"){saveForm();}
   else if(act==="cancel"){closeSheet();}

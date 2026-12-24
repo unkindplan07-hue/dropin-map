@@ -118,6 +118,13 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 @media (prefers-reduced-motion:reduce){.wn i{transition:none}.wn.pop i{animation:none}}
 .dd{flex:none;font-size:13px;font-weight:700;color:#8A4B00}.dd.over{color:#C0392B}
 .lr .mi{width:44px;height:44px;font-size:21px}.mi.mi-p{background:var(--wishs)}.mi.mi-v{background:var(--grns)}
+/* 홍보 배너 */
+.ad{position:relative;margin-top:14px;border-radius:18px;background:var(--ink);color:#fff}
+.ad .go{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:12px 48px 12px 14px;border:0;border-radius:inherit;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none}
+.ad .em{flex:none;width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:21px;line-height:1}
+.ad .tx{min-width:0;flex:1}.ad .tx b{display:block;font-size:15px;line-height:1.35;font-weight:700}.ad .tx small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#C9C9C9}
+.ad .tg{display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;background:var(--acc);color:#121212;font-size:11px;font-weight:700;font-style:normal;line-height:17px;vertical-align:1px}
+.ad .ax{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#B5B5B5;font-size:14px}
 /* 캘린더 */
 #v-cal.on{display:block;overflow:hidden}
 .czb{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 24px) 12px calc(var(--nav) + 12px);max-width:760px;margin:0 auto}.czb h1{margin:0 8px;font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-.01em}
@@ -326,6 +333,7 @@ body.sheeton #attr{display:none}
     <h1>목록</h1><p class="sub" id="lsub"></p>
     <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="lq" type="search" placeholder="박스·내 장소 이름" autocomplete="off" aria-label="목록 검색"></label>
     <div class="seg3 n5" id="lseg" role="group" aria-label="보기"><button data-f="all" aria-pressed="true">전체</button><button data-f="v" aria-pressed="false">다녀옴</button><button data-f="w" aria-pressed="false">가고싶어요</button><button data-f="n" aria-pressed="false">아직</button><button data-f="p" aria-pressed="false">내 장소</button></div>
+    <div id="lad"></div>
     <div id="lbody"></div>
   </div></section>
 
@@ -351,6 +359,7 @@ body.sheeton #attr{display:none}
 <script src="geo.js"></script>
 <script src="data.js"></script>
 <script src="names-ko.js"></script>
+<script src="promo.js"></script>
 <script>
 (function(){
 "use strict";
@@ -413,7 +422,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="36";
+var hayC={},APPV="37";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -845,7 +854,23 @@ function setTab(t){
   else{measure();}
 }
 function groupKeys(groups){return CFG.order(Object.keys(groups),groups);}
+/* 홍보 배너: promo.js에 적은 것 가운데 기간이 맞고 오늘 닫지 않은 하나. 찾는 중이거나 다른 보기에서는 숨김 */
+function adHtml(){
+  if(lflt!=="all"||lq.trim()||typeof PROMO==="undefined"||!Array.isArray(PROMO))return "";
+  var d=today(),off=ld("cfdi3:adoff",{})||{},L=PROMO.filter(function(a){return a&&a.id&&a.t&&!(a.from&&d<a.from)&&!(a.to&&d>a.to)&&off[a.id]!==d;});
+  if(!L.length)return "";
+  var a=L[Math.floor(Date.parse(d)/864e5)%L.length],url=/^https:\/\//.test(a.url||"")?a.url:"",
+    tx='<span class="em" aria-hidden="true">'+esc(a.e||"📣")+'</span><span class="tx"><b><i class="tg">'+esc(a.tag||"광고")+'</i>'+esc(a.t)+'</b>'+(a.s?'<small>'+esc(a.s)+'</small>':'')+'</span>';
+  return '<aside class="ad" aria-label="홍보">'+(url?'<a class="go" href="'+esc(url)+'" target="_blank" rel="noopener">'+tx+'</a>':a.box&&boxById(a.box)?'<button class="go" data-act="place" data-id="'+esc(a.box)+'">'+tx+'</button>':'<button class="go" data-ad="msg" data-m="'+esc(a.msg||a.t)+'">'+tx+'</button>')+'<button class="ax" data-ad="off" data-i="'+esc(a.id)+'" aria-label="오늘은 배너 닫기">✕</button></aside>';
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-ad]");if(!t)return;
+  if(t.getAttribute("data-ad")==="msg"){toast(t.getAttribute("data-m"));return;}
+  var was=ld("cfdi3:adoff",{})||{},o={};PROMO.forEach(function(a){if(was[a.id]===today())o[a.id]=was[a.id];});o[t.getAttribute("data-i")]=today();sv("cfdi3:adoff",o);
+  renderList();toast("오늘은 이 배너를 숨길게요");
+});
 function renderList(){
+  document.getElementById("lad").innerHTML=adHtml();
   var mq=finder(lq),mine=my.list.filter(function(p){return !mq||mq(p);}).reverse();
   if(lflt==="p"){
     document.getElementById("lsub").textContent="내 장소 "+my.list.length+"곳";

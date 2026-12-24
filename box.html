@@ -712,8 +712,7 @@ function renderRec(){
   document.getElementById("rbody").innerHTML=h;
 }
 function renderSet(){
-  var h='<div class="h2">나라</div><div class="opt"><button data-act="cc" data-c="kr" aria-pressed="'+(CFG.cc==="kr")+'">한국 지도</button><button data-act="cc" data-c="us" aria-pressed="'+(CFG.cc==="us")+'">미국 지도</button></div>';
-  h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
+  var h='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:#F2C14E"></i>국도·주요 도로</div><div class="lg"><i style="background:#C9CED6"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
   h+='<div class="h2">도구</div><div class="cardw"><button class="act" data-act="addmode"><span><b>박스 직접 추가</b><small>빠진 박스를 지도에서 눌러 내 지도에 올려요</small></span></button><button class="act" data-act="rnd"><span><b>안 가본 박스 뽑기</b><small>안 가본 박스 중 하나를 무작위로 골라요</small></span></button></div>';
   h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
@@ -913,7 +912,6 @@ document.addEventListener("click",function(e){
     if(navigator.share){navigator.share({title:b.n,text:txt}).catch(function(){});}
     else{try{navigator.clipboard.writeText(txt).then(function(){toast("박스 정보를 복사했어요");},function(){toast(b.n);});}catch(_){toast(b.n);}}
   }
-  else if(act==="cc"){var c=t.getAttribute("data-c");if(c===CFG.cc)return;try{localStorage.setItem("app:cc",c);}catch(_){}location.href=c==="us"?"box-us.html":"box.html";}
   else if(act==="tiles"){TL.on=t.getAttribute("data-v")==="1";try{localStorage.setItem("app:tiles",TL.on?"1":"0");}catch(_){}
     if(TL.on){if(TL.state==="fail")TL.state="unknown";tileProbe();}
     var lv=TL.live();MAXZ=lv?TL.zFor(TL.maxn):TL.oldMax;if(z>MAXZ)z=MAXZ;useGeo(lv);apply();renderSet();}
@@ -936,7 +934,6 @@ document.addEventListener("keydown",function(e){
   if(pbox)closePlace();else if(sheet.classList.contains("show"))closeSheet();
 });
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});}catch(_){}
-try{localStorage.setItem("app:cc",CFG.cc);}catch(_){}
 /* ---------- 지도 안에 들어 있는 길·철도·강·시가지 (인터넷 없이 보임) ---------- */
 var DETP=null,detReq=0;
 function decDet(arrs,close){

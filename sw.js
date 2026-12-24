@@ -1,6 +1,6 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v8";
-var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","dong.js","usgeo.js","usdata.js","kr-detail.js","us-detail.js","manifest.webmanifest",
+var V="dropin-v9";
+var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","dong.js","kr-detail.js","manifest.webmanifest",
   "icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){});}));}).then(function(){return self.skipWaiting();}));

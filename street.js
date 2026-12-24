@@ -60,6 +60,9 @@ function koName(t){return t["name:ko"]||t["name:nonlatin"]||t.name||"";}
 function enName(t){return t["name:en"]||t["name:latin"]||t.name||"";}
 var NATURE=/(산|봉|봉우리|강|천|계곡|폭포|호|호수|저수지|약수터)$/;
 var SKIPPOI={park:1,garden:1,information:1,drinking_water:1,waste_basket:1,recycling:1,toilets:1,bench:1,picnic_site:1,shelter:1,campsite:1,gate:1,entrance:1,parking:1,bicycle_parking:1,motorcycle_parking:1,telephone:1,atm:1,vending_machine:1,swimming:1,swimming_area:1,basin:1,spring:1,viewpoint:1};
+/* 길 찾기에 도움이 되는 곳. 나머지(음식점·카페·상점·개인 병원 등)는 가게로 보고 적게 보여줌 */
+var LANDMARK=/^(school|college|university|hospital|town_hall|police|fire_station|post|library|museum|stadium|theatre|cinema|attraction|castle|monument|zoo|aquarium|airport|ferry_terminal|harbor|place_of_worship)$/;
+function isLandmark(t){return LANDMARK.test(t.class)&&!/^(clinic|doctors|dentist|post_box)$/.test(t.subclass);}
 function build(buf,cc,fix,perM){
   var L=layers(buf),P={},labels=[],roads=[];
   function path(k){return P[k]||(P[k]=new Path2D());}
@@ -147,7 +150,7 @@ function build(buf,cc,fix,perM){
     var q=point(g);if(!q)return;
     var st=c==="railway"||t.subclass==="station"||t.subclass==="subway";
     if(c==="bus"||t.subclass==="subway_entrance"||t.subclass==="tram_stop")return;
-    labels.push({t:nm,x:q[0],y:q[1],k:st?"st":"poi",r:st?0:3,o:t.rank||99});
+    labels.push({t:nm,x:q[0],y:q[1],k:st?"st":isLandmark(t)?"poi":"shop",r:st?0:isLandmark(t)?3:4,o:t.rank||99});
   });
   labels.sort(function(a,b){return a.r-b.r||a.o-b.o;});
   roads.sort(function(a,b){return a.r-b.r||b.len-a.len;});
@@ -191,19 +194,21 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
   function mark(t,x,y){(used[t]||(used[t]=[])).push([x,y]);}
   function text(t,x,y,col){cx.strokeStyle="rgba(255,255,255,.92)";cx.lineWidth=3;cx.strokeText(t,x,y);cx.fillStyle=col;cx.fillText(t,x,y);}
   cx.save();cx.setTransform(dpr,0,0,dpr,0,0);cx.globalAlpha=alpha;cx.textBaseline="middle";cx.lineJoin="round";
-  function points(want){
+  var spots=[];
+  function crowded(x,y,d){for(var i=0;i<spots.length;i++)if(Math.hypot(spots[i][0]-x,spots[i][1]-y)<d)return true;return false;}
+  function points(want,gap){
     items.forEach(function(it){var m=it.m,cl=it.clip;it.tile.labels.forEach(function(l){
       if(!want(l)||seen[l.t])return;
       if(cl&&(l.x<cl[0]||l.y<cl[1]||l.x>cl[0]+cl[2]||l.y>cl[1]+cl[2]))return;
       var x=m[0]*l.x+m[2]*l.y+m[4],y=m[1]*l.x+m[3]*l.y+m[5];if(x<-40||y<-10||x>vw+40||y>vh+10)return;
       var pl=l.k==="place",fs=pl?(l.r?11:12):l.k==="st"?11.5:10.5,t=l.t.length>22?l.t.slice(0,21)+"…":l.t;
-      if(near(l.t,x,y,pl?400:120))return;
+      if(near(l.t,x,y,pl?400:120)||gap&&crowded(x,y,gap))return;
       cx.font=(pl||l.k==="st"?"700 ":"500 ")+fs+FF;var w=cx.measureText(t).width,r;
       if(pl){r=[x-w/2-3,y-fs*.7,x+w/2+3,y+fs*.7];if(!free(r))return;cx.textAlign="center";text(t,x,y,"rgba(95,104,111,1)");}
       else{r=[x-4,y-fs*.7,x+w+9,y+fs*.7];if(!free(r))return;
         cx.beginPath();cx.arc(x,y,l.k==="st"?3:2,0,6.2832);cx.fillStyle=l.k==="st"?"#2A3036":"#9AA3A9";cx.fill();
         cx.textAlign="left";text(t,x+6,y,l.k==="st"?"#2A3036":"rgba(95,104,111,1)");}
-      rects.push(r);mark(l.t,x,y);
+      rects.push(r);mark(l.t,x,y);if(gap)spots.push([x,y]);
     });});
   }
   points(function(l){return l.k==="place"&&(l.r===0||l.r===1&&f>=12||f>=13.5);});
@@ -223,7 +228,8 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
       rects.push(r);mark(l.t,x,y);
     });});
   });
-  if(f>=15)points(function(l){return l.k==="poi"&&(f>=17||l.o<=(f>=16?25:8));});
+  if(f>=15)points(function(l){return l.k==="poi"&&(f>=16||l.o<=8);},80);
+  if(f>=17)points(function(l){return l.k==="shop";},f>=17.6?130:170);   /* 가게는 아주 가까이에서만, 띄엄띄엄 */
   cx.restore();
 }
 return {SRC:SRC,EXT:EXT,LAND:C.land,build:build,draw:draw,names:names};

@@ -230,7 +230,7 @@ body.sheeton #attr{display:none}
       <div id="ov"></div>
       <div id="attr" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© OpenStreetMap</a></div>
       <div class="topbar">
-        <div class="trow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스·동네 검색" autocomplete="off" enterkeyhint="search" aria-label="검색"></label><button id="regb" aria-expanded="false" aria-controls="chips"><span id="regt">지역</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <div class="trow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스 이름 (한글·영어)" autocomplete="off" enterkeyhint="search" aria-label="검색"></label><button id="regb" aria-expanded="false" aria-controls="chips"><span id="regt">지역</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <div class="pills" id="seg" role="group" aria-label="보기"><button data-f="all" aria-pressed="true">전체</button><button data-f="v" aria-pressed="false">다녀옴</button><button data-f="w" aria-pressed="false">가고싶어요</button><button data-f="n" aria-pressed="false">아직</button></div>
         <div class="regs" id="chips" role="group" aria-label="지역 고르기" hidden></div>
       </div>
@@ -248,7 +248,7 @@ body.sheeton #attr{display:none}
 
   <section class="view" id="v-list" aria-label="박스 목록"><div class="scr">
     <h1>박스 목록</h1><p class="sub" id="lsub"></p>
-    <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="lq" type="search" placeholder="박스·동네 검색" autocomplete="off" aria-label="목록 검색"></label>
+    <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="lq" type="search" placeholder="박스 이름 (한글·영어)" autocomplete="off" aria-label="목록 검색"></label>
     <div class="seg3" id="lseg" role="group" aria-label="보기"><button data-f="all" aria-pressed="true">전체</button><button data-f="v" aria-pressed="false">다녀옴</button><button data-f="w" aria-pressed="false">가고싶어요</button><button data-f="n" aria-pressed="false">아직</button></div>
     <div id="lbody"></div>
   </div></section>
@@ -315,14 +315,12 @@ var vw=360,vh=500,z=1,tx=0,ty=0,zmin=.3,PT=150,PB=210;
 var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
-/* ---------- 검색: 영어·한글 이름, 지역, 주소. 띄어쓰기와 대소문자는 상관없음 ---------- */
-var SDFULL={"서울":"서울시 서울특별시","경기":"경기도","인천":"인천시 인천광역시","세종":"세종시","강원":"강원도","충북":"충청북도","충남":"충청남도","대전":"대전시 대전광역시","광주":"광주시 광주광역시","전북":"전라북도","전남":"전라남도","경북":"경상북도","경남":"경상남도","대구":"대구시 대구광역시","울산":"울산시 울산광역시","부산":"부산시 부산광역시","제주":"제주도"};
+/* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
 var hayC={};
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
-  var key=b.id+"|"+b.n+"|"+b.d+"|"+b.a;if(hayC[key])return hayC[key];
-  var p=[b.n,b.sd,SDFULL[b.sd]||"",b.d,b.a||"",b.sd+b.d],c=String(b.d||"").split(" ")[0],own=typeof KONAMES!=="undefined"&&!b.cu&&KONAMES[b.n];
-  if(c&&!/[시군구]$/.test(c))p.push(c+"시",c+"군");
+  var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
+  var p=[b.n],own=typeof KONAMES!=="undefined"&&!b.cu&&KONAMES[b.n];
   if(own)own.split(",").forEach(function(k){p.push("크로스핏"+k+"크로스핏");});
   return hayC[key]=p.map(squash).join("|");
 }
@@ -506,7 +504,7 @@ function paint(){
   clusters.forEach(function(c,i){
     if(c.sx<-40||c.sy<-40||c.sx>vw+40||c.sy>vh+40)return;
     var T="transform:translate("+c.sx.toFixed(1)+"px,"+c.sy.toFixed(1)+"px)";
-    if(c.m.length===1){
+    if(c.m.length===1&&(z>=LZ||sel===c.m[0].id)){   /* 멀리서 볼 때는 한 곳이어도 숫자 1로 */
       var b=c.m[0],s=st(b.id),sy=sel===b.id;
       h+='<div class="pin'+(s==="v"?' v':s==="w"?' w':'')+(b.cu?' c':'')+(sy?' sel':'')+'" data-k="p'+i+'" style="--pc:'+pmark(b.n)[1]+';'+T+'" title="'+esc(b.n)+'">'+(s==="w"?'★':pmark(b.n)[0])+'</div>';
       occ.push([c.sx-14,c.sy-14,28,28]);singles.push({b:b,x:c.sx,y:c.sy,s:s});

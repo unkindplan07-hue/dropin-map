@@ -139,6 +139,7 @@ body.picking .pills,body.picking #ctlt,body.picking #ov .cl,body.picking #ov .pi
 .btn.red{color:#B91C1C}.btn.go{background:var(--acc);color:#fff;border-color:var(--acc)}
 .fld{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:12px;font-weight:700;color:var(--mut)}
 .fld input,.fld textarea{border:0;border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;font-weight:400;color:var(--ink);background:#F5F7FB;min-width:0;width:100%;resize:vertical;outline:0}
+.fld .wod{font-size:16px;line-height:1.6;min-height:200px;overflow:hidden}
 .fld input:focus,.fld textarea:focus{box-shadow:0 0 0 2px var(--acc)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .small{font-size:12.5px;color:var(--mut);margin:8px 0 0;line-height:1.55}
@@ -354,7 +355,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="18";
+var hayC={},APPV="19";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -726,7 +727,7 @@ function placeHtml(b){
     h+='</div></div>';
     h+=feelHtml(b.id);
     h+='<div class="two"><label class="fld">방문한 날<input type="date" data-f="d" data-id="'+b.id+'" value="'+esc(r.d||"")+'"></label><label class="fld">드랍인 비용 ('+CFG.unit+')<input type="number" inputmode="decimal" min="0" data-f="p" data-id="'+b.id+'" placeholder="'+esc(CFG.ph)+'" value="'+esc(r.p||"")+'"></label></div>';
-    h+='<label class="fld">그날 와드<input type="text" maxlength="120" data-f="w" data-id="'+b.id+'" placeholder="예) Fran, 21-15-9" value="'+esc(r.w||"")+'"></label>';
+    h+='<label class="fld">그날 와드<textarea class="wod" rows="7" maxlength="3000" data-f="w" data-id="'+b.id+'" placeholder="예)&#10;Fran&#10;21-15-9&#10;스러스터 43kg&#10;풀업&#10;&#10;기록 5분 30초 · Rx">\n'+esc(r.w||"")+'</textarea></label>';
     h+='<label class="fld">메모<textarea rows="3" maxlength="400" data-f="m" data-id="'+b.id+'" placeholder="코치, 분위기, 시설, 다시 갈지 등">'+esc(r.m||"")+'</textarea></label>';
   }else if(s==="w"){
     h+='<label class="fld">가고 싶은 이유 · 메모<textarea rows="3" maxlength="400" data-f="m" data-id="'+b.id+'" placeholder="언제 갈지, 누구와 갈지">'+esc(r.m||"")+'</textarea></label>';
@@ -747,8 +748,13 @@ function openPlace(b,keep){
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
   pbox=b.id;document.getElementById("pbody").innerHTML=placeHtml(b);document.getElementById("pbar").innerHTML=placeBar(b);
   pl.classList.add("on");document.getElementById("pbar").classList.add("on");document.body.classList.add("placeon");
-  pl.scrollTop=keep?y:0;
+  growWod(document.querySelector("#pm:not([hidden]) .wod"));pl.scrollTop=keep?y:0;
   if(!was){try{history.pushState({p:1},"");}catch(e){}}
+}
+/* 와드 칸은 적은 만큼 저절로 길어짐 */
+function growWod(el){
+  if(!el)return;var pl=document.getElementById("place"),y=pl.scrollTop;
+  el.style.height="auto";el.style.height=el.scrollHeight+"px";pl.scrollTop=y;
 }
 function hidePlace(){
   pbox=null;document.getElementById("place").classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");
@@ -1325,7 +1331,7 @@ document.addEventListener("input",function(e){
   if(e.target.id==="feelt"){feelTxt=e.target.value;return;}
   var t=e.target,id=t.getAttribute&&t.getAttribute("data-id"),f=t.getAttribute&&t.getAttribute("data-f");
   if(!id||!f||!rec[id])return;
-  rec[id][f]=t.value;saveRec();
+  rec[id][f]=t.value;saveRec();if(f==="w")growWod(t);
 });
 document.getElementById("lseg").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;lflt=b.getAttribute("data-f");lshow=120;

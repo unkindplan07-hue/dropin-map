@@ -87,6 +87,12 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 .cl::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
 .cl b{position:relative;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:700;color:var(--ink);line-height:1}
 .cl small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.feelb{display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;margin-top:8px;padding:0 14px;border:0;border-radius:14px;background:#F5F7FB;font-size:14px;font-weight:700}
+.feelb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.feelb[aria-expanded="true"] svg{transform:rotate(180deg)}
+#feel{margin-top:8px;padding:12px 14px 14px;border:1.5px solid #E3E8F0;border-radius:18px}
+.feelin{display:flex;gap:8px}.feelin input{flex:1;min-width:0;height:44px;border:0;border-radius:13px;padding:0 13px;background:#F5F7FB;font:inherit;font-size:16px;color:var(--ink);outline:0}.feelin input:focus{box-shadow:0 0 0 2px var(--acc)}
+.feelin button{flex:none;height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--acc);color:#fff;font-size:14px;font-weight:700}
+#feel .tags button{min-height:36px}
 /* 내 장소 */
 .mp{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:11px;background:#fff;border:2.5px solid #8B5CF6;box-shadow:0 0 0 1.5px #fff,0 4px 10px rgba(11,18,32,.24);display:grid;place-items:center;font-size:16px;line-height:1;pointer-events:auto;cursor:pointer;z-index:2}
 .mp::before{content:"";position:absolute;inset:-6px}
@@ -292,7 +298,15 @@ body.sheeton #attr{display:none}
 var WW=GEO.w,WH=GEO.h,MAXZ=36,LZ=1.5;
 var SD=["서울","경기","인천","세종","강원","충북","충남","대전","광주","전북","전남","경북","대구","울산","경남","부산","제주"];
 var METRO={"서울":1,"경기":1,"인천":1};
-var TAGS=["분위기 좋음","코치 친절","시설 깨끗","샤워실","주차 편함","드랍인 환영","영어 가능","와드 재밌음","붐빔","또 가고 싶음"];
+/* 느낌 선택지 (묶음별). 이미 저장된 기록과 이어지도록 기존 글자는 바꾸지 말 것 */
+var FEEL=[
+  ["분위기",["분위기 좋음","활기참","가족 같음","조용함","음악 좋음","회원들 친절","초보자 환영","혼자 가도 편함"]],
+  ["코치 · 수업",["코치 친절","설명 자세함","자세 잘 봐줌","스케일링 잘해줌","와드 재밌음","와드 힘듦","역도 배우기 좋음","체조 배우기 좋음","수업 시간 다양","영어 가능"]],
+  ["시설",["시설 깨끗","공간 넓음","장비 많음","장비 새것","샤워실","탈의실 편함","수건 제공","락커 있음","냉난방 좋음","러닝 코스 좋음"]],
+  ["드랍인 · 위치",["드랍인 환영","예약 쉬움","가격 괜찮음","오픈짐 가능","주차 편함","역에서 가까움","찾기 쉬움","주변 맛집 많음"]],
+  ["총평",["또 가고 싶음","친구에게 추천","여행 때 추천","대회 준비에 좋음"]],
+  ["아쉬운 점",["붐빔","공간 좁음","장비 부족","샤워실 없음","주차 어려움","가격 비쌈","예약 어려움","찾기 어려움","시끄러움","더움 · 추움"]]
+];
 function prj(lon,lat){return [(lon-PRJ.L0)*PRJ.C*PRJ.K,(PRJ.B0-lat)*PRJ.K];}
 /* 이전 지도(그림) 좌표 → 위·경도 → 새 지도 좌표 */
 function oldToNew(x,y){
@@ -330,7 +344,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="16";
+var hayC={},APPV="17";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -641,6 +655,32 @@ function rowHtml(b,act){
   return '<button class="lr" data-act="'+act+'" data-id="'+b.id+'">'+mono(b,44)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(b.a?' · '+esc(b.a):'')+'</span></span>'+(r.r?'<span class="stv" style="color:var(--wish);font-size:13px;font-weight:700">★'+r.r+'</span>':'')+'<i class="sm'+(s==="v"?' v':s==="w"?' w':'')+'">'+(s==="v"?'✓':s==="w"?'★':'')+'</i></button>';
 }
 
+/* 느낌: 고른 것만 보여주고, 버튼을 누르면 목록이 열림. 직접 적은 느낌은 다음에도 고를 수 있음 */
+var feelOn=false,feelTxt="";
+function feelMine(){
+  var all0={},out=[];FEEL.forEach(function(g){g[1].forEach(function(t){all0[t]=1;});});
+  Object.keys(rec).forEach(function(k){(Array.isArray(rec[k].t)?rec[k].t:[]).forEach(function(t){if(!all0[t]){all0[t]=1;out.push(t);}});});
+  return out;
+}
+function feelHtml(b,sel0){
+  var I=' data-id="'+b.id+'"',mine=feelMine();
+  function chip(t){var on=sel0.indexOf(t)>=0;return '<button data-act="tag" data-t="'+esc(t)+'"'+I+' aria-pressed="'+on+'">'+esc(t)+'</button>';}
+  var h='<span class="fld" style="margin-top:14px">느낌'+(sel0.length?' · '+sel0.length+'개':'')+'</span>';
+  if(sel0.length)h+='<div class="tags">'+sel0.map(function(t){return '<button data-act="tag" data-t="'+esc(t)+'"'+I+' aria-pressed="true" aria-label="'+esc(t)+' 빼기">'+esc(t)+' ✕</button>';}).join("")+'</div>';
+  h+='<button class="feelb" data-act="feel"'+I+' aria-expanded="'+feelOn+'" aria-controls="feel"><span>'+(feelOn?'목록 닫기':sel0.length?'느낌 더 고르기':'느낌 고르기')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+  if(!feelOn)return h;
+  h+='<div id="feel"><div class="feelin"><input id="feelt" type="text" maxlength="20" enterkeyhint="done"'+I+' placeholder="직접 입력 (예: 커피 맛있음)" aria-label="느낌 직접 입력" value="'+esc(feelTxt)+'"><button data-act="feeladd"'+I+'>추가</button></div>';
+  (mine.length?[["직접 적은 느낌",mine]]:[]).concat(FEEL).forEach(function(g){h+='<span class="fld">'+g[0]+'</span><div class="tags">'+g[1].map(chip).join("")+'</div>';});
+  return h+'<button class="btn" data-act="feel"'+I+' style="width:100%;margin-top:16px">다 골랐어요</button></div>';
+}
+function feelAdd(id){
+  var t=feelTxt.replace(/\s+/g," ").trim().slice(0,20),el;if(!rec[id])return;
+  if(!t){toast("느낌을 적어주세요");el=document.getElementById("feelt");if(el)el.focus();return;}
+  if(!Array.isArray(rec[id].t))rec[id].t=[];
+  if(rec[id].t.indexOf(t)<0)rec[id].t.push(t);
+  feelTxt="";saveRec();refreshAfter(id);el=document.getElementById("feelt");if(el)el.focus({preventScroll:true});
+}
+
 /* 박스 상세 (전체 화면) */
 function placeHtml(b){
   var r=rec[b.id]||{},s=st(b.id),m=pmark(b.n),lnk=link(b),map=CFG.mapLink(b),all0=all();
@@ -665,7 +705,7 @@ function placeHtml(b){
     h+='<div class="stars" style="margin-top:16px"><b style="font-size:14px">별점</b><div role="group" aria-label="별점">';
     for(var i=1;i<=5;i++)h+='<button data-act="star" data-n="'+i+'" data-id="'+b.id+'" class="'+(r.r>=i?'on':'')+'" aria-label="'+i+'점">★</button>';
     h+='</div></div>';
-    h+='<span class="fld" style="margin-top:12px">느낌 (여러 개 선택)</span><div class="tags">'+TAGS.map(function(t){return '<button data-act="tag" data-t="'+esc(t)+'" data-id="'+b.id+'" aria-pressed="'+((r.t||[]).indexOf(t)>=0)+'">'+esc(t)+'</button>';}).join("")+'</div>';
+    h+=feelHtml(b,r.t||[]);
     h+='<div class="two"><label class="fld">방문한 날<input type="date" data-f="d" data-id="'+b.id+'" value="'+esc(r.d||"")+'"></label><label class="fld">드랍인 비용 ('+CFG.unit+')<input type="number" inputmode="decimal" min="0" data-f="p" data-id="'+b.id+'" placeholder="'+esc(CFG.ph)+'" value="'+esc(r.p||"")+'"></label></div>';
     h+='<label class="fld">그날 와드<input type="text" maxlength="120" data-f="w" data-id="'+b.id+'" placeholder="예) Fran, 21-15-9" value="'+esc(r.w||"")+'"></label>';
     h+='<label class="fld">메모<textarea rows="3" maxlength="400" data-f="m" data-id="'+b.id+'" placeholder="코치, 분위기, 시설, 다시 갈지 등">'+esc(r.m||"")+'</textarea></label>';
@@ -684,7 +724,7 @@ function placeBar(b){
 }
 var ptab="pi";   /* 박스 상세에서 보고 있는 칸: pi 정보, pm 내 기록 */
 function openPlace(b,keep){
-  if(!keep)ptab="pi";
+  if(!keep){ptab="pi";feelOn=false;feelTxt="";}
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
   pbox=b.id;document.getElementById("pbody").innerHTML=placeHtml(b);document.getElementById("pbar").innerHTML=placeBar(b);
   pl.classList.add("on");document.getElementById("pbar").classList.add("on");document.body.classList.add("placeon");
@@ -1233,6 +1273,8 @@ document.addEventListener("click",function(e){
   else if(act==="open"){if(b){if(tab!=="map")setTab("map");hidePlace();select(b,true);}}
   else if(act==="place"){if(b)openPlace(b);}
   else if(act==="pclose"){closePlace();}
+  else if(act==="feel"){feelOn=!feelOn;if(b)openPlace(b,true);if(!feelOn){var fb=document.querySelector(".feelb");if(fb)fb.scrollIntoView({block:"center"});}}
+  else if(act==="feeladd"){feelAdd(id);}
   else if(act==="ptab"){ptab=t.getAttribute("data-t");if(pbox&&boxById(pbox))openPlace(boxById(pbox),true);}
   else if(act==="st"){if(!b)return;var sv0=t.getAttribute("data-v");setStatus(id,sv0);if(sv0==="v"&&pbox===id)ptab="pm";refreshAfter(id);}
   else if(act==="star"){var n=+t.getAttribute("data-n");if(!rec[id])return;rec[id].r=rec[id].r===n?0:n;saveRec();refreshAfter(id);}
@@ -1258,7 +1300,9 @@ document.addEventListener("click",function(e){
   else if(act==="addmode"){setTab("map");closeSheet();addMode=true;ban.hidden=false;}
   else if(act==="rnd"){setTab("map");document.getElementById("rnd").click();}
 });
+document.addEventListener("keydown",function(e){if(e.target.id==="feelt"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();feelTxt=e.target.value;feelAdd(e.target.getAttribute("data-id"));}});
 document.addEventListener("input",function(e){
+  if(e.target.id==="feelt"){feelTxt=e.target.value;return;}
   var t=e.target,id=t.getAttribute&&t.getAttribute("data-id"),f=t.getAttribute&&t.getAttribute("data-f");
   if(!id||!f||!rec[id])return;
   rec[id][f]=t.value;saveRec();

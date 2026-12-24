@@ -3,7 +3,7 @@
 window.STREET=(function(){
 "use strict";
 var SRC="https://tiles.openfreemap.org/planet",EXT=4096;
-var C={land:"#FBFBF9",sea:"#FFFFFF",bld:"#ECEEEE",bldLine:"#DCE0E4",minor:"#D3D8DE",mid:"#C3C9D1",main:"#F2C14E",rail:"#B4BAC4",dong:"#C3C9CF",gu:"#8E989F",prov:"#2A3036",coast:"#8E989F"};
+var C={land:"#FBFBF9",sea:"#FFFFFF",bld:"#ECEEEE",bldLine:"#DCE0E4",minor:"#D3D8DE",mid:"#C3C9D1",main:"#F2C14E",rail:"#B4BAC4",dong:"#C3C9CF",gu:"#7C868E",prov:"#2A3036",coast:"#8E989F"};
 var td=new TextDecoder();
 
 /* ---- 벡터 타일(PBF) 읽기 ---- */
@@ -62,6 +62,8 @@ var NATURE=/(산|봉|봉우리|강|천|계곡|폭포|호|호수|저수지|약수
 var SKIPPOI={park:1,garden:1,information:1,drinking_water:1,waste_basket:1,recycling:1,toilets:1,bench:1,picnic_site:1,shelter:1,campsite:1,gate:1,entrance:1,parking:1,bicycle_parking:1,motorcycle_parking:1,telephone:1,atm:1,vending_machine:1,swimming:1,swimming_area:1,basin:1,spring:1,viewpoint:1};
 /* 길 찾기에 도움이 되는 곳. 나머지(음식점·카페·상점·개인 병원 등)는 가게로 보고 이름을 넣지 않음 */
 var LANDMARK=/^(school|college|university|hospital|town_hall|police|fire_station|post|library|museum|stadium|theatre|attraction|castle|monument|zoo|aquarium|airport|ferry_terminal|harbor|place_of_worship)$/;
+/* 가게처럼 작은 곳은 이름을 그리지 않음 */
+var SMALL=/(약국|의원|치과|산부인과|[가-힣](내|외|안|이비인후|피부|소아|비뇨기|비뇨의학|정신건강의학)과|검사센터|문고|서점|책방|서적|어린이집|경로당|클리닉)(\s.*)?$/;
 function isLandmark(t){return LANDMARK.test(t.class)&&!/^(clinic|doctors|dentist|post_box)$/.test(t.subclass);}
 var SHOP={restaurant:"food",fast_food:"food",cafe:"cafe",bakery:"cafe",ice_cream:"cafe",bar:"bar",beer:"bar",lodging:"stay",grocery:"shop",clothing_store:"shop",alcohol_shop:"shop",gym:"gym"};
 function build(buf,cc,fix,perM){
@@ -145,6 +147,11 @@ function build(buf,cc,fix,perM){
     if(!/^(town|village|suburb|quarter|neighbourhood)$/.test(t.class))return;
     var nm=enName(t),q=nm&&point(g);if(q)labels.push({t:nm,x:q[0],y:q[1],k:"place",r:t.class==="town"?0:t.class==="village"||t.class==="suburb"?1:2,o:t.rank||20});
   });
+  /* 한국: 읍·면·동 이름은 앱이 직접 그리므로, 여기서는 그보다 작은 마을(리) 이름만 */
+  if(cc==="kr")each(L.place,function(t,ty,g){
+    if(t.class!=="village"&&t.class!=="hamlet")return;
+    var nm=koName(t),q=nm&&!/(읍|면|동)$/.test(nm)&&point(g);if(q)labels.push({t:nm,x:q[0],y:q[1],k:"ri",r:t.class==="village"?1:2,o:t.rank||20});
+  });
   each(L.poi,function(t,ty,g){
     /* 가게 이름은 지도에 그리지 않고, 내 장소를 저장할 때 이름 추천에만 씀 */
     var sc=SHOP[t.class]||(t.class==="shop"?"shop":""),sn=sc&&koName(t),sp=sn&&point(g);if(sp)shops.push({t:sn,x:sp[0],y:sp[1],c:sc});
@@ -152,8 +159,10 @@ function build(buf,cc,fix,perM){
     if(cc==="kr"&&/^(attraction|pitch|stadium|playground)$/.test(c)&&NATURE.test(nm))return;
     var q=point(g);if(!q)return;
     var st=c==="railway"||t.subclass==="station"||t.subclass==="subway";
+    /* 길 찾을 때 기준이 되는 곳: 시청·군청·읍면사무소·터미널·전통시장 */
+    if(cc==="kr"&&(/(시청|군청|구청|읍사무소|면사무소|터미널)$/.test(nm)||/[읍면]\s?(행정복지센터|주민센터)$/.test(nm)||/시장$/.test(nm)&&/^(grocery|shop|bus|attraction)$/.test(c))){labels.push({t:nm,x:q[0],y:q[1],k:"key",r:1,o:/시장$/.test(nm)?2:1});return;}
     if(c==="bus"||t.subclass==="subway_entrance"||t.subclass==="tram_stop")return;
-    if(!st&&!isLandmark(t))return;
+    if(!st&&(!isLandmark(t)||cc==="kr"&&SMALL.test(nm)))return;
     labels.push({t:nm,x:q[0],y:q[1],k:st?"st":"poi",r:st?0:3,o:t.rank||99});
   });
   labels.sort(function(a,b){return a.r-b.r||a.o-b.o;});
@@ -174,9 +183,8 @@ function draw(cx,dpr,items,f,alpha){
   }
   function line(k,col,w,dash){pass(k,function(p,u){cx.strokeStyle=col;cx.lineWidth=w*u;if(dash)cx.setLineDash([dash[0]*u,dash[1]*u]);cx.stroke(p);});}
   cx.save();cx.globalAlpha=alpha;cx.lineJoin="round";cx.lineCap="round";
-  line("dong",C.dong,1);
-  line("gu",C.gu,ramp(f,10,14,1.1,1.6));
-  line("prov",C.prov,ramp(f,10,14,1.8,2.4));
+  line("gu",C.gu,ramp(f,10,14,1.5,2.2));
+  line("prov",C.prov,ramp(f,10,14,2.4,3.2));
   /* 바다를 경계선 위에 칠해 바다 위로 지나는 행정 경계를 가림 */
   pass("sea",function(p){cx.fillStyle=C.sea;cx.fill(p,"evenodd");});
   line("coast",C.coast,ramp(f,10,14,1.2,1.5));
@@ -205,10 +213,10 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
       if(!want(l)||seen[l.t])return;
       if(cl&&(l.x<cl[0]||l.y<cl[1]||l.x>cl[0]+cl[2]||l.y>cl[1]+cl[2]))return;
       var x=m[0]*l.x+m[2]*l.y+m[4],y=m[1]*l.x+m[3]*l.y+m[5];if(x<-40||y<-10||x>vw+40||y>vh+10)return;
-      var pl=l.k==="place",fs=pl?(l.r?11:12):l.k==="st"?11.5:10.5,t=l.t.length>22?l.t.slice(0,21)+"…":l.t;
+      var pl=l.k==="place"||l.k==="ri",fs=l.k==="ri"?10.5:pl?(l.r?11:12):l.k==="st"?11.5:10.5,t=l.t.length>22?l.t.slice(0,21)+"…":l.t;
       if(near(l.t,x,y,pl?400:120)||gap&&crowded(x,y,gap))return;
-      cx.font=(pl||l.k==="st"?"700 ":"500 ")+fs+FF;var w=cx.measureText(t).width,r;
-      if(pl){r=[x-w/2-3,y-fs*.7,x+w/2+3,y+fs*.7];if(!free(r))return;cx.textAlign="center";text(t,x,y,"rgba(95,104,111,1)");}
+      cx.font=(l.k==="ri"?"500 ":pl||l.k==="st"||l.k==="key"?"700 ":"500 ")+fs+FF;var w=cx.measureText(t).width,r;
+      if(pl){r=[x-w/2-3,y-fs*.7,x+w/2+3,y+fs*.7];if(!free(r))return;cx.textAlign="center";text(t,x,y,l.k==="ri"?"#7A848C":"rgba(95,104,111,1)");}
       else{r=[x-4,y-fs*.7,x+w+9,y+fs*.7];if(!free(r))return;
         cx.beginPath();cx.arc(x,y,l.k==="st"?3:2,0,6.2832);cx.fillStyle=l.k==="st"?"#2A3036":"#9AA3A9";cx.fill();
         cx.textAlign="left";text(t,x+6,y,l.k==="st"?"#2A3036":"rgba(95,104,111,1)");}
@@ -217,6 +225,8 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
   }
   points(function(l){return l.k==="place"&&(l.r===0||l.r===1&&f>=12||f>=13.5);});
   if(f>=13)points(function(l){return l.k==="st";});
+  if(f>=13)points(function(l){return l.k==="key";},64);
+  if(f>=12)points(function(l){return l.k==="ri"&&(l.r===1||f>=13.4);},46);
   /* 길 이름은 길 방향으로 */
   if(f>=12.5)[0,1,2].forEach(function(rk){
     if(f<[12.5,13.8,15.3][rk])return;
@@ -232,7 +242,7 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
       rects.push(r);mark(l.t,x,y);
     });});
   });
-  if(f>=15)points(function(l){return l.k==="poi"&&(f>=16||l.o<=8);},80);
+  if(f>=13.8)points(function(l){return l.k==="poi"&&(f>=16||l.o<=20);},f>=15?80:92);
   cx.restore();
 }
 return {SRC:SRC,EXT:EXT,LAND:C.land,build:build,draw:draw,names:names};

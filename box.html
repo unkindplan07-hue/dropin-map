@@ -416,7 +416,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="45";
+var hayC={},APPV="46";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -778,6 +778,11 @@ function feelAdd(id){
 /* 인스타그램 (insta.js). 계정을 모르면 검색으로 연결 */
 function insta(b){return typeof INSTA!=="undefined"&&!b.cu&&INSTA[b.id]||"";}
 function instaUrl(b){var a=insta(b);return a?"https://www.instagram.com/"+a+"/":"https://www.google.com/search?q="+encodeURIComponent(b.n+(/crossfit|크로스핏/i.test(b.n)?"":" 크로스핏")+" "+(CFG.subOf(b)||"")+" 인스타그램");}
+/* 휴대폰에서는 인스타그램 앱을 바로 연다. 안드로이드는 앱이 없으면 웹으로, 아이폰은 정보 탭의 "열기"가 웹 주소 */
+function instaApp(b){var a=insta(b),u=navigator.userAgent,w=instaUrl(b);
+  if(a&&/Android/i.test(u))return "intent://www.instagram.com/"+a+"/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url="+encodeURIComponent(w)+";end";
+  if(a&&(/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1))return "instagram://user?username="+a;
+  return "";}
 /* 드랍인 정보 (dropin.js) */
 function drop(b){return typeof DROPIN!=="undefined"&&!b.cu&&DROPIN[b.id]||null;}
 function dropP(d){return d.p?d.p.toLocaleString()+"원"+(d.f?"부터":""):"가능 · 가격 문의";}
@@ -798,7 +803,7 @@ function placeHtml(b){
   h+='<h1>'+esc(b.n)+'</h1><div class="stl"><i class="'+(s==="v"?'v':s==="w"?'w':'')+'"></i><span>'+(s==="v"?'다녀왔어요'+(r.d?' · '+esc(r.d):''):s==="w"?'가고싶어요에 담았어요':'아직 안 가봤어요')+(b.y?' · '+esc(CFG.yrsText(b)):'')+'</span></div>';
   h+='<div class="qa"><a href="'+esc(map)+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>길찾기</a>';
   h+=(lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>공식 페이지</a>':'<a aria-disabled="true"><span>'+ic(IC.globe)+'</span>공식 페이지</a>');
-  h+='<a href="'+esc(instaUrl(b))+'" target="_blank" rel="noopener"><span>'+ic(IC.insta)+'</span>'+(insta(b)?'인스타그램':'인스타 찾기')+'</a>';
+  h+='<a href="'+esc(instaApp(b)||instaUrl(b))+'"'+(instaApp(b)?'':' target="_blank"')+' rel="noopener"><span>'+ic(IC.insta)+'</span>'+(insta(b)?'인스타그램':'인스타 찾기')+'</a>';
   h+='<button data-act="copy" data-id="'+b.id+'"><span>'+ic(IC.copy)+'</span>주소 복사</button><button data-act="open" data-id="'+b.id+'"><span>'+ic(IC.pin)+'</span>지도 보기</button></div>';
   h+='<div class="ptabs" role="tablist"><button role="tab" data-act="ptab" data-t="pi" aria-selected="'+(ptab==="pi")+'">정보</button><button role="tab" data-act="ptab" data-t="pm" aria-selected="'+(ptab==="pm")+'">내 기록</button></div>';
   /* 정보 */

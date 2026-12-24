@@ -63,8 +63,9 @@ var SKIPPOI={park:1,garden:1,information:1,drinking_water:1,waste_basket:1,recyc
 /* 길 찾기에 도움이 되는 곳. 나머지(음식점·카페·상점·개인 병원 등)는 가게로 보고 이름을 넣지 않음 */
 var LANDMARK=/^(school|college|university|hospital|town_hall|police|fire_station|post|library|museum|stadium|theatre|attraction|castle|monument|zoo|aquarium|airport|ferry_terminal|harbor|place_of_worship)$/;
 function isLandmark(t){return LANDMARK.test(t.class)&&!/^(clinic|doctors|dentist|post_box)$/.test(t.subclass);}
+var SHOP={restaurant:"food",fast_food:"food",cafe:"cafe",bakery:"cafe",ice_cream:"cafe",bar:"bar",beer:"bar",lodging:"stay",grocery:"shop",clothing_store:"shop",alcohol_shop:"shop",gym:"gym"};
 function build(buf,cc,fix,perM){
-  var L=layers(buf),P={},labels=[],roads=[];
+  var L=layers(buf),P={},labels=[],roads=[],shops=[];
   function path(k){return P[k]||(P[k]=new Path2D());}
   function add(p,a,close){
     if(a.length<4)return;var i,q=[0,0];
@@ -145,6 +146,8 @@ function build(buf,cc,fix,perM){
     var nm=enName(t),q=nm&&point(g);if(q)labels.push({t:nm,x:q[0],y:q[1],k:"place",r:t.class==="town"?0:t.class==="village"||t.class==="suburb"?1:2,o:t.rank||20});
   });
   each(L.poi,function(t,ty,g){
+    /* 가게 이름은 지도에 그리지 않고, 내 장소를 저장할 때 이름 추천에만 씀 */
+    var sc=SHOP[t.class]||(t.class==="shop"?"shop":""),sn=sc&&koName(t),sp=sn&&point(g);if(sp)shops.push({t:sn,x:sp[0],y:sp[1],c:sc});
     var c=t.class,nm=cc==="kr"?koName(t):enName(t);if(!nm||SKIPPOI[c]||SKIPPOI[t.subclass])return;
     if(cc==="kr"&&/^(attraction|pitch|stadium|playground)$/.test(c)&&NATURE.test(nm))return;
     var q=point(g);if(!q)return;
@@ -155,7 +158,7 @@ function build(buf,cc,fix,perM){
   });
   labels.sort(function(a,b){return a.r-b.r||a.o-b.o;});
   roads.sort(function(a,b){return a.r-b.r||b.len-a.len;});
-  return {P:P,labels:labels,roads:roads};
+  return {P:P,labels:labels,roads:roads,shops:shops};
 }
 
 /* ---- 그리기 ---- items: [{tile,m:[a,b,c,d,e,f](화면 px),clip}] */

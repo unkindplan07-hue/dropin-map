@@ -60,8 +60,8 @@ function koName(t){return t["name:ko"]||t["name:nonlatin"]||t.name||"";}
 function enName(t){return t["name:en"]||t["name:latin"]||t.name||"";}
 var NATURE=/(산|봉|봉우리|강|천|계곡|폭포|호|호수|저수지|약수터)$/;
 var SKIPPOI={park:1,garden:1,information:1,drinking_water:1,waste_basket:1,recycling:1,toilets:1,bench:1,picnic_site:1,shelter:1,campsite:1,gate:1,entrance:1,parking:1,bicycle_parking:1,motorcycle_parking:1,telephone:1,atm:1,vending_machine:1,swimming:1,swimming_area:1,basin:1,spring:1,viewpoint:1};
-/* 길 찾기에 도움이 되는 곳. 나머지(음식점·카페·상점·개인 병원 등)는 가게로 보고 적게 보여줌 */
-var LANDMARK=/^(school|college|university|hospital|town_hall|police|fire_station|post|library|museum|stadium|theatre|cinema|attraction|castle|monument|zoo|aquarium|airport|ferry_terminal|harbor|place_of_worship)$/;
+/* 길 찾기에 도움이 되는 곳. 나머지(음식점·카페·상점·개인 병원 등)는 가게로 보고 이름을 넣지 않음 */
+var LANDMARK=/^(school|college|university|hospital|town_hall|police|fire_station|post|library|museum|stadium|theatre|attraction|castle|monument|zoo|aquarium|airport|ferry_terminal|harbor|place_of_worship)$/;
 function isLandmark(t){return LANDMARK.test(t.class)&&!/^(clinic|doctors|dentist|post_box)$/.test(t.subclass);}
 function build(buf,cc,fix,perM){
   var L=layers(buf),P={},labels=[],roads=[];
@@ -150,7 +150,8 @@ function build(buf,cc,fix,perM){
     var q=point(g);if(!q)return;
     var st=c==="railway"||t.subclass==="station"||t.subclass==="subway";
     if(c==="bus"||t.subclass==="subway_entrance"||t.subclass==="tram_stop")return;
-    labels.push({t:nm,x:q[0],y:q[1],k:st?"st":isLandmark(t)?"poi":"shop",r:st?0:isLandmark(t)?3:4,o:t.rank||99});
+    if(!st&&!isLandmark(t))return;
+    labels.push({t:nm,x:q[0],y:q[1],k:st?"st":"poi",r:st?0:3,o:t.rank||99});
   });
   labels.sort(function(a,b){return a.r-b.r||a.o-b.o;});
   roads.sort(function(a,b){return a.r-b.r||b.len-a.len;});
@@ -229,7 +230,6 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
     });});
   });
   if(f>=15)points(function(l){return l.k==="poi"&&(f>=16||l.o<=8);},80);
-  if(f>=17)points(function(l){return l.k==="shop";},f>=17.6?130:170);   /* 가게는 아주 가까이에서만, 띄엄띄엄 */
   cx.restore();
 }
 return {SRC:SRC,EXT:EXT,LAND:C.land,build:build,draw:draw,names:names};

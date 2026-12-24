@@ -40,24 +40,36 @@ body.placeon #tabs{display:none}
 .search svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;flex:none}
 .q{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);padding:0}
 .q::placeholder{color:var(--mut)}
-.pills,.regs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}
-.pills::-webkit-scrollbar,.regs::-webkit-scrollbar{display:none}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}
+.pills::-webkit-scrollbar{display:none}
 .pills button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--sh2);font-size:13px;font-weight:700;white-space:nowrap}
 .pills button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.regs button{flex:none;height:30px;padding:0 11px;border-radius:15px;border:0;background:rgba(255,255,255,.92);box-shadow:var(--sh2);font-size:12.5px;font-weight:500;white-space:nowrap}
-.regs button b{color:var(--acc);margin-left:4px;font-weight:700}
-.regs button i{font-style:normal;color:var(--grn);font-weight:900;margin-left:4px}
+.trow{display:flex;gap:8px;align-items:stretch}.trow .search{flex:1;min-width:0}
+#regb{flex:none;display:flex;align-items:center;gap:6px;max-width:44%;padding:0 14px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh2);font-size:14px;font-weight:700;white-space:nowrap}
+#regb span{overflow:hidden;text-overflow:ellipsis}#regb.on{background:var(--acc);color:#fff}
+#regb svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#regb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px;border-radius:22px;background:var(--card);box-shadow:var(--sh);max-height:min(64vh,532px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.regs[hidden]{display:none}
+.regs button{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:13px;background:var(--bg);font-size:14px;font-weight:600;text-align:left}
+.regs button b{color:var(--acc);margin-left:auto;padding-left:6px;font-weight:700}
+.regs button i{font-style:normal;color:var(--grn);font-weight:900;margin-left:6px;font-size:12px}
+.regs button.all{grid-column:1/-1}
 .regs button.on{background:var(--acc);color:#fff;font-weight:700}
 .regs button.on b,.regs button.on i{color:#fff}
-.ctl{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 168px);z-index:6;display:flex;flex-direction:column;gap:10px}
-.ctl .grp{width:44px;border-radius:16px;background:var(--card);box-shadow:0 6px 20px rgba(11,18,32,.14);overflow:hidden}
-.ctl .grp button+button{border-top:1px solid var(--line)}
-.ctl button{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0}
-.ctl .one{border-radius:16px;background:var(--card);box-shadow:0 6px 20px rgba(11,18,32,.14)}
-.ctl svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ctl{position:absolute;right:0;top:calc(env(safe-area-inset-top,0px) + 132px);z-index:5;display:flex;align-items:flex-start;pointer-events:none;transition:transform .22s ease}
+.ctl.in{transform:translateX(46px)}
+.ctl button{pointer-events:auto;border:0;padding:0;display:grid;place-items:center;background:var(--card)}
+.ctl svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#ctlt{width:26px;height:44px;margin-right:4px;border-radius:12px;box-shadow:0 4px 14px rgba(11,18,32,.14)}
+.ctl.in #ctlt{margin-right:0;border-radius:12px 0 0 12px}
+#ctlt svg{width:15px;height:15px;stroke-width:2.6;transition:transform .22s}.ctl.in #ctlt svg{transform:rotate(180deg)}
+#ctls{width:46px;padding-right:10px;visibility:visible;transition:visibility .22s}.ctl.in #ctls{visibility:hidden}
+#ctls>div{width:36px;border-radius:13px;overflow:hidden;box-shadow:0 4px 14px rgba(11,18,32,.14)}
+#ctls button{width:36px;height:38px}#ctls button+button{border-top:1px solid var(--line)}
 .banner{position:absolute;left:16px;right:72px;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:7;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;box-shadow:var(--sh)}
 .banner button{border:1px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:4px 10px;font-size:12px}
-#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 150px);transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--sh)}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 44px);transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--sh)}
 body.placeon #toast{bottom:120px}
 /* 지도 핀 */
 .pin,.cl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
@@ -75,16 +87,6 @@ body.placeon #toast{bottom:120px}
 .cl b{position:relative;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:700;color:var(--ink);line-height:1}
 .cl small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 /* 정복 현황 카드 */
-.dock{position:absolute;left:16px;right:16px;bottom:calc(var(--nav) + 12px);z-index:6;border-radius:24px;background:var(--card);box-shadow:0 10px 32px rgba(11,18,32,.16);padding:14px 20px 16px;border:0;text-align:left;width:calc(100% - 32px);max-width:560px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px}
-.dock .r1{display:flex;align-items:flex-end;justify-content:space-between}
-.dock .l{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em;display:block}
-.dock .big{font-size:34px;line-height:1.05;color:var(--grn)}
-.dock .of{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px}
-.dock .pc{font-size:13px;color:var(--grn);background:var(--grns);border-radius:12px;padding:6px 10px}
-.dock .pb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.dock .pb i{display:block;height:100%;width:0;background:var(--grn);border-radius:4px;transition:width .3s}
-.dock .rs{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden}
-body.sheeton .dock{display:none}
 /* 마크 */
 .mk{display:inline-grid;place-items:center;flex:none;border-radius:50%;box-sizing:border-box;border:3px solid var(--pc);background:#fff;color:var(--pc);font-weight:900;line-height:1}
 .mk.on{background:var(--pc);color:#fff}
@@ -212,10 +214,10 @@ body.sheeton .dock{display:none}
 #pbar>div{display:flex;gap:12px;max-width:600px;margin:0 auto}
 #pbar .bt{height:56px;border-radius:18px;font-size:17px}
 #pbar .bt.ghost{width:56px;height:56px}
-@media (prefers-reduced-motion:reduce){#sheet{transition:none}.dock .pb i{transition:none}}
+@media (prefers-reduced-motion:reduce){.ctl,#ctlt svg,#ctls,#regb svg{transition:none}#sheet{transition:none}}
 
 /* 상세 지도 */
-#attr{position:absolute;left:16px;bottom:calc(var(--nav) + 176px);z-index:5;font-size:10.5px;color:#3a4252;background:rgba(255,255,255,.82);border-radius:8px;padding:2px 7px;pointer-events:auto}
+#attr{position:absolute;left:16px;bottom:calc(var(--nav) + 10px);z-index:5;font-size:10.5px;color:#3a4252;background:rgba(255,255,255,.82);border-radius:8px;padding:2px 7px;pointer-events:auto}
 body.sheeton #attr{display:none}
 .me{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2F5BFF;border:3px solid #fff;box-shadow:0 0 0 8px rgba(47,91,255,.2),0 2px 8px rgba(11,18,32,.3);pointer-events:none}
 .lg{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:14px}.lg i{display:block;width:34px;height:6px;border-radius:3px;flex:none}.lg i.dash{background:repeating-linear-gradient(90deg,#B4BAC4 0 6px,transparent 6px 10px);height:3px}
@@ -228,23 +230,18 @@ body.sheeton #attr{display:none}
       <div id="ov"></div>
       <div id="attr" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© OpenStreetMap</a></div>
       <div class="topbar">
-        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스·도시·주 검색" autocomplete="off" enterkeyhint="search" aria-label="검색"></label>
+        <div class="trow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스·도시·주 검색" autocomplete="off" enterkeyhint="search" aria-label="검색"></label><button id="regb" aria-expanded="false" aria-controls="chips"><span id="regt">지역</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <div class="pills" id="seg" role="group" aria-label="보기"><button data-f="all" aria-pressed="true">전체</button><button data-f="v" aria-pressed="false">다녀옴</button><button data-f="w" aria-pressed="false">가고싶어요</button><button data-f="n" aria-pressed="false">아직</button></div>
-        <div class="regs" id="chips"></div>
+        <div class="regs" id="chips" role="group" aria-label="지역 고르기" hidden></div>
       </div>
       <div class="ctl">
-        <div class="grp"><button id="zi" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
-        <button id="zf" class="one" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        <button id="rnd" class="one" aria-label="안 가본 박스 하나 뽑기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg></button>
-        <button id="loc" class="one" aria-label="내 위치"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
-        <button id="addb" class="one" aria-label="박스 직접 추가"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></svg></button>
+        <button id="ctlt" aria-expanded="true" aria-controls="ctls" aria-label="도구 넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div id="ctls"><div><button id="zi" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="zf" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="rnd" aria-label="안 가본 박스 하나 뽑기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg></button>
+        <button id="loc" aria-label="내 위치"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
+        <button id="addb" aria-label="박스 직접 추가"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></svg></button></div></div>
       </div>
       <div class="banner" id="ban" hidden><span>지도에서 박스 위치를 눌러주세요</span><button id="bcan">취소</button></div>
-      <button class="dock" id="dock" data-act="tab" data-t="rec" aria-label="내 기록 보기">
-        <div class="r1"><div><span class="l">내 정복 현황</span><span class="num big" id="vc">0</span><span class="of">/ <span id="tc">0</span> 박스</span></div><span class="num pc" id="pc">0%</span></div>
-        <div class="pb"><i id="bar"></i></div>
-        <div class="rs" id="dsum"></div>
-      </button>
       <div id="sheet" role="dialog" aria-live="polite"></div>
     </div>
   </section>
@@ -393,18 +390,23 @@ function mapSoon(){
   clearTimeout(redrawT);
   if(TL.alpha>0&&performance.now()-drawEnd>Math.max(30,drawMs*1.5))drawMap();else redrawT=setTimeout(drawMap,TL.alpha>0?60:130);
 }
+/* 처음 화면에서 가운데에 놓을 땅의 범위 */
+var HB=[0,0,WW,WH];
+function homeT(k){return [vw/2-(HB[0]+HB[2])/2*k,PT+(vh-PT-PB)/2-(HB[1]+HB[3])/2*k];}
 function clampT(){
-  var sw=WW*z,sh=WH*z,ah=vh-PT-PB;
-  tx=sw<=vw?(vw-sw)/2:Math.min(60,Math.max(vw-sw-60,tx));
-  ty=sh<=ah?PT+(ah-sh)/2:Math.min(PT+60,Math.max(vh-PB-sh-60,ty));
+  /* 전체 보기에서는 정가운데, 확대할수록 자유롭게 움직임 */
+  var h=homeT(z),k=Math.max(0,Math.min(1,(z/zmin-1)/.25));
+  function c(v,m,lo,hi){lo=Math.min(m,lo);hi=Math.max(m,hi);return Math.max(m+(lo-m)*k,Math.min(m+(hi-m)*k,v));}
+  tx=c(tx,h[0],vw-WW*z-60,60);ty=c(ty,h[1],vh-PB-WH*z-60,PT+60);
 }
+function goHome(){activeSd=null;stats();flyTo(zmin,(HB[0]+HB[2])/2,(HB[1]+HB[3])/2,(PB-PT)/2);}
 function apply(){clampT();mapSoon();paint();}
 function measure(){
   var r=vp.getBoundingClientRect();if(r.width<10||r.height<10)return;vw=r.width;vh=r.height;
-  PT=Math.round(Math.min(150,vh*.2));PB=Math.round(Math.min(210,vh*.27));var ah=Math.max(200,vh-PT-PB);
-  zmin=Math.min(vw/WW,ah/WH)*0.99;
-  if(z<zmin||!measure.done){z=zmin;}
-  if(!measure.done){measure.done=1;tx=(vw-WW*z)/2;ty=PT+(ah-WH*z)/2;}
+  var home=!measure.done||z<=zmin*1.01,sg=document.getElementById("seg").getBoundingClientRect(),nv=document.getElementById("tabs").getBoundingClientRect();
+  PT=Math.round(Math.min(vh*.3,sg.bottom-r.top+8));PB=Math.round(Math.min(vh*.3,Math.max(0,r.bottom-nv.top)+12));
+  zmin=Math.min((vw-24)/(HB[2]-HB[0]),Math.max(200,vh-PT-PB)/(HB[3]-HB[1]));
+  if(home||z<zmin){z=zmin;measure.done=1;var ht=homeT(z);tx=ht[0];ty=ht[1];}
   clampT();tileUpdate();drawMap();paint();
 }
 function zoomAt(nz,sx,sy){
@@ -424,9 +426,9 @@ function flyTo(nz,wx,wy,oy){
 }
 function fitBox(minx,miny,maxx,maxy,pad,oy){
   var w=Math.max(maxx-minx,1),h=Math.max(maxy-miny,1);
-  var nz=Math.min(CAPZ(),(vw-2*pad)/w,(vh-oy-2*pad)/h);
+  var nz=Math.min(CAPZ(),(vw-2*pad)/w,(vh-PT-PB-oy-40)/h);
   if(maxx-minx<2&&maxy-miny<2)nz=Math.min(MAXZ,zmin*14);
-  flyTo(Math.max(zmin,nz),(minx+maxx)/2,(miny+maxy)/2,oy);
+  flyTo(Math.max(zmin,nz),(minx+maxx)/2,(miny+maxy)/2,oy+(PB-PT)/2);
 }
 
 /* ---------- 핀·이름 ---------- */
@@ -508,9 +510,8 @@ function paint(){
 function stats(){
   var a=all(),v=0,cnt={},vis={};
   a.forEach(function(b){cnt[b.sd]=(cnt[b.sd]||0)+1;if(st(b.id)==="v"){v++;vis[b.sd]=(vis[b.sd]||0)+1;}});
-  document.getElementById("vc").textContent=v;document.getElementById("tc").textContent=a.length.toLocaleString();
-  document.getElementById("bar").style.width=(a.length?Math.max(v?1.5:0,v/a.length*100):0)+"%";
-  document.getElementById("chips").innerHTML=CFG.chipKeys(cnt).map(function(k){return '<button data-sd="'+esc(k)+'"'+(activeSd===k?' class="on"':'')+'>'+esc(CFG.regionName(k))+'<b>'+cnt[k]+'</b>'+(vis[k]?'<i>✓'+vis[k]+'</i>':'')+'</button>';}).join("");
+  document.getElementById("regt").textContent=activeSd===null?"지역":CFG.regionName(activeSd);document.getElementById("regb").className=activeSd===null?"":"on";
+  document.getElementById("chips").innerHTML='<button class="all'+(activeSd===null?" on":"")+'" data-all="1">전체 지역<b>'+a.length.toLocaleString()+'</b></button>'+CFG.chipKeys(cnt).map(function(k){return '<button data-sd="'+esc(k)+'"'+(activeSd===k?' class="on"':'')+'>'+esc(CFG.regionName(k))+'<b>'+cnt[k]+'</b>'+(vis[k]?'<i>✓'+vis[k]+'</i>':'')+'</button>';}).join("");
   uiRefresh();
 }
 var toastT=0;
@@ -703,7 +704,7 @@ function renderRec(){
 }
 function renderSet(){
   var h='<div class="h2">나라</div><div class="opt"><button data-act="cc" data-c="kr" aria-pressed="'+(CFG.cc==="kr")+'">한국 지도</button><button data-act="cc" data-c="us" aria-pressed="'+(CFG.cc==="us")+'">미국 지도</button></div>';
-  h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물·가게 이름이 백지도 위에 나와요. 산과 강은 그리지 않아요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
+  h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:#F2C14E"></i>국도·주요 도로</div><div class="lg"><i style="background:#C9CED6"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
   h+='<div class="h2">도구</div><div class="cardw"><button class="act" data-act="addmode"><span><b>박스 직접 추가</b><small>빠진 박스를 지도에서 눌러 내 지도에 올려요</small></span></button><button class="act" data-act="rnd"><span><b>안 가본 박스 뽑기</b><small>안 가본 박스 중 하나를 무작위로 골라요</small></span></button></div>';
   h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
@@ -712,19 +713,13 @@ function renderSet(){
 }
 function mineSheet(){renderSet();}
 function uiRefresh(){
-  var a=all(),v=a.filter(function(b){return st(b.id)==="v";}).length,pc=a.length?v/a.length*100:0;
-  var e=document.getElementById("pc");if(e)e.textContent=fp(pc)+"%";
-  var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;cnt[k]=(cnt[k]||0)+1;});
-  var top=Object.keys(vc).sort(function(x,y){return vc[y]-vc[x];}).slice(0,5);
-  var d=document.getElementById("dsum");
-  if(d)d.innerHTML=top.length?top.map(function(k){return '<span>'+esc(CFG.regionName(k))+' '+vc[k]+'</span>';}).join(""):'<span>박스를 눌러 ‘다녀왔어요’를 표시해 보세요</span>';
   if(tab==="list")renderList();else if(tab==="rec")renderRec();
 }
 
 /* ---------- 입력 ---------- */
 var ptrs={},moved=false,t0=0,pinch=null,startXY=null;
 vp.addEventListener("pointerdown",function(e){
-  if(e.target.closest&&e.target.closest("#sheet,.ctl,.topbar,.dock,.banner,#attr"))return;
+  if(e.target.closest&&e.target.closest("#sheet,.ctl,.topbar,.banner,#attr"))return;
   cancelAnimationFrame(anim);
   try{vp.setPointerCapture(e.pointerId);}catch(_){}
   var r=vp.getBoundingClientRect();
@@ -756,7 +751,7 @@ vp.addEventListener("wheel",function(e){
   zoomAt(z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-r.left,e.clientY-r.top);
 },{passive:false});
 vp.addEventListener("dblclick",function(e){
-  if(e.target.closest("#sheet,.ctl,.topbar,.dock,.banner,#attr"))return;
+  if(e.target.closest("#sheet,.ctl,.topbar,.banner,#attr"))return;
   var r=vp.getBoundingClientRect();flyTo(z*2,(e.clientX-r.left-tx)/z,(e.clientY-r.top-ty)/z);
 });
 function stateAt(wx,wy){
@@ -813,11 +808,22 @@ function importRec(){
 }
 document.getElementById("zi").onclick=function(){flyTo(z*1.8,(vw/2-tx)/z,(vh/2-ty)/z);};
 document.getElementById("zo").onclick=function(){flyTo(z/1.8,(vw/2-tx)/z,(vh/2-ty)/z);};
-document.getElementById("zf").onclick=function(){activeSd=null;stats();flyTo(zmin,WW/2,WH/2);};
+document.getElementById("zf").onclick=goHome;
 document.getElementById("seg").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;flt=b.getAttribute("data-f");
   [].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});paint();
 });
+/* 지역 목록 열고 닫기 */
+function openRegs(on){document.getElementById("chips").hidden=!on;document.getElementById("regb").setAttribute("aria-expanded",on?"true":"false");}
+document.getElementById("regb").onclick=function(){var on=document.getElementById("chips").hidden;if(on){closeSheet();qi.blur();}openRegs(on);};
+document.addEventListener("pointerdown",function(e){if(!e.target.closest("#chips,#regb"))openRegs(false);},true);
+/* 도구를 옆으로 넣고 꺼내기 (다음에 열 때도 기억) */
+function toolsIn(on){
+  document.querySelector(".ctl").classList.toggle("in",on);var t=document.getElementById("ctlt");
+  t.setAttribute("aria-expanded",on?"false":"true");t.setAttribute("aria-label",on?"도구 꺼내기":"도구 넣기");
+}
+document.getElementById("ctlt").onclick=function(){var on=!document.querySelector(".ctl").classList.contains("in");toolsIn(on);try{localStorage.setItem("app:ctl",on?"in":"out");}catch(_){}};
+try{if(localStorage.getItem("app:ctl")==="in")toolsIn(true);}catch(_){}
 var qi=document.getElementById("q");
 qi.addEventListener("input",function(){qs=qi.value;paint();});
 qi.addEventListener("keydown",function(e){
@@ -825,14 +831,22 @@ qi.addEventListener("keydown",function(e){
   if(l.length===1){select(l[0],true);return;}
   fitList(l);
 });
+/* 좌표가 잘못돼 다른 주나 나라에 찍힌 박스 때문에 지역 화면이 넓어지지 않게, 그 주 경계 근처의 박스만 씀 */
+function core(l,k){
+  var r=USG.states.filter(function(t){return t[0]===k;})[0];if(!r)return l;
+  var n=r[3].match(/-?[\d.]+/g).map(Number),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,m=25;
+  for(var i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1]);}
+  var c=l.filter(function(b){return b.x>x0-m&&b.x<x1+m&&b.y2>y0-m&&b.y2<y1+m;});return c.length?c:l;
+}
 function fitList(l){
   var xs=l.map(function(b){return b.x;}),ys=l.map(function(b){return b.y2;});
   fitBox(Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys),50,0);
 }
 document.getElementById("chips").addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;var k=b.getAttribute("data-sd");
+  var b=e.target.closest("button");if(!b)return;openRegs(false);if(b.hasAttribute("data-all")){closeSheet();goHome();return;}
+  var k=b.getAttribute("data-sd");
   var l=all().filter(function(x){return x.sd===k;});if(!l.length)return;
-  closeSheet();activeSd=k;stats();fitList(l);
+  closeSheet();activeSd=k;stats();fitList(core(l,k));
 });
 document.getElementById("rnd").onclick=function(){
   var l=visible().filter(function(b){return st(b.id)!=="v";});
@@ -917,6 +931,7 @@ document.getElementById("lseg").addEventListener("click",function(e){
 document.getElementById("lq").addEventListener("input",function(){lq=this.value;lshow=120;renderList();});
 document.addEventListener("keydown",function(e){
   if(e.key!=="Escape")return;
+  if(!document.getElementById("chips").hidden){openRegs(false);document.getElementById("regb").focus();return;}
   if(pbox)closePlace();else if(sheet.classList.contains("show"))closeSheet();
 });
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});}catch(_){}
@@ -1103,6 +1118,6 @@ stats();
 if(window.ResizeObserver)new ResizeObserver(function(){measure();}).observe(vp);else window.addEventListener("resize",measure);
 measure();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawMap();});
-window.__cfus={draw:drawMap,fly:flyTo,get z(){return z;},get zmin(){return zmin;},boxes:boxes,rec:rec,stateAt:stateAt};
+window.__cfus={core:core,draw:drawMap,fly:flyTo,get z(){return z;},get zmin(){return zmin;},boxes:boxes,rec:rec,stateAt:stateAt};
 })();
 </script>

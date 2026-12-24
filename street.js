@@ -65,7 +65,7 @@ var LANDMARK=/^(school|college|university|hospital|town_hall|police|fire_station
 /* 가게처럼 작은 곳은 이름을 그리지 않음 */
 var SMALL=/(약국|의원|치과|산부인과|[가-힣](내|외|안|이비인후|피부|소아|비뇨기|비뇨의학|정신건강의학)과|검사센터|문고|서점|책방|서적|어린이집|경로당|클리닉)(\s.*)?$/;
 function isLandmark(t){return LANDMARK.test(t.class)&&!/^(clinic|doctors|dentist|post_box)$/.test(t.subclass);}
-var SHOP={restaurant:"food",fast_food:"food",cafe:"cafe",bakery:"cafe",ice_cream:"cafe",bar:"bar",beer:"bar",lodging:"stay",grocery:"shop",clothing_store:"shop",alcohol_shop:"shop",gym:"gym"};
+var SHOP={restaurant:"food",fast_food:"food",cafe:"cafe",bakery:"cafe",ice_cream:"cafe",bar:"bar",beer:"bar",lodging:"stay",grocery:"shop",clothing_store:"shop",alcohol_shop:"shop",gym:"gym",parking:"park"};
 function build(buf,cc,fix,perM){
   var L=layers(buf),P={},labels=[],roads=[],shops=[];
   function path(k){return P[k]||(P[k]=new Path2D());}

@@ -334,7 +334,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="14";
+var hayC={},APPV="15";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -975,7 +975,7 @@ function saveForm(){
 }
 
 /* ---------- 내 장소: 식당·카페처럼 직접 저장한 곳. 이 휴대폰에만 저장 ---------- */
-var MCAT={food:["🍽️","식당"],cafe:["☕","카페"],bar:["🍺","술집"],shop:["🛍️","가게"],stay:["🛏️","숙소"],gym:["🏋️","운동"],etc:["📍","기타"]};
+var MCAT={food:["🍽️","식당"],cafe:["☕","카페"],bar:["🍺","술집"],shop:["🛍️","가게"],stay:["🛏️","숙소"],gym:["🏋️","운동"],park:["🅿️","주차장"],etc:["📍","기타"]};
 var my=(function(){
   function num(v,a,b){v=+v;return isFinite(v)&&v>=a&&v<=b?v:null;}
   function str(v,n){return String(v==null?"":v).slice(0,n);}
@@ -1106,9 +1106,9 @@ function myPlaceHtml(p){
   h+='<div class="qa"><button data-my="onmap"'+I+'><span>'+ic(IC.pin)+'</span>지도에서</button><a href="https://map.kakao.com/link/to/'+encodeURIComponent(p.n.replace(/[,\/]/g," "))+','+ll+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>길찾기</a><a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>네이버</a>'+(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>저장한 링크</a>':'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>구글</a>')+'</div>';
   h+='<div class="cardp" style="margin-top:22px"><div class="seg3 n2" style="margin-top:0" role="group" aria-label="상태"><button data-my="st" data-v="v"'+I+' aria-pressed="'+(p.s==="v")+'">다녀왔어요</button><button data-my="st" data-v="w"'+I+' aria-pressed="'+(p.s==="w")+'">가고싶어요</button></div><div class="stars" style="margin-top:16px"><b style="font-size:14px">별점</b><div role="group" aria-label="별점">';
   for(var i=1;i<=5;i++)h+='<button data-my="star" data-v="'+i+'"'+I+' class="'+(p.r>=i?'on':'')+'" aria-label="'+i+'점">★</button>';
-  h+='</div></div><label class="fld">메모<textarea rows="3" maxlength="1000" data-mf="m"'+I+' placeholder="맛, 분위기, 주차, 다음에 먹을 메뉴 등">'+esc(p.m)+'</textarea></label></div>';
+  h+='</div></div><label class="fld">메모<textarea rows="3" maxlength="1000" data-mf="m"'+I+' placeholder="'+(p.c==="park"?'요금, 무료 시간, 입구 위치, 자리 여유 등':'맛, 분위기, 주차, 다음에 먹을 메뉴 등')+'">'+esc(p.m)+'</textarea></label></div>';
   h+='<div class="h2">방문 기록<span>'+(p.vs.length?p.vs.length+'번':'')+'</span></div>';
-  h+=p.vs.map(function(v,k){var K=I+' data-k2="'+k+'"';return '<div class="cardp vis"><div class="two"><label class="fld">날짜<input type="date" data-mf="d"'+K+' value="'+esc(v.d)+'"></label><label class="fld">쓴 돈 (원)<input type="number" inputmode="numeric" min="0" data-mf="p"'+K+' value="'+esc(v.p)+'" placeholder="예) 12000"></label></div><label class="fld">먹은 것 · 한 일<input type="text" maxlength="200" data-mf="t"'+K+' value="'+esc(v.t)+'" placeholder="예) 순대국밥, 친구랑"></label><button class="del" data-my="vdel"'+K+'>이 기록 지우기</button></div>';}).join("");
+  h+=p.vs.map(function(v,k){var K=I+' data-k2="'+k+'"';return '<div class="cardp vis"><div class="two"><label class="fld">날짜<input type="date" data-mf="d"'+K+' value="'+esc(v.d)+'"></label><label class="fld">'+(p.c==="park"?'주차비 (원)':'쓴 돈 (원)')+'<input type="number" inputmode="numeric" min="0" data-mf="p"'+K+' value="'+esc(v.p)+'" placeholder="예) 12000"></label></div><label class="fld">'+(p.c==="park"?'주차 메모':'먹은 것 · 한 일')+'<input type="text" maxlength="200" data-mf="t"'+K+' value="'+esc(v.t)+'" placeholder="'+(p.c==="park"?'예) 지하 2층 B구역, 2시간':'예) 순대국밥, 친구랑')+'"></label><button class="del" data-my="vdel"'+K+'>이 기록 지우기</button></div>';}).join("");
   h+='<button class="more" data-my="vadd"'+I+'>+ 방문 기록 추가</button>';
   h+='<div class="h2">장소 정보</div><div class="cardp"><label class="fld" style="margin-top:0">이름<input type="text" maxlength="60" data-mf="n"'+I+' value="'+esc(p.n)+'"></label><label class="fld">주소<input type="text" maxlength="120" data-mf="a"'+I+' value="'+esc(p.a)+'"></label><span class="fld">종류</span>'+catTags(p.c,"cat").replace(/data-my="cat"/g,'data-my="cat"'+I)+'<div class="row"><button class="btn" data-my="move"'+I+'>위치 옮기기</button><button class="btn red" data-my="del"'+I+'>장소 지우기</button></div></div>';
   h+='<p class="small">직접 가 본 곳이 오픈스트리트맵에 없다면 <a href="https://www.openstreetmap.org/note/new#map=19/'+p.la.toFixed(5)+'/'+p.lo.toFixed(5)+'" target="_blank" rel="noopener">여기서 알려줄 수 있어요</a>. 누구나 보는 지도이니 네이버·구글에서 베낀 내용은 적지 마세요.</p></div>';
@@ -1185,7 +1185,7 @@ function takeShare(){
   if(f){startPick(d,[f.x,f.y],TL.live()?TL.zFor(f.dong?15:Math.min(14.5,lg2(Math.min(vw/f.w,vh*.5/f.h)/TL.zFor(0))+.6)):TL.oldMax*.3,f.name+" 근처까지 왔어요. 확대해서 가운데 표시를 가게에 맞춰주세요.");return;}
   startPick(d,null,Math.max(z,zmin*1.5),"글에서 위치를 찾지 못했어요. 지도를 움직여 가게에 맞춰주세요.");
 }
-function guessCat(n){return /카페|커피|coffee|cafe|베이커리|빵|스타벅스|디저트/i.test(n)?"cafe":/호텔|모텔|펜션|게스트|리조트|hotel/i.test(n)?"stay":/크로스핏|crossfit|헬스|짐$|gym|피트니스/i.test(n)?"gym":/호프|포차|맥주|이자카야|(^|\s)바$|pub/i.test(n)?"bar":/마트|편의점|백화점|시장$|스토어/.test(n)?"shop":"food";}
+function guessCat(n){return /주차장|주차타워|parking/i.test(n)?"park":/카페|커피|coffee|cafe|베이커리|빵|스타벅스|디저트/i.test(n)?"cafe":/호텔|모텔|펜션|게스트|리조트|hotel/i.test(n)?"stay":/크로스핏|crossfit|헬스|짐$|gym|피트니스/i.test(n)?"gym":/호프|포차|맥주|이자카야|(^|\s)바$|pub/i.test(n)?"bar":/마트|편의점|백화점|시장$|스토어/.test(n)?"shop":"food";}
 
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-my]");if(!t)return;

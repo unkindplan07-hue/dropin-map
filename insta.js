@@ -17,6 +17,7 @@ var INSTA={
  b50:"crossfit20tr", /* CrossFit Igong */
  b56:"crossfitroughfield", /* CrossFit RoughField */
  b57:"crossfit_gzone", /* CrossFit G Zone */
+ b58:"crossfit101", /* CrossFit 101 */
  b59:"getit_crossfit", /* Get It CrossFit */
  b60:"crossfit_goroket", /* CrossFit Goroket */
  b61:"crossfitleben", /* CrossFit Leben */
@@ -27,6 +28,7 @@ var INSTA={
  b78:"crossfit_hyper", /* CrossFit HYPER */
  b82:"pulseon_cf", /* Pulse on CrossFit */
  b93:"posscf", /* Poss CrossFit */
+ b102:"cf_gk_02", /* CrossFit Get Knowledge 2 */
  b103:"crossfit_respect", /* CrossFit Respect */
  b105:"crossfit_pitbull", /* CrossFit Pitbull */
  b107:"crossfit_apex", /* CrossFit Gunja */
@@ -34,6 +36,7 @@ var INSTA={
  b113:"crossfitmaru", /* CrossFit Maru */
  b114:"crossfit_kargo", /* CrossFit KAAGO */
  b117:"crossfit.buff", /* CrossFit Buff */
+ b118:"moonlight_crossfit", /* Moonlight CrossFit */
  b121:"crossfit.mate", /* CrossFit MATE */
  b123:"crossfit.marvel", /* CrossFit Marvel */
  b127:"rocksteadycrossfit", /* CrossFit Rock Steady */
@@ -92,6 +95,7 @@ var INSTA={
  b335:"ultimate_training.headbox", /* 얼티밋크로스핏서울대점 */
  b336:"ultimate_training.sillimbox", /* 얼티밋트레이닝 신림점 */
  b338:"woori_crossfit_sl", /* 우리크로스핏 신림 */
+ b340:"crossfit_kutagym", /* 크로스핏 쿠타짐 본점 */
  b348:"painstorms", /* 페인스톰 아차산 */
  b353:"truefit_gaebong", /* 크로스핏트루 */
  b355:"woori_crossfit_gsd", /* 우리크로스핏 지엘짐 가산 */
@@ -112,6 +116,7 @@ var INSTA={
  b424:"crossfitable_gy", /* 크로스핏 에이블 거여 */
  b425:"crossfitable_2ah", /* 크로스핏 에이블 문정점 */
  b428:"crossfit_hip_stage", /* 크로스핏 힙스터 */
+ b429:"crossfitstb_bmrunninglab", /* 크로스핏STB 잠실 */
  b436:"cftrue_2", /* 트루핏 크로스핏&HYROX */
  b437:"ys.cfpre", /* 프리크로스핏 */
  b442:"habit._.training", /* 크로스핏 해빗트레이닝 */
@@ -140,6 +145,7 @@ var INSTA={
  b586:"crossfit_haechi", /* 크로스핏 해치 월피동 */
  b593:"crossfitganji", /* CrossFit GANJI */
  b607:"cfhotplace_guseong", /* 크로스핏 핫플레이스 구성역점 */
+ b609:"moonlight_sb", /* 문라잇크로스핏 성복점 */
  b626:"crossfit_5gym", /* 크로스핏오짐 */
  b630:"crossfitdgym", /* 크로스핏 디짐 평택 */
  b639:"crossfit_snail", /* 크로스핏 스네일 하남 */

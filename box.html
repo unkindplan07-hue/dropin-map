@@ -435,7 +435,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="61";
+var hayC={},APPV="62";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -2112,7 +2112,8 @@ function refreshAfter(id){
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-act]");if(!t)return;
   var act=t.getAttribute("data-act"),id=t.getAttribute("data-id"),b=id?boxById(id):null;
-  if(act==="tab"){setTab(t.getAttribute("data-t"));}
+  if(act==="tab"){var t1=t.getAttribute("data-t"),again=t1==="map"&&tab==="map"&&!pbox;setTab(t1);
+    if(again){openRegs(false);closeSheet();qi.blur();if(qs){qs=qi.value="";NPB="";}goHome();}}   /* 지도를 보다가 "찾기"를 또 누르면 전국 지도로 */
   else if(act==="close"){closeSheet();}
   else if(act==="open"){if(b){if(tab!=="map")setTab("map");hidePlace();select(b,true);}}
   else if(act==="place"){if(b)openPlace(b);}

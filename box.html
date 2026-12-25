@@ -134,7 +134,8 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 .mmb{max-width:420px;margin:0 auto;background:#fff;border-radius:24px;padding:14px 16px 16px;box-shadow:0 20px 50px rgba(18,18,18,.3)}.mmh{display:flex;align-items:center;justify-content:space-between}.mmh b{font-size:17px}.mmh button{width:44px;height:44px;margin-right:-10px;border:0;background:none;font-size:16px;color:var(--mut)}
 #mmd[hidden]{display:none}#memo .seg3 .has::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7C3AED;margin-left:6px;vertical-align:middle}#memo .seg3 [data-v="1"].has::after{background:#F59E0B}
 #memo .seg3{margin:6px 0 10px}.mmi{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);margin:0 2px 10px}.mmi[hidden]{display:none}.mmi input{border:0;border-radius:12px;background:#F6F6F6;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);min-width:130px}
-#mmt{display:block;width:100%;margin-top:4px;border:0;border-radius:16px;background:#F6F6F6;padding:14px;font:inherit;font-size:16px;line-height:1.55;resize:none;color:var(--ink)}#mmt:focus{outline:2px solid #7C3AED}
+#mmt,#rpt{display:block;width:100%;margin-top:4px;border:0;border-radius:16px;background:#F6F6F6;padding:14px;font:inherit;font-size:16px;line-height:1.55;resize:none;color:var(--ink)}#mmt:focus,#rpt:focus{outline:2px solid #7C3AED}
+.rpb{display:block;width:100%;margin-top:14px;font-weight:500;color:var(--mut)}.rpb b{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.rpn{margin:2px 0 10px;font-size:14px;color:var(--mut);overflow-wrap:anywhere}#memo .tags{margin:0 0 10px}
 .mmo{display:block;border:0;background:none;padding:12px 2px 0;font-size:13px;color:var(--mut)}.mmf{display:flex;gap:8px;margin-top:12px}.mmf .btn{flex:none;text-align:center}.mmf .go{flex:1}
 #czp .t{box-shadow:inset 0 0 0 2px var(--ink)}
 #czp b{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-weight:700;line-height:1.1}#czp u{text-decoration:none;font-size:15px}#czp em{font-style:normal;font-size:11px}#czp span{display:none}
@@ -416,7 +417,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="46";
+var hayC={},APPV="47";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -813,7 +814,7 @@ function placeHtml(b){
   h+='<div class="irow">'+ic(IC.globe)+'<div><small>공식 페이지</small><span style="color:var(--acct)">'+(lnk?esc(lnk.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):(b.f&1?'공식 명단에 없는 박스예요':'공식 페이지 주소 없음'))+'</span></div>'+(lnk?'<a class="go" href="'+esc(lnk)+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>';
   h+='<div class="irow">'+ic(IC.insta)+'<div><small>인스타그램</small><span'+(insta(b)?' style="color:var(--acct)">@'+esc(insta(b)):'>아직 계정을 못 찾았어요')+'</span></div><a class="go" href="'+esc(instaUrl(b))+'" target="_blank" rel="noopener">'+(insta(b)?'열기':'찾기')+' ↗</a></div>';
   h+='<div class="irow">'+ic(IC.phone)+'<div><small>영업시간 · 전화</small><span class="m">공식 페이지나 '+esc(CFG.mapName)+'에서 확인해요</span></div></div></div>';
-  h+='<p class="small">'+(b.f&2?'문을 닫았거나 이름이 바뀌었을 수 있어요. 가기 전에 네이버 지도에서 확인하세요. ':'')+(b.f&4?'정확한 번지를 찾지 못해 근처에 찍은 위치예요. ':'')+esc(CFG.posNote)+'</p></section>';
+  h+='<p class="small">'+(b.f&2?'문을 닫았거나 이름이 바뀌었을 수 있어요. 가기 전에 네이버 지도에서 확인하세요. ':'')+(b.f&4?'정확한 번지를 찾지 못해 근처에 찍은 위치예요. ':'')+esc(CFG.posNote)+'</p>'+(b.cu?'':'<button class="btn rpb" data-rp="open" data-id="'+b.id+'">틀린 정보가 있나요? <b>수정 제보</b></button>')+'</section>';
   /* 내 기록 */
   h+='<section class="sec" id="pm"'+(ptab==="pm"?"":" hidden")+'><div class="cardp"><div class="seg3 n3" style="margin-top:0" role="group" aria-label="내 상태"><button data-act="st" data-v="n" data-id="'+b.id+'" aria-pressed="'+(s==="n")+'">아직</button><button data-act="st" data-v="v" data-id="'+b.id+'" aria-pressed="'+(s==="v")+'">다녀옴</button><button data-act="st" data-v="w" data-id="'+b.id+'" aria-pressed="'+(s==="w")+'">가고싶어요</button></div>';
   if(s==="v"){
@@ -852,13 +853,13 @@ function growWod(el){
   el.style.height="auto";el.style.height=el.scrollHeight+"px";pl.scrollTop=y;
 }
 function hidePlace(){
-  if(MM)memoEnd();
+  if(MM)memoEnd();if(RP)rpEnd();
   if(pbox==="evs"||pbox==="card"){CDN++;if(CD&&CD.url)URL.revokeObjectURL(CD.url);CD=null;var em=document.getElementById("memo");em.hidden=true;em.textContent="";}
   if(ED)edEnd();
   pbox=null;document.getElementById("place").classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");
 }
 function closePlace(){var was=pbox;hidePlace();if(was&&history.state&&history.state.p){try{history.back();}catch(e){}}}
-window.addEventListener("popstate",function(){if(pbox)hidePlace();});
+window.addEventListener("popstate",function(){if(RP){rpEnd();try{history.pushState({p:1},"");}catch(e){}return;}if(pbox)hidePlace();});
 
 /* 탭 */
 var LVI=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg>'];
@@ -875,6 +876,33 @@ function setTab(t){
   else{measure();}
 }
 function groupKeys(groups){return CFG.order(Object.keys(groups),groups);}
+/* 정보 수정 제보: 박스 상세 위에 뜨는 창. promo.js의 REPORT_URL(카카오톡 오픈채팅)이 있으면 내용을 복사하고 채팅방을 열며, 없으면 복사만 함 */
+var RP=null,RPK=[["주소·위치","예) 큰길 건너 새 건물 2층으로 옮겼어요"],["가격·시간","예) 드랍인 25,000원이에요"],["인스타그램","예) 계정은 @crossfit_box 예요"],["문 닫음","예) 지난달에 문을 닫았어요 (안 적어도 돼요)"],["기타","예) 박스 이름이 바뀌었어요"]];
+function rpUrl(){return typeof REPORT_URL==="string"&&/^https:\/\//.test(REPORT_URL)?REPORT_URL:"";}
+function rpOpen(b){
+  var m=document.getElementById("memo");RP={b:b,k:0};
+  m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="정보 수정 제보"><div class="mmh"><b>정보 수정 제보</b><button data-rp="close" aria-label="닫기">✕</button></div><p class="rpn">'+esc(b.n)+'</p><div class="tags" role="group" aria-label="무엇이 틀렸나요">'+RPK.map(function(x,i){return '<button data-rp="k" data-v="'+i+'">'+x[0]+'</button>';}).join("")+'</div><textarea id="rpt" rows="4" maxlength="500" aria-label="맞는 정보"></textarea><p class="evn">'+(rpUrl()?'누르면 내용이 복사되고 카카오톡 채팅방이 열려요. 붙여넣어 보내주세요.':'제보 받는 채팅방을 준비하고 있어요. 지금은 내용 복사만 돼요.')+'</p><div class="mmf"><button class="btn go" data-rp="send">'+(rpUrl()?'복사하고 카카오톡 열기':'제보 내용 복사')+'</button></div></div>';
+  m.hidden=false;rpKind(0);
+}
+function rpKind(k){RP.k=k;document.querySelectorAll('#memo [data-rp="k"]').forEach(function(x,i){x.setAttribute("aria-pressed",String(i===k));});document.getElementById("rpt").placeholder=RPK[k][1];}
+function rpEnd(){RP=null;var m=document.getElementById("memo");m.hidden=true;m.textContent="";}
+function rpSend(){
+  var t=document.getElementById("rpt"),v=t.value.trim(),b=RP.b,u=rpUrl(),x;
+  if(!v&&RP.k!==3){toast("맞는 정보를 적어주세요");t.focus();return;}
+  x="[정보 수정 제보]\n박스: "+b.n+" ("+(CFG.subOf(b)||"-")+")\n번호: "+b.id+"\n종류: "+RPK[RP.k][0]+(v?"\n내용: "+v:"");
+  function ok(){if(RP)rpEnd();toast(u?"복사했어요. 채팅방에 붙여넣으세요":"제보 내용을 복사했어요");}
+  function no(){if(RP){t.value=x;t.focus();t.select();}toast("복사가 안 됐어요. 글을 직접 복사해 주세요");}
+  try{navigator.clipboard.writeText(x).then(ok,no);}catch(_){no();}
+  if(u)window.open(u,"_blank","noopener");
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest&&ev.target.closest("[data-rp]");if(!t)return;var k=t.getAttribute("data-rp"),b;
+  if(k==="open"){b=boxById(t.getAttribute("data-id"));if(b)rpOpen(b);}
+  else if(!RP)return;
+  else if(k==="close")rpEnd();
+  else if(k==="k")rpKind(+t.getAttribute("data-v"));
+  else if(k==="send")rpSend();
+});
 /* 홍보 배너: promo.js에 적은 것 가운데 기간이 맞고 오늘 닫지 않은 하나. 찾는 중이거나 다른 보기에서는 숨김 */
 function adHtml(){
   if(flt!=="all"||qs.trim()||typeof PROMO==="undefined"||!Array.isArray(PROMO))return "";

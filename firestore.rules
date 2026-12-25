@@ -34,6 +34,14 @@ service cloud.firestore {
           && existsAfter(/databases/$(db)/documents/keeps/$(id + '-' + request.auth.uid)));
       allow delete: if admin() || (me() && resource.data.uid == request.auth.uid);
     }
+    // 마지막 새 글 시각. 새 글과 함께일 때만 바뀜 (알림용)
+    match /meta/{x} {
+      allow read: if true;
+      allow create, update: if x == 'new' && me() && request.resource.data.keys().hasOnly(['s','at']) && txt(request.resource.data.s, 1, 60)
+        && request.resource.data.at == request.time
+        && !exists(/databases/$(db)/documents/spots/$(request.resource.data.s))
+        && getAfter(/databases/$(db)/documents/spots/$(request.resource.data.s)).data.uid == request.auth.uid;
+    }
     match /keeps/{kid} {
       allow create: if me() && request.resource.data.keys().hasOnly(['s']) && txt(request.resource.data.s, 1, 60)
         && kid == request.resource.data.s + '-' + request.auth.uid

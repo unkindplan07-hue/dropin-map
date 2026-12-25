@@ -270,6 +270,11 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .qa svg{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qa [aria-disabled="true"]{opacity:.4}
 @media(max-width:360px){.qa a,.qa button{font-size:10.5px;letter-spacing:-.05em}.qa a span,.qa button span{width:48px;height:48px}}
+.gob{margin-top:20px;border-radius:20px;background:#fff;padding:14px 16px;box-shadow:0 1px 2px rgba(18,18,18,.04),0 4px 14px rgba(18,18,18,.04)}
+.gos{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}.gos span{flex:1;min-width:0}.gos b,.goh b{display:block;font-size:15px}.gos small,.goh small{font-size:12.5px;color:var(--mut)}.gos i{flex:none;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--ink);border-radius:12px;padding:9px 14px}
+.goh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;flex-wrap:wrap}.goh button{min-height:44px;margin:-10px 0;padding:0;border:0;background:none;font-size:12.5px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.gow{display:flex;gap:8px;margin-top:10px}.gow a{flex:1;min-width:0;border-radius:14px;background:#F5F5F5;padding:10px 6px;text-align:center}.gow small{display:block;font-size:12px;color:var(--mut)}.gow b{display:block;margin-top:2px;font-size:15px;letter-spacing:-.02em}
+.km{font-style:normal;font-weight:700;color:var(--ink)}
 .ptabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1.5px solid #DEDEDE;margin-top:22px}
 .ptabs button{height:46px;border:0;background:transparent;font-size:15px;color:var(--mut);margin-bottom:-1.5px}
 .ptabs button[aria-selected="true"]{font-weight:900;color:var(--ink);border-bottom:3px solid var(--ink)}
@@ -417,7 +422,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="50";
+var hayC={},APPV="51";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -719,7 +724,8 @@ function link(b){var o=CFG.official(b);return o;}
 function peek(b,keep){
   var s=st(b.id),r=rec[b.id]||{};
   var h='<div class="pk-h">'+mono(b,48)+'<div class="pk-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(b.a?' · '+esc(b.a):'')+'</span></div><button class="x" data-act="close" aria-label="닫기">✕</button></div>';
-  h+='<div class="pk-c">'+kind(b)+(drop(b)?'<i class="ch dp">드랍인 '+dropP(drop(b))+'</i>':'')+(b.y?'<i class="ch">'+esc(CFG.yrsText(b))+'</i>':'')+(s==="v"?'<i class="ch g">다녀왔어요'+(r.r?' · ★'+r.r:'')+'</i>':s==="w"?'<i class="ch w">가고싶어요</i>':'')+'</div>';
+  var tr=trip(b);
+  h+='<div class="pk-c">'+(tr&&tr.k<1500?'<i class="ch">'+kmT(tr.k)+(tr.sea?'':' · 차로 약 '+minT(tr.car))+'</i>':'')+kind(b)+(drop(b)?'<i class="ch dp">드랍인 '+dropP(drop(b))+'</i>':'')+(b.y?'<i class="ch">'+esc(CFG.yrsText(b))+'</i>':'')+(s==="v"?'<i class="ch g">다녀왔어요'+(r.r?' · ★'+r.r:'')+'</i>':s==="w"?'<i class="ch w">가고싶어요</i>':'')+'</div>';
   h+='<div class="pk-b"><button class="bt ghost'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">★</button>';
   h+='<button class="bt pri'+(s==="v"?' done':'')+'" data-act="st" data-v="'+(s==="v"?'n':'v')+'" data-id="'+b.id+'">'+(s==="v"?'✓ 다녀왔어요':'다녀왔어요')+'</button>';
   h+='<button class="bt ghost txt" data-act="place" data-id="'+b.id+'">자세히 ›</button></div>';
@@ -737,7 +743,7 @@ function select(b,fly){
 }
 function rowHtml(b,act){
   var s=st(b.id),r=rec[b.id]||{};
-  return '<button class="lr" data-act="'+act+'" data-id="'+b.id+'">'+mono(b,44)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(b.a?' · '+esc(b.a):'')+'</span>'+(drop(b)?'<span class="dpt">드랍인 '+dropP(drop(b))+'</span>':'')+'</span>'+(r.r?'<span class="stv" style="color:var(--wish);font-size:13px;font-weight:700">★'+r.r+'</span>':'')+'<i class="sm'+(s==="v"?' v':s==="w"?' w':'')+'">'+(s==="v"?'✓':s==="w"?'★':'')+'</i></button>';
+  return '<button class="lr" data-act="'+act+'" data-id="'+b.id+'">'+mono(b,44)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+(ME&&crow(b)<1500?'<em class="km">'+kmT(crow(b))+'</em> · ':'')+esc(CFG.subOf(b))+(b.a?' · '+esc(b.a):'')+'</span>'+(drop(b)?'<span class="dpt">드랍인 '+dropP(drop(b))+'</span>':'')+'</span>'+(r.r?'<span class="stv" style="color:var(--wish);font-size:13px;font-weight:700">★'+r.r+'</span>':'')+'<i class="sm'+(s==="v"?' v':s==="w"?' w':'')+'">'+(s==="v"?'✓':s==="w"?'★':'')+'</i></button>';
 }
 
 /* 느낌: 고른 것만 보여주고, 버튼을 누르면 목록이 열림. 직접 적은 느낌은 다음에도 고를 수 있음 */
@@ -775,6 +781,48 @@ function feelAdd(id){
   feelTxt="";feelSet(id,t,true);el=document.getElementById("feelt");if(el)el.focus({preventScroll:true});
 }
 
+/* 거리와 시간: 내 위치에서 직선거리를 재고, 길이 돌아가는 만큼 늘려서 어림함. 실제 시간은 카카오맵이 보여줌. 내 위치는 저장하지 않음 */
+function gpsOf(b){if(b.la!=null&&b.lo!=null)return [b.la,b.lo];return PX.unproj(b.x,b.y2);}
+function crow(b){
+  if(!ME)return null;var q=gpsOf(b),R=Math.PI/180,u=Math.sin((q[0]-ME.la)*R/2),v=Math.sin((q[1]-ME.lo)*R/2);
+  return 12742*Math.asin(Math.sqrt(u*u+Math.cos(ME.la*R)*Math.cos(q[0]*R)*v*v));
+}
+function kmT(k){return k<1?Math.max(50,Math.round(k*20)*50)+"m":k<10?k.toFixed(1)+"km":Math.round(k)+"km";}
+function minT(m){m=m<20?Math.max(1,Math.round(m)):Math.round(m/5)*5;return m<60?m+"분":Math.floor(m/60)+"시간"+(m%60?" "+m%60+"분":"");}
+function inJeju(la,lo){return la<33.7&&lo<127.2;}
+function trip(b){   /* 도로 거리(km)와 분. 차는 시내·간선·고속 구간으로 나눠 계산 */
+  var k=crow(b);if(k==null)return null;
+  var q=gpsOf(b),d=k*(k<30?1.35:1.25),sea=inJeju(q[0],q[1])!==inJeju(ME.la,ME.lo);
+  return {k:k,sea:sea,car:3+Math.min(d,5)/20*60+Math.min(15,Math.max(0,d-5))/32*60+Math.max(0,d-20)/90*60,bus:d<=40?8+d/22*60:0,walk:d<=4?d/4.2*60:0};
+}
+function goHtml(b){
+  var t=trip(b),h='<div class="gob" id="gob" data-id="'+b.id+'">';
+  if(!t)return h+'<button class="gos" data-go="ask"><span><b>여기서 얼마나 걸릴까요?</b><small>내 위치로 거리와 시간을 알려드려요</small></span><i>보기</i></button></div>';
+  if(t.k>1500)return h+'<p class="goh"><b>거리를 계산할 수 없어요</b><small>지금 위치가 한국 밖으로 나와요</small></p></div>';
+  var q=gpsOf(b),to=encodeURIComponent(b.n.replace(/[,\/]/g," "))+","+q[0].toFixed(6)+","+q[1].toFixed(6),me=encodeURIComponent("내 위치")+","+ME.la.toFixed(6)+","+ME.lo.toFixed(6);
+  function w(m,n,v){return '<a href="https://map.kakao.com/link/by/'+m+'/'+me+'/'+to+'" target="_blank" rel="noopener"><small>'+n+'</small><b>'+v+'</b></a>';}
+  h+='<div class="goh"><b>내 위치에서 '+kmT(t.k)+'</b><button data-go="ask">위치 새로고침</button></div>';
+  if(t.sea)return h+'<p class="small">바다를 건너야 해서 비행기나 배를 타야 해요. 걸리는 시간은 계산하지 않았어요.</p></div>';
+  h+='<div class="gow">'+w("car","자동차","약 "+minT(t.car))+w("traffic","대중교통",t.bus?"약 "+minT(t.bus):"시간 보기")+(t.walk?w("walk","걸어서","약 "+minT(t.walk)):"")+'</div>';
+  return h+'<p class="small">직선거리로 어림한 시간이라 교통 상황에 따라 달라요. 누르면 카카오맵에서 실제 시간과 길을 볼 수 있어요.'+(b.f&4?' 이 박스는 위치가 정확하지 않아 차이가 더 날 수 있어요.':'')+'</p></div>';
+}
+/* 내 위치를 받아 둠. quiet: 이미 허락한 경우에만 조용히 */
+function getMe(ok,quiet){
+  if(!navigator.geolocation){if(!quiet)toast("이 기기에서는 내 위치를 쓸 수 없어요");return;}
+  if(!quiet)toast("내 위치를 찾는 중…");
+  navigator.geolocation.getCurrentPosition(function(p){
+    ME={la:p.coords.latitude,lo:p.coords.longitude,t:Date.now()};if(ok)ok();goFresh();
+  },function(e){if(!quiet)toast(e&&e.code===1?"휴대폰 설정에서 위치를 허용해 주세요":"위치를 찾지 못했어요. 잠시 뒤 다시 눌러주세요");},{enableHighAccuracy:!quiet,timeout:10000,maximumAge:60000});
+}
+function goFresh(){
+  var e=document.getElementById("gob"),b=e&&(boxById(e.getAttribute("data-id"))||myById(e.getAttribute("data-id")));
+  if(b)e.outerHTML=goHtml(b);if(tab==="list")renderList();paint();
+}
+function goAuto(){   /* 박스를 열 때: 전에 허락했고 위치가 5분 넘게 지났으면 새로 받음 */
+  if(ME&&Date.now()-ME.t<3e5||!navigator.permissions||!navigator.permissions.query)return;
+  navigator.permissions.query({name:"geolocation"}).then(function(p){if(p.state==="granted")getMe(null,true);}).catch(function(){});
+}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-go]");if(t)getMe(function(){toast("지금 위치로 계산했어요");});});
 /* 박스 상세 (전체 화면) */
 /* 인스타그램 (insta.js). 계정을 모르면 검색으로 연결 */
 function insta(b){return typeof INSTA!=="undefined"&&!b.cu&&INSTA[b.id]||"";}
@@ -806,6 +854,7 @@ function placeHtml(b){
   h+=(lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>공식 페이지</a>':'<a aria-disabled="true"><span>'+ic(IC.globe)+'</span>공식 페이지</a>');
   h+='<a href="'+esc(instaApp(b)||instaUrl(b))+'"'+(instaApp(b)?'':' target="_blank"')+' rel="noopener"><span>'+ic(IC.insta)+'</span>'+(insta(b)?'인스타그램':'인스타 찾기')+'</a>';
   h+='<button data-act="copy" data-id="'+b.id+'"><span>'+ic(IC.copy)+'</span>주소 복사</button><button data-act="open" data-id="'+b.id+'"><span>'+ic(IC.pin)+'</span>지도 보기</button></div>';
+  h+=goHtml(b);
   h+='<div class="ptabs" role="tablist"><button role="tab" data-act="ptab" data-t="pi" aria-selected="'+(ptab==="pi")+'">정보</button><button role="tab" data-act="ptab" data-t="pm" aria-selected="'+(ptab==="pm")+'">내 기록</button></div>';
   /* 정보 */
   h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'>'+dropHtml(b)+'<div class="tiles" style="margin-top:14px"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
@@ -840,7 +889,7 @@ function placeBar(b){
 }
 var ptab="pi";   /* 박스 상세에서 보고 있는 칸: pi 정보, pm 내 기록 */
 function openPlace(b,keep){
-  if(!keep){ptab="pi";feelOn=false;feelTxt="";}
+  if(!keep){ptab="pi";feelOn=false;feelTxt="";goAuto();}
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
   pbox=b.id;document.getElementById("pbody").innerHTML=placeHtml(b);document.getElementById("pbar").innerHTML=placeBar(b);
   pl.classList.add("on");document.getElementById("pbar").classList.add("on");document.body.classList.add("placeon");
@@ -1377,6 +1426,7 @@ function myPlaceHtml(p){
   var h='<div class="ph" style="--pc:#6D28D9" data-l=""><div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><div><button class="rb" data-my="share"'+I+' aria-label="공유">'+ic(IC.share)+'</button></div></div><div class="pl2" style="font-size:64px;line-height:1">'+MCAT[p.c][0]+'</div></div><div class="pb2">';
   h+='<div class="pk-c" style="margin:0"><i class="ch u">내 장소</i><i class="ch">이 휴대폰에만 저장</i></div><h1 id="myh">'+esc(p.n)+'</h1><p class="meta">'+esc(mySub(p))+'</p>';
   h+='<div class="qa"><button data-my="onmap"'+I+'><span>'+ic(IC.pin)+'</span>지도에서</button><a href="https://map.kakao.com/link/to/'+encodeURIComponent(p.n.replace(/[,\/]/g," "))+','+ll+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>길찾기</a><a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>네이버</a>'+(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>저장한 링크</a>':'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>구글</a>')+'</div>';
+  h+=goHtml(p);
   h+='<div class="cardp" style="margin-top:22px"><div class="seg3 n2" style="margin-top:0" role="group" aria-label="상태"><button data-my="st" data-v="v"'+I+' aria-pressed="'+(p.s==="v")+'">다녀왔어요</button><button data-my="st" data-v="w"'+I+' aria-pressed="'+(p.s==="w")+'">가고싶어요</button></div><div class="stars" style="margin-top:16px"><b style="font-size:14px">별점</b><div role="group" aria-label="별점">';
   for(var i=1;i<=5;i++)h+='<button data-my="star" data-v="'+i+'"'+I+' class="'+(p.r>=i?'on':'')+'" aria-label="'+i+'점">★</button>';
   h+='</div></div>'+feelHtml(p.id)+'<label class="fld">메모<textarea rows="3" maxlength="1000" data-mf="m"'+I+' placeholder="'+(p.c==="park"?'요금, 무료 시간, 입구 위치, 자리 여유 등':'맛, 분위기, 주차, 다음에 먹을 메뉴 등')+'">'+esc(p.m)+'</textarea></label></div>';
@@ -1388,7 +1438,7 @@ function myPlaceHtml(p){
   return h;
 }
 function openMy(p,keep){
-  if(!keep){feelOn=false;feelTxt="";}
+  if(!keep){feelOn=false;feelTxt="";goAuto();}
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
   pbox=p.id;document.getElementById("pbody").innerHTML=myPlaceHtml(p);document.getElementById("pbar").classList.remove("on");
   pl.classList.add("on");document.body.classList.add("placeon");pl.scrollTop=keep?y:0;
@@ -2056,14 +2106,11 @@ function meHtml(){
   return '<div class="me" style="transform:translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)"></div>';
 }
 document.getElementById("loc").onclick=function(){
-  if(!navigator.geolocation){toast("이 기기에서는 내 위치를 쓸 수 없어요");return;}
-  toast("내 위치를 찾는 중…");
-  navigator.geolocation.getCurrentPosition(function(pos){
-    ME={la:pos.coords.latitude,lo:pos.coords.longitude};
+  getMe(function(){
     var w=PX.proj(ME.lo,ME.la);
-    if(w[0]<0||w[1]<0||w[0]>WW||w[1]>WH){toast("지도 밖이라 표시할 수 없어요");paint();return;}
-    closeSheet();flyTo(Math.max(z,TL.live()?TL.zFor(13):z*2),w[0],w[1],Math.min(90,vh*.12));paint();
-  },function(){toast("위치를 쓸 수 없어요 (권한이나 이 화면의 제한)");},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+    if(w[0]<0||w[1]<0||w[0]>WW||w[1]>WH){toast("지도 밖이라 표시할 수 없어요");return;}
+    closeSheet();flyTo(Math.max(z,TL.live()?TL.zFor(13):z*2),w[0],w[1],Math.min(90,vh*.12));
+  });
 };
 window.addEventListener("online",function(){if(TL.state==="fail"){TL.state="unknown";tileProbe();}});
 if(TL.on)tileProbe();

@@ -229,14 +229,7 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .sm.v{background:var(--grn);border-color:var(--grn);color:#fff}.sm.w{background:var(--wishs);border-color:var(--wishs);color:var(--wish)}
 .more{display:block;width:100%;margin-top:14px;height:48px;border-radius:14px;border:1.5px solid #DBDBDB;background:#fff;font-weight:700}
 /* 내 기록 */
-.hero{border-radius:28px;background:var(--ink);color:#fff;padding:22px;display:flex;align-items:center;gap:22px;margin-top:18px;box-shadow:0 14px 36px rgba(18,18,18,.22)}
-.ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;flex:none}
-.ring>div{width:94px;height:94px;border-radius:50%;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.ring .p{font-size:27px;line-height:1}.ring small{font-size:11px;color:#CBCBCB}
-.hero .tx{min-width:0;display:flex;flex-direction:column;gap:6px}
-.hero .tx>span{font-size:13px;font-weight:700;color:#CBCBCB}
-.hero .n{font-size:46px;line-height:1;color:#34D399}.hero .n i{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:15px;color:#CBCBCB;margin-left:6px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.rc3{margin-top:18px!important}.rc3 .tile{padding:14px 12px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .tile{border-radius:20px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:84px;justify-content:space-between}
 .tile span{font-size:12px;font-weight:700;color:var(--mut)}.tile b{font-size:26px;line-height:1}.tile b i{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}
 .h2{margin:26px 0 10px;font-size:17px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline}
@@ -435,7 +428,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="62";
+var hayC={},APPV="63";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -711,7 +704,6 @@ var CFG={
  regionOf:function(b){return b.sd;},regionName:function(k){return k;},regionLabel:function(b){return b.sd;},
  order:function(keys){var o=SD.concat(["직접"]),r=o.filter(function(k){return keys.indexOf(k)>=0;});keys.forEach(function(k){if(r.indexOf(k)<0)r.push(k);});return r;},
  chipKeys:function(cnt){var ks=SD.filter(function(k){return cnt[k];});Object.keys(cnt).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k);});return ks;},
- areaStat:function(a){var mv={},mt={};a.forEach(function(b){if(b.m==null)return;mt[b.m]=1;if(st(b.id)==="v")mv[b.m]=1;});return [Object.keys(mv).length,Object.keys(mt).length,"정복한 동네"];},
  zsel:function(){return 5;},
  ll:function(b){return [PRJ.B0-b.y2/PRJ.K,b.x/(PRJ.C*PRJ.K)+PRJ.L0];},
  posNote:"핀 위치는 주소로 찾은 자리라 실제 건물과 조금 다를 수 있어요. 가기 전에 길찾기로 확인하세요. 별점과 메모는 이 휴대폰에만 저장되는 내 기록이에요.",
@@ -1263,10 +1255,8 @@ document.addEventListener("click",function(ev){
 });
 function renderRec(){
   var a=all(),vis=a.filter(function(b){return st(b.id)==="v";}),wish=a.filter(function(b){return st(b.id)==="w";});
-  var rated=vis.filter(function(b){return rec[b.id].r;}),avg=rated.length?(rated.reduce(function(s,b){return s+rec[b.id].r;},0)/rated.length).toFixed(1):"-";
-  var pc0=a.length?vis.length/a.length*100:0,as=CFG.areaStat(a);
-  var h='<div class="hero"><div class="ring" style="background:conic-gradient(#34D399 0 '+Math.max(pc0,vis.length?1:0).toFixed(1)+'%,rgba(255,255,255,.16) 0)"><div><span class="num p">'+fp(pc0)+'%</span><small>정복</small></div></div><div class="tx"><span>정복한 박스</span><div class="num n">'+vis.length+'<i>/ '+a.length.toLocaleString()+'곳</i></div><span style="font-weight:400">'+(vis.length?'멋져요! 계속 가볼까요?':'아직 다녀온 곳이 없어요')+'</span></div></div><button class="cdb" data-card="open">정복 카드 공유하기</button>';
-  h+='<div class="tiles"><div class="tile"><span>'+esc(as[2])+'</span><b class="num">'+as[0]+'<i>곳</i></b></div><div class="tile"><span>평균 별점</span><b class="num">'+avg+'</b></div><div class="tile"><span>가고싶어요</span><b class="num" style="color:var(--wish)">'+wish.length+'<i>곳</i></b></div></div>';
+  var rated=vis.filter(function(b){return rec[b.id].r;});
+  var h='<div class="tiles rc3">'+[["다녀왔어요",vis.length,"var(--grn)"],["가고싶어요",wish.length,"var(--wish)"],["아직이에요",a.length-vis.length-wish.length,"var(--ink)"]].map(function(x){return '<div class="tile"><span>'+x[0]+'</span><b class="num" style="color:'+x[2]+'">'+x[1].toLocaleString()+'<i>곳</i></b></div>';}).join("")+'</div><button class="cdb" data-card="open">정복 카드 공유하기</button>';
   var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);cnt[k]=(cnt[k]||0)+1;if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;});
   var keys=CFG.order(Object.keys(cnt),cnt,vc).slice(0,CFG.maxBars);
   h+='<div class="h2">지역별 정복<span>다녀온 박스 / 전체</span></div><div class="cardw">';

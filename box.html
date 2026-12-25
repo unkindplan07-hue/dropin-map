@@ -118,8 +118,8 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 #czp button{position:absolute;left:calc(var(--c)*var(--w));top:0;width:calc(var(--w) - var(--g));height:calc(var(--s) - var(--g));margin:0 calc(var(--g)/2);padding:0;border:0;border-radius:min(12px,calc(var(--s)*.24));background:#EEEEEE;color:var(--ink);overflow:hidden;text-align:left}
 #czp .su u{color:#C0392B}#czp .f{background:#F9F9F9}#czp .l1,.czg .l1{background:#7FDBA6}#czp .l1 u{color:inherit}#czp .lp,.czg .lp{background:#FFD98A}#czp .ev,.czg .ev{background:#F4695F}#czp .ev u{color:inherit}#czp .hr,.czg em.hr{background:#8DB8F8}#czp .hr u{color:inherit}
 #czp .ec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(3px,22%);background:#E5392E}.z2 #czp .ec::after,.z2 #czp .hc::before{height:8px}
-#czp .hc::before{content:"";position:absolute;left:0;right:0;top:0;height:max(3px,22%);background:#2F6BD8}.czl button.hb{color:#1F4FA8}.evr.hr::before{background:#5C93EC}.evr.hr b i{color:#1F4FA8;background:#E7F0FE}
-.czl{display:flex;gap:8px;padding:10px 0 0}.czl button{flex:1;min-width:0;height:44px;border:0;border-radius:14px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#B3261E}
+#czp .hc::before{content:"";position:absolute;left:0;right:0;top:0;height:max(3px,22%);background:#2F6BD8}.czg button.hb{color:#1F4FA8}.evr.hr::before{background:#5C93EC}.evr.hr b i{color:#1F4FA8;background:#E7F0FE}
+.czg.czl{padding-top:4px}.czg button{display:flex;align-items:center;gap:5px;margin:-14px -4px;padding:14px 4px;border:0;background:none;font:inherit;font-weight:700;color:#B3261E}
 .cdb{display:block;width:100%;margin:12px 0 0;padding:15px;border:0;border-radius:16px;background:#121212;color:#fff;font:inherit;font-size:15px;font-weight:700}
 .cdm{max-height:calc(100dvh - 104px);overflow-y:auto}.cdi{display:flex;justify-content:center;height:max(210px,min(500px,calc(100dvh - 400px)))}.cdi img{height:100%;aspect-ratio:9/16;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
 .cdl{display:block;margin:4px auto -8px;min-height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
@@ -336,7 +336,7 @@ body.sheeton #attr{display:none}
     <button id="lvb" aria-pressed="false"></button>
   </section>
 
-  <section class="view" id="v-cal" aria-label="캘린더"><div class="czb"><div class="czh"><h1>캘린더</h1><button id="czt" data-cal="home" title="처음 크기로"></button><button class="now" data-cal="now">오늘</button></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span><span><em class="ev"></em>대회 신청일</span><span class="hw">누르면 색칠 · 꾹 누르면 메모</span></div><div class="czl"><button data-cal="evs">대회 일정 ›</button><button class="hb" data-cal="hero">히어로 와드 ›</button></div></div></section>
+  <section class="view" id="v-cal" aria-label="캘린더"><div class="czb"><div class="czh"><h1>캘린더</h1><button id="czt" data-cal="home" title="처음 크기로"></button><button class="now" data-cal="now">오늘</button></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span><span><em class="ev"></em>대회 신청일</span></div><div class="czg czl"><button data-cal="evs">대회 일정 ›</button><button class="hb" data-cal="hero">히어로 와드 ›</button><span class="hw">누르면 색칠 · 꾹 누르면 메모</span></div></div></section>
   <section class="view" id="v-rec" aria-label="내 기록"><div class="scr"><h1>내 기록</h1><div id="rbody"></div></div></section>
   <section class="view" id="v-set" aria-label="설정"><div class="scr"><h1>설정</h1><div id="sbody"></div></div></section>
 </div>
@@ -423,7 +423,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="54";
+var hayC={},APPV="55";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];

@@ -78,7 +78,7 @@ body.placeon #tabs{display:none}
 #nls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 14px 18px}#near.min #nls{visibility:hidden}#near.off{background:none;box-shadow:none;transition:none}#near.off #nhd,#near.off #nls{display:none}
 .nr{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-bottom:8px;padding:12px 14px;border:0;border-radius:18px;background:var(--card);text-align:left}.nr>span{flex:1;min-width:0}.nr b{display:block;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}.nr small{display:block;font-size:13px;color:var(--mut)}.nr small i{font-style:normal;font-weight:700;color:var(--grn)}.nr small i.w{color:var(--wish)}.nr em{flex:none;font-style:normal;font-size:15px;font-weight:800}.nr em.q{font-size:12.5px;font-weight:500;color:var(--mut)}.nr .em{flex:none;font-size:22px}
 #nls .more{margin-top:4px}#nls .empty{padding:14px 6px}#nls .ad{margin-bottom:8px}
-#nbt{position:absolute;right:14px;bottom:calc(100% + 34px);display:flex;gap:8px}#nbt button{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--card);font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(18,18,18,.18)}#nbt [hidden]{display:none}#near.max #nbt,#near.max .plus{display:none}#near .plus{position:absolute;left:14px;bottom:calc(100% + 34px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 4px 14px rgba(18,18,18,.18)}#near .plus svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#nbt{position:absolute;right:66px;bottom:calc(100% + 24px);display:flex;gap:8px}#nbt button{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--card);font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(18,18,18,.18)}#nbt [hidden]{display:none}#near.max #nbt,#near.max .plus{display:none}#near .plus{position:absolute;right:14px;bottom:calc(100% + 24px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 4px 14px rgba(18,18,18,.18)}#near .plus[aria-expanded="true"] svg{transform:rotate(45deg)}#pmn{position:absolute;right:14px;bottom:calc(100% + 77px);width:190px;padding:6px;border-radius:18px;background:var(--card);box-shadow:0 8px 28px rgba(18,18,18,.26);transform-origin:calc(100% - 22px) 100%;animation:pmn .16s ease-out}html[data-dk] #pmn{box-shadow:0 0 0 1px #3A3A3A,0 8px 28px rgba(0,0,0,.6)}#pmn button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;font-size:15px;font-weight:700;text-align:left}#pmn button:active{background:var(--fill)}#pmn svg{flex:none;width:21px;height:21px;fill:none;stroke:var(--acct);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@keyframes pmn{from{opacity:0;transform:translateY(10px) scale(.96)}}@media (prefers-reduced-motion:reduce){#pmn{animation:none}}#near .plus svg{transition:transform .16s;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .wzr{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-bottom:8px;padding:12px 16px;border:0;border-radius:18px;background:var(--bg);text-align:left}.wzr>span{flex:1;min-width:0}.wzr b{display:block;font-size:16px;overflow-wrap:anywhere}.wzr small{font-size:13px;color:var(--mut)}.wzr .em{flex:none;font-size:24px}.wzh{margin:14px 4px 8px;font-size:13px;font-weight:700;color:var(--mut)}.wzr.s{min-height:54px;padding:8px 16px}.wzr.s b{font-size:15px}
 .banner{position:absolute;left:16px;right:72px;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:7;background:var(--ink);color:var(--inv);border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;box-shadow:var(--sh)}
 .banner button{border:1px solid;background:transparent;color:inherit;border-radius:10px;padding:4px 10px;font-size:12px}
@@ -327,7 +327,7 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 @media (prefers-reduced-motion:reduce){#near,.tgl i::after,#regb svg{transition:none}#sheet{transition:none}}
 
 /* 상세 지도 */
-#attr{position:absolute;left:16px;bottom:calc(var(--nav) + var(--nh,84px) + 8px);z-index:4;font-size:10.5px;color:var(--mut2);background:var(--glass);border-radius:8px;padding:2px 7px;pointer-events:auto}
+#attr{position:absolute;left:16px;bottom:calc(var(--nav) + var(--nh,84px) + 2px);z-index:4;font-size:10.5px;color:var(--mut2);background:var(--glass);border-radius:8px;padding:2px 7px;pointer-events:auto}
 body.sheeton #attr{display:none}
 .me{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2F5BFF;border:3px solid #fff;box-shadow:0 0 0 8px rgba(47,91,255,.2),0 2px 8px rgba(11,18,32,.3);pointer-events:none}
 .lg{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:14px}.lg i{display:block;width:34px;height:6px;border-radius:3px;flex:none}.lg i.dash{background:repeating-linear-gradient(90deg,#B4BAC4 0 6px,transparent 6px 10px);height:3px}
@@ -351,7 +351,7 @@ body.sheeton #attr{display:none}
       <div id="fpan" hidden><b>보기</b><div class="pills" id="seg" role="group" aria-label="보기"><button data-f="all" data-g="box" aria-pressed="true">전체</button><button data-f="d" data-g="box" aria-pressed="false">드랍인 정보</button><button data-f="v" data-g="box" aria-pressed="false">다녀옴</button><button data-f="w" data-g="box" aria-pressed="false">가고싶어요</button><button data-f="n" data-g="box" aria-pressed="false">아직</button><button data-f="p" data-g="food" aria-pressed="false">내 장소</button></div><b>지역</b>
       <div class="regs" id="chips" role="group" aria-label="지역 고르기"></div></div>
     </div>
-    <section id="near" aria-label="가까운 곳"><button class="plus" data-add="open" aria-label="기록·올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="nbt"><button id="zf">전국 지도</button><button id="loc">내 위치</button></div><div id="nhd"><button id="ngr" aria-label="목록 펼치기"><i></i></button><div><h2 id="nti"></h2><span id="nac"></span></div></div><div id="nls"></div></section>
+    <section id="near" aria-label="가까운 곳"><div id="pmn" role="menu" aria-label="기록·올리기" hidden></div><button class="plus" data-add="open" aria-label="기록·올리기" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="nbt"><button id="zf">전국 지도</button><button id="loc">내 위치</button></div><div id="nhd"><button id="ngr" aria-label="목록 펼치기"><i></i></button><div><h2 id="nti"></h2><span id="nac"></span></div></div><div id="nls"></div></section>
     <button id="lvb" aria-pressed="false"></button>
   </section>
 
@@ -445,7 +445,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="73";
+var hayC={},APPV="74";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -2374,7 +2374,7 @@ function regText(){
 function nearOn(){return LOC||MD==="food"||activeSd!==null||!!qs.trim()||flt!=="all"&&flt!=="d";}
 function nearSize(){
   var top=document.querySelector(".topbar .trow").getBoundingClientRect().height+48+8+12+12,r=vp.getBoundingClientRect(),st0=document.querySelector(".topbar").getBoundingClientRect().top-r.top-12;
-  var on=nearOn();NH=!on?22:NP==="min"?NMIN:NP==="mid"?Math.round((vh-NAVH)*.5-20):Math.round(vh-NAVH-top-Math.max(0,st0));
+  var on=nearOn();NH=!on?0:NP==="min"?NMIN:NP==="mid"?Math.round((vh-NAVH)*.5-20):Math.round(vh-NAVH-top-Math.max(0,st0));
   document.getElementById("v-map").style.setProperty("--nh",NH+"px");NE.className=on?NP:"off";
   document.getElementById("ngr").setAttribute("aria-label",NP==="min"?"목록 펼치기":NP==="mid"?"목록 크게 보기":"목록 줄이기");
 }
@@ -2452,9 +2452,20 @@ function wzShow(ti,body){
   m.innerHTML='<div class="mmb pst" role="dialog" aria-modal="true" aria-label="'+ti+'"><div class="mmh"><b>'+ti+'</b><button data-rp="close" aria-label="닫기">✕</button></div><div class="evl">'+body+'</div></div>';m.hidden=false;
 }
 function wzRow(at,em,b,sm,c){return '<button class="wzr'+(c||"")+'" '+at+'>'+(em?'<span class="em" style="flex:none" aria-hidden="true">'+em+'</span>':'')+'<span><b>'+esc(b)+'</b>'+(sm?'<small>'+esc(sm)+'</small>':'')+'</span></button>';}
+/* + 를 누르면 버튼 위로 올라오는 목록. 바깥을 누르면 닫힘 */
+var PMI={rec:'<path d="M6.5 8v8M3.500 10v4M17.500 8v8M20.500 10v4M6.500 12h11"/>',post:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 21v-7h-2.500V7c0-2.500 1-4 2.500-4z"/>'};
+function pmOff(){var m=document.getElementById("pmn");if(m.hidden)return;m.hidden=true;document.querySelector(".plus").setAttribute("aria-expanded","false");NE.style.zIndex="";}
 function addOpen(){
-  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게"):""));
+  var m=document.getElementById("pmn");if(!m.hidden){pmOff();return;}
+  function r(k,t){return '<button role="menuitem" data-add="'+k+'">'+ic(PMI[k])+t+'</button>';}
+  m.innerHTML=r("rec","오늘 운동 기록")+(fbOn?r("post","맛집 올리기"):"");
+  m.hidden=false;NE.style.zIndex=12;document.querySelector(".plus").setAttribute("aria-expanded","true");
 }
+/* 바깥을 누르면 닫히기만 하고, 그 아래 있던 것은 눌리지 않게 */
+var PMT=0;
+document.addEventListener("pointerdown",function(e){PMT=0;if(document.getElementById("pmn").hidden||e.target.closest&&e.target.closest("#pmn,.plus"))return;pmOff();PMT=Date.now();e.stopPropagation();},true);
+document.addEventListener("click",function(e){if(PMT&&Date.now()-PMT<700){e.stopPropagation();e.preventDefault();}PMT=0;},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")pmOff();});
 function recList(){
   var q=finder(document.getElementById("wzq").value),a=all(),l,B=meIn()&&{la:ME.la,lo:ME.lo},ti;
   if(q)l=a.filter(q);
@@ -2480,8 +2491,9 @@ function postStart(){
 function pickHere(){activeSd=null;LOC=false;startPick({},[(HB[0]+HB[2])/2,(HB[1]+HB[3])/2],zmin,"지도를 확대해서 가운데 표시를 가게에 맞춰주세요.");stats();}
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-add]");if(!t)return;var k=t.getAttribute("data-add"),v=t.getAttribute("data-v"),id=t.getAttribute("data-id"),b=id&&boxById(id),p;
-  if(k==="open"){openRegs(false);addOpen();}
-  else if(k==="rec")recStart();
+  if(k==="open"){openRegs(false);qi.blur();addOpen();return;}
+  pmOff();
+  if(k==="rec")recStart();
   else if(k==="post")postStart();
   else if(k==="loc")getMe(function(){if(pbox==="wz"&&document.getElementById("wzq"))recStart();});
   else if(k==="box"&&b){

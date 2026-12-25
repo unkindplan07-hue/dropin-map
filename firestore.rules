@@ -87,23 +87,30 @@ service cloud.firestore {
         && request.resource.data.s == (request.resource.data.r == 3 ? timestamp.value(0) : resource.data.s);
     }
     function cleared() { return admin() && only(['r','s']); }
+    // 추천(1)과 비추천(-1). 표시와 점수가 같이, 표시가 바뀐 만큼만 바뀔 때만
+    function vote(id) { return /databases/$(db)/documents/votes/$(id + '-' + request.auth.uid); }
+    function was(id) { return exists(vote(id)) ? get(vote(id)).data.get('v', 1) : 0; }
+    function now(id) { return existsAfter(vote(id)) ? getAfter(vote(id)).data.get('v', 1) : 0; }
+    function score(id) {
+      return getAfter(/databases/$(db)/documents/posts/$(id)).data.k - get(/databases/$(db)/documents/posts/$(id)).data.k;
+    }
 
     match /posts/{id} {
       allow read: if shown() || admin() || mine();
       allow create: if turn(id) && id.matches('^[A-Za-z0-9]{20}$')
-        && request.resource.data.keys().hasOnly(['uid','nk','c','t','m','b','at','s','k','n','r','lc'])
+        && request.resource.data.keys().hasOnly(['uid','nk','c','t','m','b','at','s','k','n','r','lc','p'])
         && request.resource.data.keys().hasAll(['uid','nk','c','t','m','b','at','s','k','n','r','lc'])
         && request.resource.data.uid == request.auth.uid && nick(request.resource.data.nk) && post(request.resource.data)
         && request.resource.data.at == request.time && request.resource.data.s == request.time
-        && request.resource.data.k == 0 && request.resource.data.n == 0 && request.resource.data.r == 0 && request.resource.data.lc == '';
+        && request.resource.data.k == 0 && request.resource.data.n == 0 && request.resource.data.r == 0 && request.resource.data.lc == ''
+        // p: 사진 크기. 사진과 같이 올릴 때만
+        && (!('p' in request.resource.data) || (request.resource.data.p is string && request.resource.data.p.matches('^[0-9]{2,4}x[0-9]{2,4}$')
+          && existsAfter(/databases/$(db)/documents/pics/$(id))));
       allow update: if cleared() || flagged(id + '-' + request.auth.uid)
         // 내 글 고치기
         || (mine() && only(['c','t','m','b']) && post(request.resource.data))
-        // 추천과 추천 취소: 표시와 같이 바뀔 때만
-        || (me() && only(['k']) && request.resource.data.k == resource.data.k + 1
-          && !exists(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)) && existsAfter(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)))
-        || (me() && only(['k']) && request.resource.data.k == resource.data.k - 1
-          && exists(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)) && !existsAfter(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)))
+        // 추천·비추천과 취소
+        || (me() && only(['k']) && was(id) != now(id) && request.resource.data.k == resource.data.k + now(id) - was(id))
         // 댓글 수: 댓글을 쓰거나 지울 때 같이
         || (me() && only(['n','lc']) && request.resource.data.n == resource.data.n + 1 && txt(request.resource.data.lc, 20, 20)
           && !exists(/databases/$(db)/documents/posts/$(id)/cm/$(request.resource.data.lc)) && existsAfter(/databases/$(db)/documents/posts/$(id)/cm/$(request.resource.data.lc)))
@@ -126,11 +133,26 @@ service cloud.firestore {
       }
     }
     match /votes/{vid} {
-      allow create: if me() && request.resource.data.keys().hasOnly(['p']) && txt(request.resource.data.p, 20, 20)
-        && vid == request.resource.data.p + '-' + request.auth.uid
-        && getAfter(/databases/$(db)/documents/posts/$(request.resource.data.p)).data.k == get(/databases/$(db)/documents/posts/$(request.resource.data.p)).data.k + 1;
+      allow create: if me() && request.resource.data.keys().hasOnly(['p','v']) && txt(request.resource.data.p, 20, 20)
+        && request.resource.data.get('v', 1) in [1, -1] && vid == request.resource.data.p + '-' + request.auth.uid
+        && score(request.resource.data.p) == request.resource.data.get('v', 1);
+      allow update: if me() && vid == resource.data.p + '-' + request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v']) && request.resource.data.get('v', 1) in [1, -1]
+        && request.resource.data.get('v', 1) != resource.data.get('v', 1)
+        && score(resource.data.p) == request.resource.data.get('v', 1) - resource.data.get('v', 1);
       allow delete: if me() && vid == resource.data.p + '-' + request.auth.uid
-        && getAfter(/databases/$(db)/documents/posts/$(resource.data.p)).data.k == get(/databases/$(db)/documents/posts/$(resource.data.p)).data.k - 1;
+        && score(resource.data.p) == 0 - resource.data.get('v', 1);
+    }
+    // 글에 붙은 사진(줄인 JPEG). 글과 같이만 올리고, 글이 가려지면 사진도 안 보임
+    match /pics/{id} {
+      allow get: if resource == null || admin() || mine()
+        || get(/databases/$(db)/documents/posts/$(id)).data.s > timestamp.date(2020, 1, 1);
+      allow create: if me() && request.resource.data.keys().hasOnly(['uid','d']) && request.resource.data.uid == request.auth.uid
+        && request.resource.data.d is bytes && request.resource.data.d.size() > 100 && request.resource.data.d.size() <= 300000
+        && !exists(/databases/$(db)/documents/posts/$(id))
+        && getAfter(/databases/$(db)/documents/posts/$(id)).data.uid == request.auth.uid
+        && getAfter(/databases/$(db)/documents/posts/$(id)).data.p is string;
+      allow delete: if admin() || mine();
     }
     match /turns/{uid} {
       allow create, update: if me() && uid == request.auth.uid && request.resource.data.keys().hasOnly(['d','at'])

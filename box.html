@@ -127,9 +127,7 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 #czp .ec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(3px,22%);background:#E5392E}.z2 #czp .ec::after,.z2 #czp .hc::before{height:8px}
 #czp .hc::before{content:"";position:absolute;left:0;right:0;top:0;height:max(3px,22%);background:#2F6BD8}.czg button.hb{color:#1F4FA8}.evr.hr::before{background:#5C93EC}.evr.hr b i{color:#1F4FA8;background:#E7F0FE}
 .czg.czl{padding-top:4px}.czg button{display:flex;align-items:center;gap:5px;margin:-14px -4px;padding:14px 4px;border:0;background:none;font:inherit;font-weight:700;color:#B3261E}
-.cdb{display:block;width:100%;margin:12px 0 0;padding:15px;border:0;border-radius:16px;background:#121212;color:#fff;font:inherit;font-size:15px;font-weight:700}
-.cdm{max-height:calc(100dvh - 104px);overflow-y:auto}.cdi{display:flex;justify-content:center;height:max(210px,min(500px,calc(100dvh - 400px)))}.cdi img{height:100%;aspect-ratio:9/16;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
-.cdl{display:block;margin:4px auto -8px;min-height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+
 .evl{max-height:min(64vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:4px -4px 0;padding:0 4px}.evs1{max-height:32vh;margin-bottom:10px}
 .evr{position:relative;padding:12px 0 12px 14px;border-top:1px solid var(--line)}.evr:first-child{border-top:0}.evr::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:#F4695F}
 .evr b,.evr span{display:block;word-break:keep-all;overflow-wrap:anywhere}.evr b{font-size:15px;line-height:1.4}.evr b i{font-style:normal;font-size:11px;font-weight:700;color:#B3261E;background:#FDECEA;border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}.evr b i.no{color:#666;background:#EEE;margin:0 0 0 6px}.evr span{font-size:13px;line-height:1.5;color:var(--mut)}
@@ -428,7 +426,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="63";
+var hayC={},APPV="64";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -929,7 +927,7 @@ function growWod(el){
 }
 function hidePlace(){
   if(MM)memoEnd();if(RP){RP.w=0;rpEnd();}
-  if(pbox==="evs"||pbox==="card"){CDN++;if(CD&&CD.url)URL.revokeObjectURL(CD.url);CD=null;var em=document.getElementById("memo");em.hidden=true;em.textContent="";}
+  if(pbox==="evs"){var em=document.getElementById("memo");em.hidden=true;em.textContent="";}
   if(ED)edEnd();
   pbox=null;document.getElementById("place").classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");
 }
@@ -1199,67 +1197,13 @@ function renderList(){
   else if(n<rows.length)h+='<button class="more" data-act="more">더 보기 ('+(rows.length-n).toLocaleString()+'곳 남음)</button>';
   document.getElementById("lbody").innerHTML=h;
 }
-/* 정복 카드: 다녀온 동네를 칠한 지도를 인스타 스토리 크기(1080×1920) 그림으로 만듦. 박스 이름·날짜·메모는 넣지 않음 */
-var CD=null,CDN=0,cdDark=true,APPURL="https://unkindplan07-hue.github.io/dropin-map/";
-function cardDraw(dark){
-  var c=document.createElement("canvas"),g=c.getContext("2d"),a=all(),v=a.filter(function(b){return st(b.id)==="v";}),mu={},rg={};
-  var T=dark?{b:"#121212",i:"#FFFFFF",m:"#B5B5B5",l:"#343434"}:{b:"#F6F6F6",i:"#121212",m:"#666666",l:"#DCDCDC"},K='"Noto Sans KR",sans-serif',N='"Space Grotesk","Noto Sans KR",sans-serif';
-  v.forEach(function(b){if(b.m!=null)mu[b.m]=1;if(SD.indexOf(b.sd)>=0)rg[b.sd]=(rg[b.sd]||0)+1;});
-  var ks=Object.keys(rg).sort(function(x,y){return rg[y]-rg[x]||SD.indexOf(x)-SD.indexOf(y);});
-  c.width=1080;c.height=1920;g.fillStyle=T.b;g.fillRect(0,0,1080,1920);g.textBaseline="alphabetic";
-  function tx(t,x,y,f,col,al){g.font=f;g.fillStyle=col;g.textAlign=al||"left";g.fillText(t,x,y);return g.measureText(t).width;}
-  tx("드랍인 정복 지도",90,220,"700 40px "+K,"#FF4F00");
-  var w=tx(String(v.length),82,430,"700 230px "+N,T.i);tx("곳 정복",82+w+22,430,"900 84px "+K,T.i);
-  tx("전국 "+a.length.toLocaleString()+"곳 중 "+fp(v.length/a.length*100)+"%"+(ks.length?" · 17개 시도 중 "+ks.length+"곳":""),90,508,"500 40px "+K,T.m);
-  var s=1.12,ox=34,oy=548,R=v.length>60?6:9;   /* 육지가 가운데 오는 자리 */g.save();g.translate(ox,oy);g.scale(s,s);
-  MP.forEach(function(p,i){g.fillStyle=mu[i]?"#FF4F00":T.l;g.fill(p,"evenodd");});
-  g.strokeStyle=T.b;g.lineWidth=.5;MP.forEach(function(p){g.stroke(p);});g.lineWidth=1.8;g.stroke(LN.prov);g.restore();
-  v.forEach(function(b){g.beginPath();g.arc(ox+b.x*s,oy+b.y2*s,R,0,7);g.fillStyle="#FF4F00";g.fill();g.lineWidth=R*.39;g.strokeStyle="#FFFFFF";g.stroke();});
-  tx(ks.slice(0,4).map(function(k){return k+" "+rg[k];}).join("  ·  ")+(ks.length>4?"  외 "+(ks.length-4)+"곳":""),540,1690,"700 44px "+K,T.i,"center");
-  tx(APPURL.replace(/^https:\/\/|\/$/g,""),540,1756,"500 30px "+K,T.m,"center");
-  return c;
-}
-function openCard(){
-  if(!all().some(function(b){return st(b.id)==="v";})){toast("다녀온 박스가 한 곳이라도 있으면 만들 수 있어요");return;}
-  if(pbox)hidePlace();var m=document.getElementById("memo");pbox="card";
-  m.innerHTML='<div class="mmb cdm" role="dialog" aria-modal="true" aria-label="정복 카드"><div class="mmh"><b>정복 카드</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="cdi"><img id="cdi" alt=""></div><div class="seg3 n2" role="group" aria-label="카드 색" style="margin:12px 0 0"><button data-card="tone" data-v="1">검정</button><button data-card="tone" data-v="0">흰색</button></div><div class="mmf"><button class="btn" data-card="save">저장</button><button class="btn go" data-card="send">공유하기</button></div><button class="cdl" data-card="link">앱 주소 복사 (스토리 링크용)</button></div>';
-  m.hidden=false;if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
-  cardMake();
-}
-function cardMake(){
-  var n=++CDN,dk=cdDark,t="드랍인 정복 지도곳전국중개시도외 "+SD.join("");
-  document.querySelectorAll('#memo [data-card="tone"]').forEach(function(b){b.setAttribute("aria-pressed",String((b.getAttribute("data-v")==="1")===dk));});
-  if(CD&&CD.url)URL.revokeObjectURL(CD.url);CD=null;
-  /* 글꼴이 늦거나 인터넷이 없으면 기본 글꼴로 그림 */
-  var f=document.fonts&&document.fonts.load?Promise.all(["500 40px","700 40px","900 84px"].map(function(q){return document.fonts.load(q+' "Noto Sans KR"',t);}).concat(document.fonts.load('700 230px "Space Grotesk"',"0123456789"))).catch(function(){}):Promise.resolve();
-  Promise.race([f,new Promise(function(y){setTimeout(y,1500);})]).then(function(){
-    if(n!==CDN)return;
-    cardDraw(dk).toBlob(function(bl){
-      if(n!==CDN)return;if(!bl){toast("그림을 만들지 못했어요");return;}
-      CD={blob:bl,url:URL.createObjectURL(bl)};var im=document.getElementById("cdi");im.src=CD.url;im.alt="정복 카드 미리보기";
-    },"image/png");
-  });
-}
-function cardSave(){var a=document.createElement("a");a.href=CD.url;a.download="dropin-card.png";document.body.appendChild(a);a.click();a.remove();toast("안 되면 그림을 꾹 눌러 저장하세요");}
-document.addEventListener("click",function(ev){
-  var t=ev.target.closest&&ev.target.closest("[data-card]");if(!t)return;var k=t.getAttribute("data-card");
-  if(k==="open")openCard();
-  else if(k==="tone"){cdDark=t.getAttribute("data-v")==="1";cardMake();}
-  else if(k==="link"){try{navigator.clipboard.writeText(APPURL).then(function(){toast("앱 주소를 복사했어요");},function(){toast(APPURL);});}catch(_){toast(APPURL);}}
-  else if(!CD)toast("그림을 만드는 중이에요");
-  else if(k==="save")cardSave();
-  else{
-    var fl=null;try{fl=new File([CD.blob],"dropin-card.png",{type:"image/png"});}catch(_){}
-    if(fl&&navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl]}).catch(function(x){if(x&&x.name!=="AbortError"&&CD)cardSave();});else cardSave();
-  }
-});
 function renderRec(){
   var a=all(),vis=a.filter(function(b){return st(b.id)==="v";}),wish=a.filter(function(b){return st(b.id)==="w";});
   var rated=vis.filter(function(b){return rec[b.id].r;});
-  var h='<div class="tiles rc3">'+[["다녀왔어요",vis.length,"var(--grn)"],["가고싶어요",wish.length,"var(--wish)"],["아직이에요",a.length-vis.length-wish.length,"var(--ink)"]].map(function(x){return '<div class="tile"><span>'+x[0]+'</span><b class="num" style="color:'+x[2]+'">'+x[1].toLocaleString()+'<i>곳</i></b></div>';}).join("")+'</div><button class="cdb" data-card="open">정복 카드 공유하기</button>';
+  var h='<div class="tiles rc3">'+[["다녀왔어요",vis.length,"var(--grn)"],["가고싶어요",wish.length,"var(--wish)"],["아직이에요",a.length-vis.length-wish.length,"var(--ink)"]].map(function(x){return '<div class="tile"><span>'+x[0]+'</span><b class="num" style="color:'+x[2]+'">'+x[1].toLocaleString()+'<i>곳</i></b></div>';}).join("")+'</div>';
   var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);cnt[k]=(cnt[k]||0)+1;if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;});
   var keys=CFG.order(Object.keys(cnt),cnt,vc).slice(0,CFG.maxBars);
-  h+='<div class="h2">지역별 정복<span>다녀온 박스 / 전체</span></div><div class="cardw">';
+  h+='<div class="cardw" style="margin-top:14px" role="group" aria-label="지역별로 다녀온 박스">';
   keys.forEach(function(k){var v=vc[k]||0;h+='<div class="bar"><span class="nm">'+esc(CFG.regionName(k))+'</span><span class="tr"><i style="width:'+Math.max(v?4:0,v/cnt[k]*100).toFixed(1)+'%"></i></span><span class="fr num">'+v+'<em> / '+cnt[k]+'</em></span></div>';});
   h+='</div>';
   var mv=my.list.filter(function(p){return p.s==="v";}).sort(function(a,b){return String((b.vs[0]||{}).d||"").localeCompare(String((a.vs[0]||{}).d||""));});
@@ -1960,7 +1904,7 @@ function memoEnd(){
   if(saveCal())toast(q.del===1?"일정을 지웠어요":q.del===0?"메모를 지웠어요":"저장했어요");uiRefresh();
 }
 document.addEventListener("input",function(ev){if(!MM)return;if(ev.target.id==="mmt")MM.t[MM.k]=ev.target.value;else if(ev.target.id==="mmh")MM.h=ev.target.value;else return;memoTabs();});
-document.addEventListener("click",function(ev){if((MM||pbox==="evs"||pbox==="card")&&ev.target.id==="memo")closePlace();});
+document.addEventListener("click",function(ev){if((MM||pbox==="evs")&&ev.target.id==="memo")closePlace();});
 /* 달력에서 날짜를 누르면: 바로 글을 쓰는 화면. 제목·박스 없이 적은 글이 있으면 이어서 씀 */
 function openDay(d){
   var e=dayNote(d)||newEnt({d:d,c:d<=today()?"wod":"plan"});openEnt(e,true);

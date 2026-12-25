@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // 아래 따옴표 안에 관리자 계정의 "사용자 UID"를 붙여넣으세요
+    function admin() { return request.auth != null && request.auth.uid == '여기에_관리자_UID'; }
+    function me() { return request.auth != null; }
+    function txt(v, a, b) { return v is string && v.size() >= a && v.size() <= b; }
+
+    match /spots/{id} {
+      // 승인된 글은 누구나, 기다리는 글은 관리자와 쓴 사람만
+      allow read: if resource.data.ok == true || admin() || (me() && resource.data.uid == request.auth.uid);
+      // 새 글은 항상 "확인 전"으로만, 한 사람이 최대 30곳
+      allow create: if me()
+        && id.matches('^[A-Za-z0-9]+_([0-9]|[12][0-9])$') && id.split('_')[0] == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','ok','k','at','n','c','a','la','lo','r','w','m','t','by','nk','b'])
+        && request.resource.data.keys().hasAll(['uid','ok','k','at','n','c','a','la','lo','r','w','m','t','by','nk','b'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ok == false && request.resource.data.k == 0
+        && request.resource.data.at == request.time
+        && txt(request.resource.data.n, 1, 60) && request.resource.data.c in ['food','cafe','bar']
+        && txt(request.resource.data.a, 0, 120)
+        && request.resource.data.la is number && request.resource.data.la >= 32 && request.resource.data.la <= 40
+        && request.resource.data.lo is number && request.resource.data.lo >= 123 && request.resource.data.lo <= 133
+        && request.resource.data.r is int && request.resource.data.r >= 1 && request.resource.data.r <= 5
+        && txt(request.resource.data.w, 1, 80) && txt(request.resource.data.m, 1, 200)
+        && txt(request.resource.data.t, 0, 60) && request.resource.data.by in ['회원','코치','드랍인']
+        && txt(request.resource.data.nk, 1, 12) && txt(request.resource.data.b, 0, 12);
+      // 관리자는 승인만, 다른 사람은 "담기" 숫자를 한 번에 1만 (담았다는 표시를 같이 남길 때만)
+      allow update: if (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok']) && request.resource.data.ok is bool)
+        || (me() && resource.data.ok == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['k'])
+          && request.resource.data.k == resource.data.k + 1
+          && !exists(/databases/$(db)/documents/keeps/$(id + '-' + request.auth.uid))
+          && existsAfter(/databases/$(db)/documents/keeps/$(id + '-' + request.auth.uid)));
+      allow delete: if admin() || (me() && resource.data.uid == request.auth.uid);
+    }
+    match /keeps/{kid} {
+      allow create: if me() && request.resource.data.keys().hasOnly(['s']) && txt(request.resource.data.s, 1, 60)
+        && kid == request.resource.data.s + '-' + request.auth.uid
+        && existsAfter(/databases/$(db)/documents/spots/$(request.resource.data.s))
+        && getAfter(/databases/$(db)/documents/spots/$(request.resource.data.s)).data.k == get(/databases/$(db)/documents/spots/$(request.resource.data.s)).data.k + 1;
+    }
+    match /reports/{rid} {
+      allow create: if me() && request.resource.data.keys().hasOnly(['s','why','at']) && txt(request.resource.data.s, 1, 60)
+        && rid == request.resource.data.s + '-' + request.auth.uid
+        && request.resource.data.why in ['광고','없는 가게','틀린 정보','불쾌한 글'] && request.resource.data.at == request.time
+        && exists(/databases/$(db)/documents/spots/$(request.resource.data.s));
+      allow read, delete: if admin();
+    }
+  }
+}

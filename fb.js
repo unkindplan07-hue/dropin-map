@@ -1,4 +1,4 @@
 /* 맛집을 앱 안에서 같이 보는 기능의 Firebase 연결. 둘 다 비어 있으면 이 기능은 앱에 나오지 않음
    key: 웹 API 키   project: 프로젝트 ID   (Firebase 콘솔 → 프로젝트 설정 → 일반)
    두 값은 원래 공개되는 값이고 비밀번호가 아님. 실제 보호는 firestore.rules가 함. 비밀번호나 서비스 계정 키는 여기에 절대 적지 않기 */
-var FB={key:"",project:""};
+var FB={key:"AIzaSyC1rBNAyUyFs5cWYpz1twkGIIDOm5q571Q",project:"dropinthebox-3eadc"};

@@ -4,7 +4,7 @@
    from, to: 보이는 첫날과 마지막 날 "2027-01-31" (비우면 계속)
    url: 누르면 열 https 주소   box: 누르면 열 박스 번호 "b12"   msg: 주소가 없을 때 보여줄 말 */
 var PROMO=[
- {id:"ask1",tag:"홍보",e:"📣",t:"우리 박스를 알려보세요",s:"카카오톡 홍보 문의를 준비하고 있어요",from:"",to:"",url:"",box:"",msg:"카카오톡 문의는 준비 중이에요. 곧 열게요"}
+ {id:"ask1",tag:"홍보",e:"📣",t:"우리 박스를 알려보세요",s:"눌러서 카카오톡으로 문의하세요",from:"",to:"",url:"https://open.kakao.com/o/gF8XS02i",box:"",msg:""}
 ];
 /* 정보 수정 제보를 받을 카카오톡 오픈채팅 주소 (https://open.kakao.com/...). 비우면 내용 복사만 됨 */
-var REPORT_URL="";
+var REPORT_URL="https://open.kakao.com/o/gF8XS02i";

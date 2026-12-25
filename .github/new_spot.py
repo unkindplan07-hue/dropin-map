@@ -48,6 +48,6 @@ else:
     if at == "없음" or m and m.group(1) == at:
         print("새 글 없음")
     else:
-        call(f"{GH}/issues/{i['number']}/comments", "POST", {"body": f"@{OWNER} 새 맛집 글이 올라왔어요. 앱의 **설정 → 맛집 관리**에서 확인해 주세요."}, True)
+        call(f"{GH}/issues/{i['number']}/comments", "POST", {"body": f"@{OWNER} 새 맛집 글이 올라왔어요. 앱의 **내 기록 → 톱니바퀴 → 맛집·게시판 관리**에서 확인해 주세요."}, True)
         call(f"{GH}/issues/{i['number']}", "PATCH", {"body": body(at)}, True)
         print("알림 보냄")

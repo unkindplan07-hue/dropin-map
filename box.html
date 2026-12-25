@@ -249,6 +249,19 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .rr{display:flex;align-items:center;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;width:100%;text-align:left;min-height:60px}
 .rr:last-child{border-bottom:0}
 .rr .stv{font-size:14px;color:var(--wish);flex:none}
+/* 게시판 */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.hrow.bk{justify-content:flex-start;gap:4px;margin-left:-12px}.gear{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0;color:var(--ink)}.gear svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#v-rec .gear{margin-right:-8px}.gear.dot::after{content:"";position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:#E5392E}
+.tags.bdf{flex-wrap:nowrap;overflow-x:auto;margin:14px -20px 0;padding:0 20px;scrollbar-width:none}.tags.bdf::-webkit-scrollbar{display:none}.tags.bdf button{flex:none;min-height:40px;padding:0 14px;font-size:14px}.tags.bdf button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--inv)}
+.bdo{display:flex;gap:16px;margin:4px 0 0}.bdo button{min-height:44px;border:0;background:none;padding:0;font-size:13px;color:var(--mut)}.bdo button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.bdr{display:block;width:100%;margin-bottom:10px;padding:14px 16px;border:0;border-radius:18px;background:var(--card);text-align:left;font:inherit;color:inherit}.bdr b{display:block;margin-top:3px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}.bdr p{margin:3px 0 0;font-size:14px;line-height:1.5;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bdr small,.bdm{display:flex;flex-wrap:wrap;gap:0 10px;font-size:12.5px;color:var(--mut)}.bdr small{overflow-wrap:anywhere}.bdr small i,.bdm i{font-style:normal;font-weight:700;color:var(--acct)}.bdr .ft{margin-top:8px}.bdr .ft i{color:var(--red)}
+#bdn{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:var(--inv);font-size:14px;font-weight:700;box-shadow:var(--sh)}
+.bdt{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;background:var(--bg)}.bdt b{flex:1;font-size:17px}
+.bdp{max-width:640px;margin:0 auto;padding:6px 20px calc(60px + env(safe-area-inset-bottom,0px))}.bdp h1{margin:8px 0 6px;font-size:23px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}.bdx{margin:14px 0;font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.bdx a{color:var(--acct);text-decoration:underline;text-underline-offset:3px}
+.bda{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}.bda button{min-height:44px;border:0;background:none;padding:0;font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}.bda .up{padding:0 18px;border:1.5px solid var(--bd);border-radius:22px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}.bda .up[aria-pressed="true"]{border-color:var(--acc);background:var(--accs);color:var(--acct)}.bda .rd{color:var(--red)}
+.bdc{padding:12px 0 2px;border-top:1px solid var(--line)}.bdc .bdx{margin:4px 0 0;font-size:15px;line-height:1.55}.bdc .bda button{font-size:12.5px}
+.bxc{max-width:100%;min-height:36px;border:0;border-radius:12px;background:var(--fill);padding:6px 12px;font-size:13px;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.bdi{display:block;width:100%;border:0;border-radius:14px;background:var(--card);padding:13px 14px;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);outline:0;resize:none}.bdi:focus{box-shadow:0 0 0 2px var(--acc)}.bdp .bdi+.bdi{margin-top:8px}.bdp .btn.go{margin-top:8px}.bdp .wzr{background:var(--card)}
 /* 설정 */
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt.o3{grid-template-columns:repeat(3,minmax(0,1fr))}.opt button{height:48px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);font-weight:700}
@@ -344,8 +357,9 @@ body.sheeton #attr{display:none}
   </section>
 
   <section class="view" id="v-cal" aria-label="캘린더"><div class="czb"><div class="czh"><h1>캘린더</h1><button id="czt" data-cal="home" title="처음 크기로"></button><button class="now" data-cal="now">오늘</button></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span><span><em class="ev"></em>대회 신청일</span></div><div class="czg czl"><button data-cal="evs">대회 일정 ›</button><button class="hb" data-cal="hero">히어로 와드 ›</button><span class="hw">누르면 색칠 · 꾹 누르면 메모</span></div></div></section>
-  <section class="view" id="v-rec" aria-label="내 기록"><div class="scr"><h1>내 기록</h1><div id="rbody"></div></div></section>
-  <section class="view" id="v-set" aria-label="설정"><div class="scr"><h1>설정</h1><div id="sbody"></div></div></section>
+  <section class="view" id="v-bd" aria-label="게시판"><div class="scr"><div class="hrow"><h1>게시판</h1><button class="btn go" data-bd="write">글쓰기</button></div><div class="tags bdf" id="bdf" role="group" aria-label="말머리"></div><div id="bdl"></div></div><button id="bdn" data-bd="top" hidden></button></section>
+  <section class="view" id="v-rec" aria-label="내 기록"><div class="scr"><div class="hrow"><h1>내 기록</h1><button class="gear" data-act="tab" data-t="set" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button></div><div id="rbody"></div></div></section>
+  <section class="view" id="v-set" aria-label="설정"><div class="scr"><div class="hrow bk"><button class="gear" data-act="tab" data-t="rec" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>설정</h1></div><div id="sbody"></div></div></section>
 </div>
 
 <div id="place" role="dialog" aria-label="박스 상세"><div id="pbody"></div></div>
@@ -357,8 +371,8 @@ body.sheeton #attr{display:none}
   <button data-act="tab" data-t="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg>찾기</button>
   <button data-act="tab" data-t="cal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더</button>
   <button class="plus" data-add="open"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>기록·올리기</button>
+  <button data-act="tab" data-t="bd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V16.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/></svg>게시판</button>
   <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg>내 기록</button>
-  <button data-act="tab" data-t="set" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>설정</button>
 </nav>
 
 <script src="street.js"></script>
@@ -433,7 +447,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="66";
+var hayC={},APPV="67";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -892,7 +906,7 @@ function placeHtml(b){
   h+='<button data-act="copy" data-id="'+b.id+'"><span>'+ic(IC.copy)+'</span>주소 복사</button><button data-act="open" data-id="'+b.id+'"><span>'+ic(IC.pin)+'</span>지도 보기</button></div>';
   h+='<div class="ptabs" role="tablist"><button role="tab" data-act="ptab" data-t="pi" aria-selected="'+(ptab==="pi")+'">정보</button><button role="tab" data-act="ptab" data-t="pm" aria-selected="'+(ptab==="pm")+'">내 기록</button></div>';
   /* 정보 */
-  h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'>'+eatHtml(b)+'<div class="tiles" style="margin-top:14px"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
+  h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'>'+eatHtml(b)+bdBox(b)+'<div class="tiles" style="margin-top:14px"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
   h+='<div class="cardw" style="margin-top:14px"><div class="irow">'+ic(IC.pin)+'<div><small>주소</small><span>'+esc(b.a||"주소 정보 없음")+'</span><span class="m">'+esc(CFG.subOf(b))+'</span></div>'+(b.a?'<button class="go" data-act="copy" data-id="'+b.id+'">복사</button>':'')+'</div>';
   h+='<div class="irow">'+ic(IC.clock)+'<div><small>지부 등록</small><span>'+(b.y?esc(CFG.yrsText(b)):'등록 연도 정보 없음')+'</span></div></div>';
   h+='<div class="irow">'+ic(IC.globe)+'<div><small>공식 페이지</small><span style="color:var(--acct)">'+(lnk?esc(lnk.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):(b.f&1?'공식 명단에 없는 박스예요':'공식 페이지 주소 없음'))+'</span></div>'+(lnk?'<a class="go" href="'+esc(lnk)+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>';
@@ -942,7 +956,8 @@ function hidePlace(){
   if(MM)memoEnd();if(RP){RP.w=0;rpEnd();}
   if(pbox==="evs"){var em=document.getElementById("memo");em.hidden=true;em.textContent="";}
   if(ED)edEnd();
-  pbox=null;document.getElementById("place").classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");
+  var bq=BD.p||pbox==="bw";BD.p=null;
+  pbox=null;document.getElementById("place").classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");if(bq&&tab==="bd"){bdDraw();if(Date.now()-BD.at>60000&&document.getElementById("v-bd").scrollTop<40)bdLoad();}
 }
 function closePlace(){var was=pbox;hidePlace();if(was&&history.state&&history.state.p){try{history.back();}catch(e){}}}
 window.addEventListener("popstate",function(){if(RP&&!RP.w){rpEnd();try{history.pushState({p:1},"");}catch(e){}return;}if(pbox)hidePlace();});
@@ -953,12 +968,12 @@ document.getElementById("lvb").innerHTML=LVI[0]+"목록 보기";
 function setTab(t){
   tab=t;
   var lon=t==="list",lb=document.getElementById("lvb"),top=lon?"map":t;   /* 목록은 지도 탭 안의 다른 보기 */
-  ["map","cal","rec","set"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("on",k===top);});
+  ["map","cal","bd","rec","set"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("on",k===top);});
   document.getElementById("v-list").classList.toggle("on",lon);vp.inert=lon;lb.setAttribute("aria-pressed",String(lon));lb.innerHTML=lon?LVI[1]+"지도로 보기":LVI[0]+"목록 보기";
-  [].forEach.call(document.querySelectorAll("#tabs [data-t]"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-t")===top?"true":"false");});
+  [].forEach.call(document.querySelectorAll("#tabs [data-t]"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-t")===(top==="set"?"rec":top)?"true":"false");});
   if(t!=="map")closeSheet();
   if(pbox)hidePlace();
-  if(t==="list")renderList();else if(t==="cal")renderCal();else if(t==="rec")renderRec();else if(t==="set")renderSet();
+  if(t==="list")renderList();else if(t==="cal")renderCal();else if(t==="rec")renderRec();else if(t==="set")renderSet();else if(t==="bd")bdShow();
   else{measure();renderNear();}
 }
 function groupKeys(groups){return CFG.order(Object.keys(groups),groups);}
@@ -1009,9 +1024,9 @@ function fbMe(){
 }
 function fbQuery(col,f,v,tok,n){
   var q={from:[{collectionId:col}],limit:n||500};if(f)q.where={fieldFilter:{field:{fieldPath:f},op:"EQUAL",value:typeof v==="boolean"?{booleanValue:v}:{stringValue:v}}};
-  return fbPost(FBS+":runQuery",{structuredQuery:q},tok).then(function(a){return a.filter(function(x){return x.document;}).map(function(x){
-    var F=x.document.fields||{},o={d:x.document.name.split("/").pop()};Object.keys(F).forEach(function(k){var w=F[k];o[k]=w.stringValue!==undefined?w.stringValue:w.integerValue!==undefined?+w.integerValue:w.doubleValue!==undefined?+w.doubleValue:w.booleanValue!==undefined?w.booleanValue:w.timestampValue||"";});return o;});});
+  return fbPost(FBS+":runQuery",{structuredQuery:q},tok).then(function(a){return a.filter(function(x){return x.document;}).map(function(x){return fbDoc(x.document);});});
 }
+function fbDoc(x){var F=x.fields||{},o={d:x.name.split("/").pop(),path:x.name.split("/documents/")[1]};Object.keys(F).forEach(function(k){var w=F[k];o[k]=w.stringValue!==undefined?w.stringValue:w.integerValue!==undefined?+w.integerValue:w.doubleValue!==undefined?+w.doubleValue:w.booleanValue!==undefined?w.booleanValue:w.timestampValue||"";});return o;}
 function fbSave(w,tok){return fbPost(FBS+":commit",{writes:w},tok);}
 function fbDel(path,tok){return fbSave([{"delete":FBD+"/"+path}],tok);}
 /* 공개된 맛집 받기: 6시간에 한 번만 */
@@ -1095,27 +1110,28 @@ function spKeep(o){
 function admOpen(){
   if(pbox)hidePlace();var m=document.getElementById("memo");pbox="evs";m.hidden=false;
   if(ADM&&ADM.exp>Date.now())admLoad();
-  else m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집 관리"><div class="mmh"><b>맛집 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><form id="admf"><input id="ae" type="email" autocomplete="username" placeholder="관리자 이메일" aria-label="관리자 이메일"><input id="ap" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><div class="mmf"><button class="btn go" type="submit">들어가기</button></div></form></div>';
+  else m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집·게시판 관리"><div class="mmh"><b>맛집·게시판 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><form id="admf"><input id="ae" type="email" autocomplete="username" placeholder="관리자 이메일" aria-label="관리자 이메일"><input id="ap" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><div class="mmf"><button class="btn go" type="submit">들어가기</button></div></form></div>';
   if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
 }
 document.addEventListener("submit",function(e){
   if(e.target.id!=="admf")return;e.preventDefault();var B=e.target.querySelector("button");B.disabled=true;
   fbPost(FBA+"signInWithPassword?key="+FBC.key,{email:document.getElementById("ae").value.trim(),password:document.getElementById("ap").value,returnSecureToken:true}).then(function(j){ADM={tok:j.idToken,exp:Date.now()+(+j.expiresIn-120)*1000};admLoad();}).catch(function(x){B.disabled=false;if(x.code===400)toast("이메일이나 비밀번호가 맞지 않아요");else fbErr(x);});
 });
-/* 관리자로 들어간 적 있는 휴대폰: 앱을 열 때 새 글이 있으면 설정 탭에 빨간 점 */
+/* 관리자로 들어간 적 있는 휴대폰: 앱을 열 때 새 글이 있으면 내 기록 탭에 빨간 점 */
 var NEWAT="";
-function admDot(){var e=document.querySelector('#tabs [data-t="set"]'),on=!!NEWAT&&ld("cfdi3:admseen","")!==NEWAT;e.classList.toggle("dot",on);return on;}
-function admPeek(){if(fbOn&&ld("cfdi3:adm",0))fbQuery("meta").then(function(a){NEWAT=a[0]&&a[0].at||"";admDot();var im=document.getElementById("imp");if(tab==="set"&&!pbox&&!(im&&im.value))renderSet();},function(){});}
+function metaAt(a){return ["new","rep"].map(function(k){var o=a.filter(function(x){return x.d===k;})[0];return o&&o.at||"";}).filter(Boolean).join("|");}
+function admDot(){var e=document.querySelector('#tabs [data-t="rec"]'),on=!!NEWAT&&ld("cfdi3:admseen","")!==NEWAT;e.classList.toggle("dot",on);document.querySelector("#v-rec .gear").classList.toggle("dot",on);return on;}
+function admPeek(){if(fbOn&&ld("cfdi3:adm",0))fbQuery("meta").then(function(a){NEWAT=metaAt(a);admDot();var im=document.getElementById("imp");if(tab==="set"&&!pbox&&!(im&&im.value))renderSet();},function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)admPeek();});
 function admLoad(){
-  Promise.all([fbQuery("spots",null,null,ADM.tok,500),fbQuery("reports",null,null,ADM.tok,200)]).then(function(R){
+  Promise.all([fbQuery("spots",null,null,ADM.tok,500),fbQuery("reports",null,null,ADM.tok,200),bdReps()]).then(function(R){
     var m=document.getElementById("memo");if(pbox!=="evs"||m.hidden)return;
     var a=R[0].map(function(o){return spClean(o);}).filter(Boolean),w=a.filter(function(o){return !o.ok;}),ok=a.filter(function(o){return o.ok;}),by={};
     R[1].forEach(function(x){(by[x.s]||(by[x.s]=[])).push(x);});
-    sv("cfdi3:adm",1);if(NEWAT)sv("cfdi3:admseen",NEWAT);else fbQuery("meta").then(function(q){NEWAT=q[0]&&q[0].at||"";sv("cfdi3:admseen",NEWAT);},function(){});admDot();
+    sv("cfdi3:adm",1);if(NEWAT)sv("cfdi3:admseen",NEWAT);else fbQuery("meta").then(function(q){NEWAT=metaAt(q);sv("cfdi3:admseen",NEWAT);},function(){});admDot();
     ok.sort(function(x,y){return (by[y.d]?1:0)-(by[x.d]?1:0)||y.at.localeCompare(x.at);});w.sort(function(x,y){return x.at.localeCompare(y.at);});
     function row(o){var q=by[o.d];return '<div class="eat sp"><div><b>'+esc(o.n)+' <em>★'+o.r+'</em></b><small>'+esc(mySub(o))+' · '+esc(o.at.slice(0,10))+'</small>'+(q?'<p class="wr">신고 '+q.length+'건: '+esc(q.map(function(x){return x.why;}).join(", "))+'</p>':'')+spBody(o)+'<p class="eb">'+(o.ok?'':'<button class="k" data-sp="ok" data-d="'+esc(o.d)+'">공개하기</button>')+(q?'<button data-sp="fine" data-v="'+esc(q.map(function(x){return x.d;}).join(" "))+'">문제없음</button>':'')+'<button data-sp="kill" data-d="'+esc(o.d)+'" data-v="'+esc((q||[]).map(function(x){return x.d;}).join(" "))+'">지우기</button><a href="https://map.kakao.com/link/map/'+encodeURIComponent(o.n.replace(/[,\/]/g," "))+','+o.la+','+o.lo+'" target="_blank" rel="noopener">지도 확인</a></p></div></div>';}
-    m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집 관리"><div class="mmh"><b>맛집 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="evl"><div class="eam">확인할 글 '+w.length+'개</div>'+(w.map(row).join("")||'<p class="ean">새로 올라온 글이 없어요</p>')+'<div class="eam">공개된 글 '+ok.length+'개</div>'+ok.map(row).join("")+'</div></div>';
+    m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집·게시판 관리"><div class="mmh"><b>맛집·게시판 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="evl">'+bdRepHtml(R[2])+'<div class="eam">확인할 맛집 '+w.length+'개</div>'+(w.map(row).join("")||'<p class="ean">새로 올라온 글이 없어요</p>')+'<div class="eam">공개된 맛집 '+ok.length+'개</div>'+ok.map(row).join("")+'</div></div>';
   }).catch(function(x){if(x.code===403){ADM=null;toast("관리자 계정이 아니에요");admOpen();}else fbErr(x);});
 }
 document.addEventListener("click",function(ev){
@@ -1136,6 +1152,233 @@ document.addEventListener("click",function(ev){
   else if(k==="ok")done(fbSave([{update:{name:FBD+"/spots/"+d,fields:{ok:{booleanValue:true}}},updateMask:{fieldPaths:["ok"]},currentDocument:{exists:true}}],ADM.tok),"공개했어요");
   else if(k==="kill"){if(confirm("이 글을 지울까요? 되돌릴 수 없어요."))done(fbSave([{"delete":FBD+"/spots/"+d}].concat(reps()),ADM.tok),"지웠어요");}
   else if(k==="fine")done(fbSave(reps(),ADM.tok),"신고를 닫았어요");
+});
+/* ---------- 게시판 ----------
+   글 posts, 댓글 posts/글/cm. s는 순서이자 보임 표시(신고 3번이면 1970년). 실제 제한은 모두 firestore.rules가 함.
+   열어 둔 동안 15초마다 새 것만 물어봄 (새 글이 없으면 1번 읽기) */
+var BDC=[["rev","드랍인 후기"],["ask","질문"],["tog","같이 운동해요"],["free","자유"]],BDY=["광고","욕설·비방","개인정보","불쾌한 글","기타"],BD0="2020-01-01T00:00:00Z",BDN=30;
+var BD={l:[],at:0,f:"all",o:"new",nw:0,end:false,busy:false,err:"",p:null,cm:[],rep:null,mine:null,w:null};
+(function(){var c=fbOn&&ld("cfdi3:board",null);if(c&&Array.isArray(c.l))BD.l=c.l.map(bdClean).filter(Boolean);})();
+function bdClean(o){
+  if(!o||!/^[A-Za-z0-9]{20}$/.test(o.d)||!o.t||!BDC.some(function(c){return c[0]===o.c;}))return null;
+  function t(v,n){return String(v==null?"":v).slice(0,n);}
+  return {d:o.d,uid:t(o.uid,60),nk:t(o.nk,12)||"익명",c:o.c,t:t(o.t,60),m:t(o.m,2000),b:/^b\d+$/.test(o.b)?o.b:"",at:t(o.at,40),s:t(o.s,40),k:Math.max(0,+o.k||0),n:Math.max(0,+o.n||0),r:+o.r||0};
+}
+function bdId(){var a=new Uint8Array(20),c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",o="";crypto.getRandomValues(a);for(var i=0;i<20;i++)o+=c[a[i]%c.length];return o;}
+function bdQ(par,o,tok){
+  function c(op,v){return {fieldFilter:{field:{fieldPath:"s"},op:op,value:{timestampValue:v}}};}
+  var w=c("GREATER_THAN",o.after||BD0);if(o.before)w={compositeFilter:{op:"AND",filters:[w,c("LESS_THAN",o.before)]}};
+  return fbPost(FBS+(par?"/"+par:"")+":runQuery",{structuredQuery:{from:[{collectionId:par?"cm":"posts"}],where:w,orderBy:[{field:{fieldPath:"s"},direction:o.asc?"ASCENDING":"DESCENDING"}],limit:o.n||BDN}},tok).then(function(a){return a.filter(function(x){return x.document;}).map(function(x){return fbDoc(x.document);});});
+}
+function bdGet(paths,tok){return fbPost(FBS+":batchGet",{documents:paths.map(function(p){return FBD+"/"+p;})},tok).then(function(a){return a.filter(function(x){return x.found;}).map(function(x){return fbDoc(x.found);});});}
+function bdHid(d){return !!(ld("cfdi3:bdhid",{})||{})[d];}
+function bdMine(o){var u=ld("cfdi3:fbuser",null);return !!u&&u.uid===o.uid;}
+function bdAdm(){return !!ADM&&ADM.exp>Date.now();}
+function bdCat(c){return BDC.filter(function(x){return x[0]===c;})[0][1];}
+function bdT(at){var d=new Date(at),g=(Date.now()-d)/6e4;return !(g>=1)?"방금":g<60?Math.floor(g)+"분 전":g<1440?Math.floor(g/60)+"시간 전":g<10080?Math.floor(g/1440)+"일 전":(d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+"년 ":"")+(d.getMonth()+1)+"월 "+d.getDate()+"일";}
+function bdLink(t){return esc(t).replace(/https?:\/\/(?:(?!&quot;|&#39;|&lt;|&gt;)[^\s<])+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener nofollow ugc">'+u+'</a>';});}
+function bdMerge(a,top){
+  var h={};a=a.map(bdClean).filter(Boolean);a.forEach(function(o){h[o.d]=1;});
+  var old=BD.l.filter(function(o){return !h[o.d];});BD.l=(top?a.concat(old):old.concat(a)).sort(function(x,y){return Date.parse(y.s)-Date.parse(x.s);});
+  sv("cfdi3:board",{l:BD.l.slice(0,60)});return a.length;
+}
+function bdLoad(more){
+  if(!fbOn||BD.busy)return;BD.busy=true;var last=more&&BD.l.length?BD.l[BD.l.length-1].s:"";
+  bdQ("",{before:last}).then(function(a){
+    BD.busy=false;BD.err="";BD.end=a.length<BDN;
+    if(!last){BD.l=[];BD.at=Date.now();BD.nw=0;}bdMerge(a);bdSeen();bdDraw();
+  },function(x){BD.busy=false;BD.err=x.code===403?"게시판을 준비하고 있어요. 조금만 기다려 주세요.":x.code===429?"오늘 쓸 수 있는 양이 다 찼어요. 내일 다시 열려요.":"불러오지 못했어요. 인터넷 연결을 확인해 주세요.";bdDraw();});
+}
+function bdPoll(){
+  if(!fbOn||document.hidden||BD.pb)return;
+  function end(){BD.pb=false;}
+  if(BD.p&&pbox==="bd"){var p=BD.p;BD.pb=true;bdCm(p).then(end,end);}
+  else if(tab==="bd"&&!pbox&&BD.at&&BD.f!=="mine"){BD.pb=true;bdQ("",{after:BD.l.length?BD.l[0].s:""}).then(function(a){end();
+    if(!a.length)return;var v=document.getElementById("v-bd");BD.nw=v.scrollTop>40?BD.nw+a.length:0;bdMerge(a,1);
+    if(BD.nw)bdPill();else{bdSeen();bdDraw();}},end);}
+}
+setInterval(bdPoll,15000);
+/* 안 본 새 글이 있으면 게시판 탭에 빨간 점 */
+function bdSeen(){if(tab==="bd"&&BD.l.length)sv("cfdi3:bdseen",BD.l[0].s);bdDot("");}
+function bdDot(s){document.querySelector('#tabs [data-t="bd"]').classList.toggle("dot",!!s&&Date.parse(s)>(Date.parse(ld("cfdi3:bdseen",""))||0));}
+function bdPeek(){if(!fbOn)return;if(tab==="bd"){bdPoll();return;}bdQ("",{n:1}).then(function(a){if(tab!=="bd")bdDot(a[0]&&a[0].s);},function(){});}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)bdPeek();});
+function bdPill(){var e=document.getElementById("bdn");e.hidden=!BD.nw;e.textContent="새 글 "+BD.nw+"개 보기";}
+function bdShow(){bdDraw();if(Date.now()-BD.at>60000)bdLoad();else bdPoll();}
+function bdRow(o){
+  var b=o.b&&boxById(o.b),nw=bdMine(o)&&o.n>((ld("cfdi3:bdmy",{})||{})[o.d]||0);
+  return '<button class="bdr" data-bd="open" data-d="'+o.d+'"><small><i>'+bdCat(o.c)+'</i>'+(b?'<span>'+esc(b.n)+'</span>':'')+'</small><b>'+esc(o.t)+'</b>'+(o.m?'<p>'+esc(o.m.slice(0,160))+'</p>':'')+'<small class="ft"><span>'+esc(o.nk)+'</span><span>'+bdT(o.at)+'</span><span>▲ '+o.k+'</span><span>댓글 '+o.n+'</span>'+(nw?'<i>새 댓글</i>':'')+'</small></button>';
+}
+function bdHot(o){return (o.k*2+o.n+.5)/Math.pow((Date.now()-Date.parse(o.at))/36e5+3,1.1);}
+function bdDraw(){
+  document.querySelectorAll("#bdbx").forEach(function(e){var b=boxById(e.getAttribute("data-id"));if(b)e.outerHTML=bdBox(b);});
+  if(tab!=="bd")return;bdPill();
+  document.getElementById("bdf").innerHTML=[["all","전체"]].concat(BDC,[["mine","내 글"]]).map(function(c){return '<button data-bd="f" data-v="'+c[0]+'" aria-pressed="'+(BD.f===c[0])+'">'+c[1]+'</button>';}).join("");
+  var my=BD.f==="mine",l=(my?BD.mine||[]:BD.l).filter(function(o){return !bdHid(o.d)&&(my||BD.f==="all"||o.c===BD.f);}),wait=my?!BD.mine:BD.busy&&!BD.at;
+  if(!my&&BD.o==="hot")l=l.slice().sort(function(x,y){return bdHot(y)-bdHot(x);});
+  document.getElementById("bdl").innerHTML=(my?'<div style="height:14px"></div>':'<div class="bdo" role="group" aria-label="순서"><button data-bd="o" data-v="new" aria-pressed="'+(BD.o==="new")+'">최신순</button><button data-bd="o" data-v="hot" aria-pressed="'+(BD.o==="hot")+'">인기순</button></div>')
+    +(BD.err&&!my?'<p class="empty">'+BD.err+'</p>'+(l.length?'':'<button class="more" data-bd="again">다시 불러오기</button>'):'')
+    +l.map(bdRow).join("")+(!l.length&&!(BD.err&&!my)?'<p class="empty">'+(wait?'불러오는 중…':my?'아직 쓴 글이 없어요.':'아직 글이 없어요. 첫 글을 남겨보세요.')+'</p>':'')
+    +(!my&&BD.at&&!BD.end&&!BD.err?'<button class="more" data-bd="more">'+(BD.busy?'불러오는 중…':'지난 글 더 보기')+'</button>':'')+bdPriv();
+}
+function bdPriv(){return '<details class="pv" style="margin-top:14px"><summary>게시판 규칙 · 개인정보 안내</summary><p>욕설, 비방, 광고, 다른 사람의 이름·전화번호·얼굴이 드러나는 글은 지워질 수 있어요. 신고가 3번 쌓이면 자동으로 가려지고 관리자가 확인해요.</p><p>글과 댓글, 별명, 붙인 박스는 구글 Firebase에 저장되고 누구나 볼 수 있어요. 내 기록과 내 위치는 보내지 않아요.</p><p>가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요. 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>내 글과 댓글은 언제든 지울 수 있어요. 앱을 지우면 직접 지울 수 없으니 카카오톡 채팅방으로 알려주세요.</p></details>';}
+function bdMineLoad(){
+  var u=ld("cfdi3:fbuser",null);if(!u){BD.mine=[];bdDraw();return;}BD.mine=null;bdDraw();
+  fbMe().then(function(u){return fbQuery("posts","uid",u.uid,u.tok,100);}).then(function(a){BD.mine=a.map(bdClean).filter(Boolean).sort(function(x,y){return Date.parse(y.at)-Date.parse(x.at);});bdDraw();},function(x){BD.mine=[];bdDraw();fbErr(x);});
+}
+/* 박스 화면의 "이 박스 이야기" */
+function bdBox(b){
+  if(!fbOn||b.cu)return "";if(!BD.at&&!BD.busy&&!BD.err)setTimeout(bdLoad,0);
+  var l=BD.l.filter(function(o){return o.b===b.id&&!bdHid(o.d);}).slice(0,3);
+  return '<div class="eats" id="bdbx" data-id="'+b.id+'"><div class="eah"><b>이 박스 이야기</b><small>게시판에 올라온 글이에요</small></div>'+(l.length?l.map(function(o){return '<button class="eat" data-bd="open" data-d="'+o.d+'"><div><b>'+esc(o.t)+'</b><small>'+bdCat(o.c)+' · '+esc(o.nk)+' · '+bdT(o.at)+' · 댓글 '+o.n+'</small></div></button>';}).join(""):'<p class="ean">최근에 올라온 글이 없어요.</p>')+'<button class="btn" data-bd="write" data-id="'+b.id+'">이 박스 이야기 쓰기</button></div>';
+}
+/* 글 보기 */
+function bdPanel(k,h){
+  if(pbox&&pbox!=="bd"&&pbox!=="bw")hidePlace();closeSheet();
+  var pl=document.getElementById("place"),pb=document.getElementById("pbar");pbox=k;document.getElementById("pbody").innerHTML=h;pb.classList.remove("on");pb.textContent="";
+  pl.classList.add("on");document.body.classList.add("placeon");pl.scrollTop=0;
+  if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
+}
+function bdOpen(o){
+  BD.cm=[];BD.rep=null;BD.cok=false;var b=o.b&&boxById(o.b);
+  bdPanel("bd",'<div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+bdCat(o.c)+'</b></div><div class="bdp"><div id="bdh"></div><div class="h2" id="bdq"></div><div id="bdcl"><p class="empty">불러오는 중…</p></div><div class="bdc"><label class="vh" for="bct">댓글</label><textarea class="bdi" id="bct" rows="2" maxlength="500" placeholder="댓글 쓰기"></textarea>'+(ld("cfdi3:nick","")?'':'<input class="bdi" id="bcn" type="text" maxlength="12" placeholder="별명 (본명 말고, 안 적으면 익명)" aria-label="별명">')+'<button class="btn go" data-bd="csend">댓글 올리기</button></div></div>');
+  BD.p=o;bdHead();
+  function gone(){if(BD.p!==o)return;closePlace();BD.l=BD.l.filter(function(x){return x.d!==o.d;});sv("cfdi3:board",{l:BD.l.slice(0,60)});bdDraw();toast("지워졌거나 가려진 글이에요");}
+  /* 추천과 댓글 수가 바뀌었을 수 있어 글을 다시 받음. 내 글과 관리자는 가려진 글도 봄 */
+  (bdAdm()?Promise.resolve({tok:ADM.tok}):bdMine(o)?fbMe():Promise.resolve({})).then(function(u){return bdGet(["posts/"+o.d],u.tok);}).then(function(a){
+    var q=a[0]&&bdClean(a[0]);if(!q){gone();return;}["t","m","c","b","k","n","r","s"].forEach(function(k){o[k]=q[k];});if(BD.p===o)bdHead();
+  },function(x){if(x.code===403)gone();});
+  bdCm(o).catch(function(){if(BD.p===o&&!BD.cok)document.getElementById("bdcl").innerHTML='<p class="empty">댓글을 불러오지 못했어요.</p>';});
+}
+function bdRepBtns(c){return '<p class="small">무엇이 문제인가요?</p><div class="tags">'+BDY.map(function(y){return '<button data-bd="why" data-c="'+c+'" data-v="'+y+'">'+y+'</button>';}).join("")+'</div>';}
+function bdHead(){
+  var o=BD.p,b=o.b&&boxById(o.b),v=!!(ld("cfdi3:bdv",{})||{})[o.d],me=bdMine(o),ad=bdAdm();
+  document.getElementById("bdh").innerHTML='<h1>'+esc(o.t)+'</h1><div class="bdm"><span>'+esc(o.nk)+'</span><span>'+bdT(o.at)+'</span></div>'+(Date.parse(o.s)<Date.parse(BD0)?'<p class="small" style="color:var(--red)">신고가 쌓여 다른 사람에게는 안 보여요. 관리자가 확인하고 있어요.</p>':'')+(o.m?'<div class="bdx">'+bdLink(o.m)+'</div>':'<div style="height:12px"></div>')+(b?'<p style="margin:0 0 12px"><button class="bxc" data-act="place" data-id="'+b.id+'">📍 '+esc(b.n)+' ›</button></p>':'')
+    +'<div class="bda"><button class="up" data-bd="vote" aria-pressed="'+v+'" aria-label="추천 '+o.k+'">▲ '+o.k+'</button>'+(me?'<button data-bd="edit">고치기</button>':'')+(me||ad?'<button data-bd="del">지우기</button>':'')+(me?'':'<button data-bd="rep" data-c="">신고</button>')+(ad&&!me?'<button class="rd" data-bd="ban" data-v="'+esc(o.uid)+'">글쓴이 막기</button>':'')+'</div>'+(BD.rep===""?bdRepBtns(""):'');
+  document.getElementById("bdq").textContent="댓글 "+o.n;
+  if(me){var M=ld("cfdi3:bdmy",{})||{};M[o.d]=o.n;sv("cfdi3:bdmy",M);}
+}
+/* 댓글: 마지막으로 받은 것 뒤의 새 댓글만 */
+function bdCm(o){
+  var L=BD.cm,first=!BD.cok;
+  return bdQ("posts/"+o.d,{after:L.length?L[L.length-1].s:"",asc:1,n:100}).then(function(a){
+    if(BD.p!==o||BD.cm!==L)return;BD.cok=true;var h={};L.forEach(function(c){h[c.d]=1;});
+    a=a.filter(function(c){return !h[c.d]&&c.m&&/^[A-Za-z0-9]{20}$/.test(c.d);});if(!a.length&&!first)return;
+    a.forEach(function(c){L.push({d:c.d,uid:String(c.uid),nk:String(c.nk||"익명").slice(0,12),m:String(c.m).slice(0,500),at:c.at,s:c.s});});
+    if(L.length>o.n){o.n=L.length;bdHead();}bdCdraw();if(a.length===100)return bdCm(o);
+  });
+}
+function bdCdraw(){
+  var o=BD.p,ad=bdAdm(),l=BD.cm.filter(function(c){return !bdHid(c.d);});
+  document.getElementById("bdcl").innerHTML=l.map(function(c){var me=bdMine(c);return '<div class="bdc"><div class="bdm"><b>'+esc(c.nk)+'</b>'+(c.uid===o.uid?'<i>글쓴이</i>':'')+'<span>'+bdT(c.at)+'</span></div><div class="bdx">'+bdLink(c.m)+'</div><div class="bda"><button data-bd="reply" data-v="'+esc(c.nk)+'">답글</button>'+(me||ad?'<button data-bd="cdel" data-c="'+c.d+'">지우기</button>':'')+(me?'':'<button data-bd="rep" data-c="'+c.d+'">신고</button>')+(ad&&!me?'<button class="rd" data-bd="ban" data-v="'+esc(c.uid)+'">글쓴이 막기</button>':'')+'</div>'+(BD.rep===c.d?bdRepBtns(c.d):'')+'</div>';}).join("")||'<p class="empty">첫 댓글을 남겨보세요.</p>';
+}
+/* 글쓰기: 닫아도 쓰던 글은 남음 */
+function bdWrite(id,o){
+  var D=!o&&ld("cfdi3:draft",null)||{},w=BD.w=o?{e:o,c:o.c,b:o.b,t:o.t,m:o.m}:{c:D.c||"",b:id||D.b||"",t:D.t||"",m:D.m||""};
+  if(!o&&!w.c&&id)w.c="rev";
+  bdPanel("bw",'<div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><div class="wzh">말머리</div><div class="tags" role="group" aria-label="말머리">'+BDC.map(function(c){return '<button data-bd="wc" data-v="'+c[0]+'" aria-pressed="'+(w.c===c[0])+'" style="min-height:44px;font-size:14px">'+c[1]+'</button>';}).join("")+'</div><div class="wzh">내용</div><input class="bdi" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi" id="bwm" rows="8" maxlength="2000" placeholder="나누고 싶은 이야기를 적어주세요" aria-label="내용">\n'+esc(w.m)+'</textarea><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh">별명</div><input class="bdi" id="bwn" type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div>');
+  bdWbox();
+}
+function bdWbox(){
+  var b=BD.w.b&&boxById(BD.w.b);
+  document.getElementById("bwb").innerHTML=b?'<button class="bxc" data-bd="wx" aria-label="'+esc(b.n)+' 떼기" style="background:var(--card);min-height:44px">📍 '+esc(b.n)+' &nbsp;✕</button>':'<input class="bdi" id="bwq" type="text" maxlength="40" placeholder="박스 이름" aria-label="박스 이름" autocomplete="off"><div id="bwl" style="margin-top:8px"></div>';
+}
+function bdKeep(){var w=BD.w;if(!w||w.e)return;if(w.t.trim()||w.m.trim())sv("cfdi3:draft",{c:w.c,b:w.b,t:w.t,m:w.m});else try{localStorage.removeItem("cfdi3:draft");}catch(_){}}
+document.addEventListener("input",function(e){
+  var i=e.target.id,v=e.target.value,q;if(pbox!=="bw"||!BD.w)return;
+  if(i==="bwt")BD.w.t=v;else if(i==="bwm")BD.w.m=v;
+  else if(i==="bwq"){q=finder(v);document.getElementById("bwl").innerHTML=q?all().filter(function(b){return !b.cu&&q(b);}).slice(0,6).map(function(b){return '<button class="wzr s" data-bd="wb" data-id="'+b.id+'"><span><b>'+esc(b.n)+'</b><small>'+esc(CFG.subOf(b))+'</small></span></button>';}).join("")||'<p class="ean">찾는 박스가 없어요.</p>':"";return;}
+  bdKeep();
+});
+function bdNick(id){var e=document.getElementById(id),v=e?e.value.trim():ld("cfdi3:nick","")||"";if(/운영자|관리자/.test(v)){toast("이 별명은 쓸 수 없어요");if(e)e.focus();return null;}if(e&&v)sv("cfdi3:nick",v);return v||"익명";}
+function bdErr(x){if(x.code===403)toast("지금은 올릴 수 없어요. 10초 뒤에 다시 해주세요");else fbErr(x);}
+function bdS(v){return {stringValue:v};}
+function bdNow(){return [].map.call(arguments,function(f){return {fieldPath:f,setToServerValue:"REQUEST_TIME"};});}
+function bdTurn(u,d){return {update:{name:FBD+"/turns/"+u.uid,fields:{d:bdS(d)}},updateTransforms:bdNow("at")};}
+function bdSend(btn){
+  var w=BD.w,o=w.e,t=w.t.trim(),m=w.m.trim(),nk,id=bdId(),f;
+  if(!w.c){toast("말머리를 골라주세요");return;}if(!t){toast("제목을 적어주세요");document.getElementById("bwt").focus();return;}
+  if(!o){nk=bdNick("bwn");if(nk===null)return;}
+  f={c:bdS(w.c),t:bdS(t),m:bdS(m),b:bdS(/^b\d+$/.test(w.b)?w.b:"")};btn.disabled=true;
+  fbMe().then(function(u){
+    if(o)return fbSave([{update:{name:FBD+"/posts/"+o.d,fields:f},updateMask:{fieldPaths:["c","t","m","b"]},currentDocument:{exists:true}}],u.tok).then(function(){return o;});
+    f.uid=bdS(u.uid);f.nk=bdS(nk);f.lc=bdS("");f.k=f.n=f.r={integerValue:"0"};
+    return fbSave([{update:{name:FBD+"/posts/"+id,fields:f},currentDocument:{exists:false},updateTransforms:bdNow("at","s")},bdTurn(u,id)],u.tok).then(function(r){var at=r.commitTime||new Date().toISOString();return {d:id,uid:u.uid,nk:nk,at:at,s:at,k:0,n:0,r:0};});
+  }).then(function(p){
+    p.c=w.c;p.t=t;p.m=m;p.b=f.b.stringValue;p=bdClean(p);if(!o)try{localStorage.removeItem("cfdi3:draft");}catch(_){}BD.mine=null;if(BD.f!=="all"&&BD.f!==p.c)BD.f="all";
+    BD.l=BD.l.filter(function(x){return x.d!==p.d;});if(Date.parse(p.s)>Date.parse(BD0))bdMerge([p],1);BD.w=null;toast(o?"고쳤어요":"올렸어요");if(pbox!=="bw"){bdDraw();return;}
+    if(tab!=="bd"&&!o){hidePlace();setTab("bd");}bdOpen(BD.l.filter(function(x){return x.d===p.d;})[0]||p);
+  }).catch(function(x){btn.disabled=false;bdErr(x);});
+}
+function bdCsend(btn){
+  var o=BD.p,e=document.getElementById("bct"),m=e.value.trim(),nk,id=bdId();if(!m){toast("댓글을 적어주세요");e.focus();return;}
+  nk=bdNick("bcn");if(nk===null)return;btn.disabled=true;
+  fbMe().then(function(u){return fbSave([{update:{name:FBD+"/posts/"+o.d+"/cm/"+id,fields:{uid:bdS(u.uid),nk:bdS(nk),m:bdS(m),r:{integerValue:"0"}}},currentDocument:{exists:false},updateTransforms:bdNow("at","s")},bdCnt(o,id,1),bdTurn(u,id)],u.tok);})
+    .then(function(){btn.disabled=false;o.n++;if(BD.p!==o)return;e.value="";var n=document.getElementById("bcn");if(n&&ld("cfdi3:nick",""))n.remove();bdHead();toast("댓글을 올렸어요");return bdCm(o).catch(function(){});},function(x){btn.disabled=false;bdErr(x);});
+}
+function bdCnt(o,cid,n){return {update:{name:FBD+"/posts/"+o.d,fields:{lc:bdS(cid)}},updateMask:{fieldPaths:["lc"]},updateTransforms:[{fieldPath:"n",increment:{integerValue:String(n)}}]};}
+function bdVote(){
+  var o=BD.p,V=ld("cfdi3:bdv",{})||{},on=!V[o.d],n=on?1:-1;if(BD.vb)return;BD.vb=true;
+  function put(v){var q=ld("cfdi3:bdv",{})||{};if(v)q[o.d]=1;else delete q[o.d];sv("cfdi3:bdv",q);if(BD.p===o)bdHead();}
+  o.k=Math.max(0,o.k+n);put(on);
+  fbMe().then(function(u){var v=FBD+"/votes/"+o.d+"-"+u.uid;return fbSave([{transform:{document:FBD+"/posts/"+o.d,fieldTransforms:[{fieldPath:"k",increment:{integerValue:String(n)}}]}},on?{update:{name:v,fields:{p:bdS(o.d)}},currentDocument:{exists:false}}:{"delete":v}],u.tok);})
+    .then(function(){BD.vb=false;return bdGet(["posts/"+o.d]).then(function(a){if(a[0]){o.k=a[0].k;if(BD.p===o)bdHead();}},function(){});},function(x){BD.vb=false;o.k=Math.max(0,o.k-n);put(on&&x.code===409);if(x.code!==409)fbErr(x);});
+}
+/* 신고: 3번째면 가림 표시도 같이. 신고한 사람에게는 바로 안 보임 */
+function bdRep(c,why,again){
+  var o=BD.p,path="posts/"+o.d+(c?"/cm/"+c:"");
+  return Promise.all([fbMe(),bdGet([path])]).then(function(R){
+    var u=R[0],q=R[1][0],rid=o.d+(c?"_"+c:"")+"-"+u.uid;if(!q)return;var r=q.r+1,F={r:{integerValue:String(r)}};if(r===3)F.s={timestampValue:"1970-01-01T00:00:00Z"};
+    return fbSave([{update:{name:FBD+"/breports/"+rid,fields:{p:bdS(o.d),c:bdS(c),why:bdS(why)}},currentDocument:{exists:false},updateTransforms:bdNow("at")},{update:{name:FBD+"/meta/rep",fields:{s:bdS(rid)}},updateTransforms:bdNow("at")},{update:{name:FBD+"/"+path,fields:F},updateMask:{fieldPaths:Object.keys(F)}}],u.tok);
+  }).catch(function(x){if(x.code===403&&!again)return bdRep(c,why,1);if(x.code!==409)throw x;});
+}
+/* 지우기: 글을 지우면 딸린 댓글도 같이 */
+function bdDel(o,tok){
+  var p={"delete":FBD+"/posts/"+o.d};
+  return bdQ("posts/"+o.d,{asc:1,n:300}).then(function(a){return fbSave([p].concat(a.map(function(c){return {"delete":FBD+"/posts/"+o.d+"/cm/"+c.d};})),tok);}).catch(function(x){if(!x.code)throw x;return fbSave([p],tok);})
+    .then(function(){BD.l=BD.l.filter(function(x){return x.d!==o.d;});if(BD.mine)BD.mine=BD.mine.filter(function(x){return x.d!==o.d;});sv("cfdi3:board",{l:BD.l.slice(0,60)});});
+}
+function bdBan(uid){return fbSave([{update:{name:FBD+"/bans/"+uid,fields:{at:{timestampValue:new Date().toISOString()}}}}],ADM.tok);}
+/* 관리 창: 신고된 게시판 글 */
+var BDR={};
+function bdReps(){
+  return fbQuery("breports",null,null,ADM.tok,300).then(function(a){
+    BDR={};a.forEach(function(x){var k="posts/"+x.p+(x.c?"/cm/"+x.c:"");(BDR[k]||(BDR[k]={p:k,cid:x.c,pid:x.p,r:[]})).r.push(x);});var K=Object.keys(BDR);if(!K.length)return [];
+    return bdGet(K,ADM.tok).then(function(d){d.forEach(function(o){if(BDR[o.path])BDR[o.path].o=o;});return K.map(function(k){return BDR[k];});});
+  }).catch(function(){return null;});
+}
+function bdRepHtml(l){
+  if(!l)return '<div class="eam">신고된 게시판 글</div><p class="ean">불러오지 못했어요</p>';
+  return '<div class="eam">신고된 게시판 글 '+l.length+'개</div>'+(l.map(function(q){var o=q.o,k=' data-v="'+esc(q.p)+'"';return '<div class="eat sp"><div><b>'+(o?esc(o.t||"댓글"):"이미 지워진 글")+'</b><p class="wr">신고 '+q.r.length+'건: '+esc(q.r.map(function(x){return x.why;}).join(", "))+(o&&Date.parse(o.s)<Date.parse(BD0)?' · 지금 가려짐':'')+'</p>'+(o?'<small>'+esc(o.nk)+' · '+bdT(o.at)+'</small><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(o.m||"")+'</p>':'')+'<p class="eb"><button class="k" data-bd="afine"'+k+'>'+(o?'문제없음':'신고 닫기')+'</button>'+(o?'<button data-bd="akill"'+k+'>지우기</button><button data-bd="aban"'+k+'>글쓴이 막기</button>':'')+'</p></div></div>';}).join("")||'<p class="ean">신고된 글이 없어요</p>');
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest&&ev.target.closest("[data-bd]");if(!t)return;var k=t.getAttribute("data-bd"),v=t.getAttribute("data-v"),c=t.getAttribute("data-c"),d=t.getAttribute("data-d"),id=t.getAttribute("data-id"),o=BD.p,q,e;
+  function bad(x){t.disabled=false;fbErr(x);}
+  if(k==="open"){o=BD.l.concat(BD.mine||[]).filter(function(x){return x.d===d;})[0];if(o)bdOpen(o);}
+  else if(k==="write"){if(fbOn)bdWrite(id||"");}
+  else if(k==="f"){BD.f=v;if(v==="mine")bdMineLoad();else bdDraw();}
+  else if(k==="o"){BD.o=v;bdDraw();}
+  else if(k==="again")bdLoad();
+  else if(k==="more"){bdLoad(true);bdDraw();}
+  else if(k==="top"){BD.nw=0;bdSeen();bdDraw();document.getElementById("v-bd").scrollTop=0;}
+  else if(k==="wc"&&BD.w){BD.w.c=v;[].forEach.call(t.parentNode.children,function(x){x.setAttribute("aria-pressed",String(x===t));});bdKeep();}
+  else if(k==="wb"&&BD.w){BD.w.b=id;bdWbox();bdKeep();}
+  else if(k==="wx"&&BD.w){BD.w.b="";bdWbox();bdKeep();}
+  else if(k==="send"&&BD.w)bdSend(t);
+  else if(k.charAt(0)==="a"&&BDR[v]&&bdAdm()){q=BDR[v];var rs=q.r.map(function(x){return {"delete":FBD+"/breports/"+x.d};}),done=function(m){return function(){toast(m);BD.at=0;admLoad();};};
+    if(k==="afine"){t.disabled=true;fbSave((q.o?[{update:{name:FBD+"/"+q.p,fields:{r:{integerValue:"-1000"},s:{timestampValue:q.o.at}}},updateMask:{fieldPaths:["r","s"]},currentDocument:{exists:true}}]:[]).concat(rs),ADM.tok).then(done("다시 보이게 했어요"),bad);}
+    else if(k==="akill"){if(!confirm("이 글을 지울까요? 되돌릴 수 없어요."))return;t.disabled=true;(q.cid?fbSave([{"delete":FBD+"/"+q.p},bdCnt({d:q.pid},q.cid,-1)],ADM.tok).catch(function(x){if(!x.code)throw x;return fbSave([{"delete":FBD+"/"+q.p}],ADM.tok);}):bdDel({d:q.pid},ADM.tok)).then(function(){return fbSave(rs,ADM.tok);}).then(done("지웠어요"),bad);}
+    else if(k==="aban"){if(!confirm("이 사람이 게시판에 글을 못 쓰게 막을까요? 지금 있는 글은 따로 지워야 해요."))return;t.disabled=true;bdBan(q.o.uid).then(function(){t.textContent="막았어요";toast("막았어요");},bad);}}
+  else if(!o)return;
+  else if(k==="vote")bdVote();
+  else if(k==="csend")bdCsend(t);
+  else if(k==="reply"){e=document.getElementById("bct");e.value="@"+v+" "+e.value.replace(/^@\S+ /,"");e.focus();}
+  else if(k==="rep"){BD.rep=BD.rep===c?null:c;bdHead();if(BD.cok)bdCdraw();}
+  else if(k==="why"){t.disabled=true;bdRep(c,v).then(function(){var H=ld("cfdi3:bdhid",{})||{};H[c||o.d]=1;sv("cfdi3:bdhid",H);toast("신고했어요. 이제 안 보여드려요");BD.rep=null;if(BD.p!==o)return;if(c){bdHead();bdCdraw();}else closePlace();},function(x){t.disabled=false;if(x.code===403)toast("지금은 신고할 수 없어요");else fbErr(x);});}
+  else if(k==="edit")bdWrite("",o);
+  else if(k==="del"){if(!confirm("이 글을 지울까요? 댓글도 같이 지워지고 되돌릴 수 없어요."))return;t.disabled=true;(bdMine(o)?fbMe():Promise.resolve(ADM)).then(function(u){return bdDel(o,u.tok);}).then(function(){toast("지웠어요");if(BD.p===o)closePlace();else bdDraw();},bad);}
+  else if(k==="cdel"){if(!confirm("이 댓글을 지울까요?"))return;q=BD.cm.filter(function(x){return x.d===c;})[0];if(!q)return;t.disabled=true;(bdMine(q)?fbMe():Promise.resolve(ADM)).then(function(u){return fbSave([{"delete":FBD+"/posts/"+o.d+"/cm/"+c},bdCnt(o,c,-1)],u.tok);}).then(function(){toast("지웠어요");BD.cm.splice(BD.cm.indexOf(q),1);o.n=Math.max(0,o.n-1);if(BD.p===o){bdHead();bdCdraw();}},bad);}
+  else if(k==="ban"&&bdAdm()){if(!confirm("이 사람이 게시판에 글을 못 쓰게 막을까요? 지금 있는 글은 따로 지워야 해요."))return;t.disabled=true;bdBan(v).then(function(){t.textContent="막았어요";toast("막았어요");},bad);}
 });
 function rpKind(k){RP.k=k;document.querySelectorAll('#memo [data-rp="k"]').forEach(function(x,i){x.setAttribute("aria-pressed",String(i===k));});document.getElementById("rpt").placeholder=RPK[k][1];}
 function rpEnd(){var w=RP&&RP.w,nw=RP&&RP.nw;RP=null;
@@ -1247,7 +1490,7 @@ if(DKQ.addEventListener)DKQ.addEventListener("change",themeOn);else if(DKQ.addLi
 function renderSet(){
   var tm=themeOf(),h='<div class="h2">화면 밝기</div><div class="opt o3">'+[["light","밝게"],["dark","어둡게"],["auto","휴대폰 따라"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(tm===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
   h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
-  if(fbOn)h+='<div class="h2">맛집 나눔</div><div class="cardw"><button class="act" data-sp="admin"><span><b>맛집 관리</b><small>'+(admDot()?'<i class="nw">새 글이 올라왔어요</i>':'관리자만 들어갈 수 있어요')+'</small></span></button></div><div class="cardp" style="margin-top:12px">'+spPriv()+'</div>';
+  if(fbOn)h+='<div class="h2">맛집 나눔 · 게시판</div><div class="cardw"><button class="act" data-sp="admin"><span><b>맛집·게시판 관리</b><small>'+(admDot()?'<i class="nw">새 글이나 신고가 있어요</i>':'관리자만 들어갈 수 있어요')+'</small></span></button></div><div class="cardp" style="margin-top:12px">'+spPriv()+bdPriv()+'</div>';
   h+='<div class="h2">도구</div><div class="cardw"><button class="act" data-act="addmode"><span><b>박스 직접 추가</b><small>빠진 박스를 지도에서 눌러 내 지도에 올려요</small></span></button><button class="act" data-act="rnd"><span><b>안 가본 박스 뽑기</b><small>안 가본 박스 중 하나를 무작위로 골라요</small></span></button></div>';
   h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
@@ -2074,7 +2317,7 @@ function refreshAfter(id){
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-act]");if(!t)return;
   var act=t.getAttribute("data-act"),id=t.getAttribute("data-id"),b=id?boxById(id):null;
-  if(act==="tab"){var t1=t.getAttribute("data-t"),again=t1==="map"&&tab==="map"&&!pbox;setTab(t1);
+  if(act==="tab"){var t1=t.getAttribute("data-t"),again=t1==="map"&&tab==="map"&&!pbox;setTab(t1);if(t1==="set"||t1==="rec")document.getElementById("v-"+t1).scrollTop=0;
     if(again){openRegs(false);closeSheet();qi.blur();if(qs){qs=qi.value="";NPB="";}goHome();}}   /* 지도를 보다가 "찾기"를 또 누르면 전국 지도로 */
   else if(act==="close"){closeSheet();}
   else if(act==="open"){if(b){if(tab!=="map")setTab("map");hidePlace();select(b,true);}}
@@ -2212,7 +2455,7 @@ function wzShow(ti,body){
 }
 function wzRow(at,em,b,sm,c){return '<button class="wzr'+(c||"")+'" '+at+'>'+(em?'<span class="em" style="flex:none" aria-hidden="true">'+em+'</span>':'')+'<span><b>'+esc(b)+'</b>'+(sm?'<small>'+esc(sm)+'</small>':'')+'</span></button>';}
 function addOpen(){
-  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게"):"")
+  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게")+wzRow('data-bd="write"',"💬","게시판에 글쓰기","드랍인 후기, 질문, 같이 운동할 사람"):"")
     +'<div class="wzh">내 지도에만 저장</div>'+wzRow('data-my="pick"',"","지도에서 장소 고르기","",' s')+wzRow('data-my="bring"',"","네이버·카카오·구글에서 가져오기","",' s')+wzRow('data-my="box"',"","목록에 없는 박스 추가","",' s'));
 }
 function recList(){
@@ -2450,7 +2693,7 @@ stats();
 if(window.ResizeObserver)new ResizeObserver(function(){measure();}).observe(vp);else window.addEventListener("resize",measure);
 measure();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawMap();});
-admPeek();nearStart();
+admPeek();bdPeek();nearStart();
 window.__cfdi={draw:drawMap,fly:flyTo,get z(){return z;},boxes:boxes,rec:rec,parse:parseShare,addr:findAddr,get places(){return my.list;},cal:cal,ics:icsText,cz:cz};
 })();
 </script>

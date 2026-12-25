@@ -41,6 +41,12 @@ service cloud.firestore {
         && request.resource.data.at == request.time
         && !exists(/databases/$(db)/documents/spots/$(request.resource.data.s))
         && getAfter(/databases/$(db)/documents/spots/$(request.resource.data.s)).data.uid == request.auth.uid;
+
+      // 게시판 신고 시각. 새 신고와 함께일 때만 바뀜
+      allow create, update: if x == 'rep' && me() && request.resource.data.keys().hasOnly(['s','at']) && txt(request.resource.data.s, 1, 120)
+        && request.resource.data.at == request.time
+        && !exists(/databases/$(db)/documents/breports/$(request.resource.data.s))
+        && existsAfter(/databases/$(db)/documents/breports/$(request.resource.data.s));
     }
     match /keeps/{kid} {
       allow create: if me() && request.resource.data.keys().hasOnly(['s']) && txt(request.resource.data.s, 1, 60)
@@ -55,5 +61,92 @@ service cloud.firestore {
         && exists(/databases/$(db)/documents/spots/$(request.resource.data.s));
       allow read, delete: if admin();
     }
+
+    // ---------- 게시판 ----------
+    // s: 목록 순서이자 보임 표시. 신고가 3번 쌓이면 1970년으로 바뀌어 아무에게도 안 보임
+    function shown() { return resource.data.s > timestamp.date(2020, 1, 1); }
+    function mine() { return me() && resource.data.uid == request.auth.uid; }
+    function nick(v) { return txt(v, 1, 12) && !v.matches('.*(운영자|관리자).*'); }
+    // 막힌 사람이 아니고, 글이나 댓글을 쓴 지 8초가 지났을 때만. 한 번에 하나씩
+    function turn(id) {
+      return me() && !exists(/databases/$(db)/documents/bans/$(request.auth.uid))
+        && getAfter(/databases/$(db)/documents/turns/$(request.auth.uid)).data.at == request.time
+        && getAfter(/databases/$(db)/documents/turns/$(request.auth.uid)).data.d == id
+        && (!exists(/databases/$(db)/documents/turns/$(request.auth.uid))
+          || get(/databases/$(db)/documents/turns/$(request.auth.uid)).data.at < request.time - duration.value(8, 's'));
+    }
+    function post(d) {
+      return d.c in ['rev','ask','tog','free'] && txt(d.t, 1, 60) && txt(d.m, 0, 2000) && txt(d.b, 0, 8);
+    }
+    function only(ks) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ks); }
+    // 신고 숫자는 한 사람이 한 번, 1씩만. 3번째에 가려짐
+    function flagged(rid) {
+      return me() && !exists(/databases/$(db)/documents/bans/$(request.auth.uid)) && only(['r','s'])
+        && request.resource.data.r == resource.data.r + 1
+        && !exists(/databases/$(db)/documents/breports/$(rid)) && existsAfter(/databases/$(db)/documents/breports/$(rid))
+        && request.resource.data.s == (request.resource.data.r == 3 ? timestamp.value(0) : resource.data.s);
+    }
+    function cleared() { return admin() && only(['r','s']); }
+
+    match /posts/{id} {
+      allow read: if shown() || admin() || mine();
+      allow create: if turn(id) && id.matches('^[A-Za-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['uid','nk','c','t','m','b','at','s','k','n','r','lc'])
+        && request.resource.data.keys().hasAll(['uid','nk','c','t','m','b','at','s','k','n','r','lc'])
+        && request.resource.data.uid == request.auth.uid && nick(request.resource.data.nk) && post(request.resource.data)
+        && request.resource.data.at == request.time && request.resource.data.s == request.time
+        && request.resource.data.k == 0 && request.resource.data.n == 0 && request.resource.data.r == 0 && request.resource.data.lc == '';
+      allow update: if cleared() || flagged(id + '-' + request.auth.uid)
+        // 내 글 고치기
+        || (mine() && only(['c','t','m','b']) && post(request.resource.data))
+        // 추천과 추천 취소: 표시와 같이 바뀔 때만
+        || (me() && only(['k']) && request.resource.data.k == resource.data.k + 1
+          && !exists(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)) && existsAfter(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)))
+        || (me() && only(['k']) && request.resource.data.k == resource.data.k - 1
+          && exists(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)) && !existsAfter(/databases/$(db)/documents/votes/$(id + '-' + request.auth.uid)))
+        // 댓글 수: 댓글을 쓰거나 지울 때 같이
+        || (me() && only(['n','lc']) && request.resource.data.n == resource.data.n + 1 && txt(request.resource.data.lc, 20, 20)
+          && !exists(/databases/$(db)/documents/posts/$(id)/cm/$(request.resource.data.lc)) && existsAfter(/databases/$(db)/documents/posts/$(id)/cm/$(request.resource.data.lc)))
+        || (me() && only(['n','lc']) && request.resource.data.n == resource.data.n - 1 && txt(request.resource.data.lc, 20, 20)
+          && exists(/databases/$(db)/documents/posts/$(id)/cm/$(request.resource.data.lc)) && !existsAfter(/databases/$(db)/documents/posts/$(id)/cm/$(request.resource.data.lc)));
+      allow delete: if admin() || mine();
+
+      match /cm/{cid} {
+        allow read: if shown() || admin() || mine();
+        allow create: if turn(cid) && cid.matches('^[A-Za-z0-9]{20}$')
+          && request.resource.data.keys().hasOnly(['uid','nk','m','at','s','r']) && request.resource.data.keys().hasAll(['uid','nk','m','at','s','r'])
+          && request.resource.data.uid == request.auth.uid && nick(request.resource.data.nk) && txt(request.resource.data.m, 1, 500)
+          && request.resource.data.at == request.time && request.resource.data.s == request.time && request.resource.data.r == 0
+          && getAfter(/databases/$(db)/documents/posts/$(id)).data.lc == cid
+          && getAfter(/databases/$(db)/documents/posts/$(id)).data.n == get(/databases/$(db)/documents/posts/$(id)).data.n + 1;
+        allow update: if cleared() || flagged(id + '_' + cid + '-' + request.auth.uid);
+        // 내 댓글, 또는 내 글을 지울 때 딸린 댓글
+        allow delete: if admin() || mine()
+          || (me() && !existsAfter(/databases/$(db)/documents/posts/$(id)) && get(/databases/$(db)/documents/posts/$(id)).data.uid == request.auth.uid);
+      }
+    }
+    match /votes/{vid} {
+      allow create: if me() && request.resource.data.keys().hasOnly(['p']) && txt(request.resource.data.p, 20, 20)
+        && vid == request.resource.data.p + '-' + request.auth.uid
+        && getAfter(/databases/$(db)/documents/posts/$(request.resource.data.p)).data.k == get(/databases/$(db)/documents/posts/$(request.resource.data.p)).data.k + 1;
+      allow delete: if me() && vid == resource.data.p + '-' + request.auth.uid
+        && getAfter(/databases/$(db)/documents/posts/$(resource.data.p)).data.k == get(/databases/$(db)/documents/posts/$(resource.data.p)).data.k - 1;
+    }
+    match /turns/{uid} {
+      allow create, update: if me() && uid == request.auth.uid && request.resource.data.keys().hasOnly(['d','at'])
+        && txt(request.resource.data.d, 20, 20) && request.resource.data.at == request.time;
+    }
+    match /breports/{rid} {
+      allow create: if me() && request.resource.data.keys().hasOnly(['p','c','why','at']) && txt(request.resource.data.p, 20, 20)
+        && request.resource.data.why in ['광고','욕설·비방','개인정보','불쾌한 글','기타'] && request.resource.data.at == request.time
+        && (request.resource.data.c == ''
+          ? (rid == request.resource.data.p + '-' + request.auth.uid
+            && getAfter(/databases/$(db)/documents/posts/$(request.resource.data.p)).data.r == get(/databases/$(db)/documents/posts/$(request.resource.data.p)).data.r + 1)
+          : (txt(request.resource.data.c, 20, 20) && rid == request.resource.data.p + '_' + request.resource.data.c + '-' + request.auth.uid
+            && getAfter(/databases/$(db)/documents/posts/$(request.resource.data.p)/cm/$(request.resource.data.c)).data.r == get(/databases/$(db)/documents/posts/$(request.resource.data.p)/cm/$(request.resource.data.c)).data.r + 1));
+      allow read, delete: if admin();
+    }
+    // 글쓰기를 막은 사람 목록
+    match /bans/{uid} { allow read, write: if admin(); }
   }
 }

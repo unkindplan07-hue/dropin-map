@@ -3,7 +3,9 @@
 window.STREET=(function(){
 "use strict";
 var SRC="https://tiles.openfreemap.org/planet",EXT=4096;
-var C={land:"#FBFBF9",sea:"#FFFFFF",bld:"#ECEEEE",bldLine:"#DCE0E4",minor:"#D3D8DE",mid:"#C3C9D1",main:"#F2C14E",rail:"#B4BAC4",dong:"#C3C9CF",gu:"#7C868E",prov:"#2A3036",coast:"#8E989F"};
+var C={land:"#FBFBF9",sea:"#FFFFFF",bld:"#ECEEEE",bldLine:"#DCE0E4",minor:"#D3D8DE",mid:"#C3C9D1",main:"#F2C14E",rail:"#B4BAC4",dong:"#C3C9CF",gu:"#7C868E",prov:"#2A3036",coast:"#8E989F",cas:"#fff",halo:"rgba(255,255,255,.92)",ri:"#7A848C",place:"#5F686F",st:"#2A3036",dot:"#9AA3A9",rname:"#5B4A17",sname:"#6E767E"};
+/* 다크모드 색 */
+var LT=C,DK={land:"#1B1D20",sea:"#0E0F11",bld:"#25282C",bldLine:"#32363B",minor:"#33383E",mid:"#454C54",main:"#B98A2B",rail:"#5B626B",dong:"#4A5157",gu:"#77818A",prov:"#A9B1B8",coast:"#5E676F",cas:"#141517",halo:"rgba(16,17,19,.9)",ri:"#949DA5",place:"#AAB2B9",st:"#F0F2F4",dot:"#7D868D",rname:"#F6DDA0",sname:"#9FA8B0"};
 var td=new TextDecoder();
 
 /* ---- 벡터 타일(PBF) 읽기 ---- */
@@ -194,7 +196,7 @@ function draw(cx,dpr,items,f,alpha){
   line("mid",C.mid,ramp(f,10,18,.8,11));
   line("rail",C.rail,ramp(f,10,18,1.1,2.4),[6,5]);
   var w=ramp(f,10,18,1.8,13);
-  line("main","#fff",w+1.8);line("main",C.main,w);
+  line("main",C.cas,w+1.8);line("main",C.main,w);
   cx.restore();
 }
 function hit(a,b){return a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];}
@@ -204,7 +206,7 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
   function free(r){for(var i=0;i<rects.length;i++)if(hit(r,rects[i]))return false;return true;}
   function near(t,x,y,d){var a=used[t];if(a)for(var i=0;i<a.length;i++)if(Math.hypot(a[i][0]-x,a[i][1]-y)<d)return true;return false;}
   function mark(t,x,y){(used[t]||(used[t]=[])).push([x,y]);}
-  function text(t,x,y,col){cx.strokeStyle="rgba(255,255,255,.92)";cx.lineWidth=3;cx.strokeText(t,x,y);cx.fillStyle=col;cx.fillText(t,x,y);}
+  function text(t,x,y,col){cx.strokeStyle=C.halo;cx.lineWidth=3;cx.strokeText(t,x,y);cx.fillStyle=col;cx.fillText(t,x,y);}
   cx.save();cx.setTransform(dpr,0,0,dpr,0,0);cx.globalAlpha=alpha;cx.textBaseline="middle";cx.lineJoin="round";
   var spots=[];
   function crowded(x,y,d){for(var i=0;i<spots.length;i++)if(Math.hypot(spots[i][0]-x,spots[i][1]-y)<d)return true;return false;}
@@ -216,10 +218,10 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
       var pl=l.k==="place"||l.k==="ri",fs=l.k==="ri"?10.5:pl?(l.r?11:12):l.k==="st"?11.5:10.5,t=l.t.length>22?l.t.slice(0,21)+"…":l.t;
       if(near(l.t,x,y,pl?400:120)||gap&&crowded(x,y,gap))return;
       cx.font=(l.k==="ri"?"500 ":pl||l.k==="st"||l.k==="key"?"700 ":"500 ")+fs+FF;var w=cx.measureText(t).width,r;
-      if(pl){r=[x-w/2-3,y-fs*.7,x+w/2+3,y+fs*.7];if(!free(r))return;cx.textAlign="center";text(t,x,y,l.k==="ri"?"#7A848C":"rgba(95,104,111,1)");}
+      if(pl){r=[x-w/2-3,y-fs*.7,x+w/2+3,y+fs*.7];if(!free(r))return;cx.textAlign="center";text(t,x,y,l.k==="ri"?C.ri:C.place);}
       else{r=[x-4,y-fs*.7,x+w+9,y+fs*.7];if(!free(r))return;
-        cx.beginPath();cx.arc(x,y,l.k==="st"?3:2,0,6.2832);cx.fillStyle=l.k==="st"?"#2A3036":"#9AA3A9";cx.fill();
-        cx.textAlign="left";text(t,x+6,y,l.k==="st"?"#2A3036":"rgba(95,104,111,1)");}
+        cx.beginPath();cx.arc(x,y,l.k==="st"?3:2,0,6.2832);cx.fillStyle=l.k==="st"?C.st:C.dot;cx.fill();
+        cx.textAlign="left";text(t,x+6,y,l.k==="st"?C.st:C.place);}
       rects.push(r);mark(l.t,x,y);if(gap)spots.push([x,y]);
     });});
   }
@@ -238,12 +240,12 @@ function names(cx,dpr,items,f,alpha,vw,vh,taken,seen){
       if(l.len*s<w*.9||near(l.t,x,y,rk===0?260:200))return;
       var a=Math.atan2(m[1]*l.dx+m[3]*l.dy,m[0]*l.dx+m[2]*l.dy);if(a>Math.PI/2)a-=Math.PI;else if(a<-Math.PI/2)a+=Math.PI;
       var c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),hw=(w*c+fs*n)/2+2,hh=(w*n+fs*c)/2+2,r=[x-hw,y-hh,x+hw,y+hh];if(!free(r))return;
-      cx.save();cx.translate(x,y);cx.rotate(a);cx.textAlign="center";text(l.t,0,0,rk===0?"#5B4A17":"rgba(110,118,126,1)");cx.restore();
+      cx.save();cx.translate(x,y);cx.rotate(a);cx.textAlign="center";text(l.t,0,0,rk===0?C.rname:C.sname);cx.restore();
       rects.push(r);mark(l.t,x,y);
     });});
   });
   if(f>=13.8)points(function(l){return l.k==="poi"&&(f>=16||l.o<=20);},f>=15?80:92);
   cx.restore();
 }
-return {SRC:SRC,EXT:EXT,LAND:C.land,build:build,draw:draw,names:names};
+return {SRC:SRC,EXT:EXT,get LAND(){return C.land;},dark:function(on){C=on?DK:LT;},build:build,draw:draw,names:names};
 })();

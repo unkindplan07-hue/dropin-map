@@ -238,7 +238,7 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .bar .nm{width:92px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .tr{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar .tr i{display:block;height:100%;background:var(--grn);border-radius:4px}
-.bar .fr{width:60px;text-align:right;font-size:14px;color:var(--grn)}.bar .fr em{font-style:normal;color:var(--mut);font-weight:500}
+.rsw{margin-top:14px}.rsw button{font-size:14px}.bar .tr.fd i{background:var(--acc)}.bar .fr.fd{color:var(--acct)!important}.bar .fr.fd em{font-family:"Noto Sans KR",sans-serif;font-size:12.5px;margin-left:2px}.bar .fr{width:60px;text-align:right;font-size:14px;color:var(--grn)}.bar .fr em{font-style:normal;color:var(--mut);font-weight:500}
 .rr{display:flex;align-items:center;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;width:100%;text-align:left;min-height:60px}
 .rr:last-child{border-bottom:0}
 .rr .stv{font-size:14px;color:var(--wish);flex:none}
@@ -426,7 +426,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="64";
+var hayC={},APPV="65";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1197,14 +1197,21 @@ function renderList(){
   else if(n<rows.length)h+='<button class="more" data-act="more">더 보기 ('+(rows.length-n).toLocaleString()+'곳 남음)</button>';
   document.getElementById("lbody").innerHTML=h;
 }
+var recMD="box";
+/* 내 장소가 있는 시·도: 지도 위치로 찾고, 바닷가처럼 경계 밖이면 주소 첫 글자로 */
+function sdOf(p){var b=myPin(p),i=muniAt(b.x,b.y2),k=i<0?PROV[String(p.a||"").replace(/^대한민국\s*/,"").split(/\s+/)[0].replace(/(특별자치시|특별자치도|특별시|광역시|도|시)$/,"")]:PN[GEO.munis[i].c.slice(0,2)];return SD.indexOf(k)>=0?k:"기타";}
 function renderRec(){
   var a=all(),vis=a.filter(function(b){return st(b.id)==="v";}),wish=a.filter(function(b){return st(b.id)==="w";});
   var rated=vis.filter(function(b){return rec[b.id].r;});
   var h='<div class="tiles rc3">'+[["다녀왔어요",vis.length,"var(--grn)"],["가고싶어요",wish.length,"var(--wish)"],["아직이에요",a.length-vis.length-wish.length,"var(--ink)"]].map(function(x){return '<div class="tile"><span>'+x[0]+'</span><b class="num" style="color:'+x[2]+'">'+x[1].toLocaleString()+'<i>곳</i></b></div>';}).join("")+'</div>';
   var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);cnt[k]=(cnt[k]||0)+1;if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;});
   var keys=CFG.order(Object.keys(cnt),cnt,vc).slice(0,CFG.maxBars);
-  h+='<div class="cardw" style="margin-top:14px" role="group" aria-label="지역별로 다녀온 박스">';
-  keys.forEach(function(k){var v=vc[k]||0;h+='<div class="bar"><span class="nm">'+esc(CFG.regionName(k))+'</span><span class="tr"><i style="width:'+Math.max(v?4:0,v/cnt[k]*100).toFixed(1)+'%"></i></span><span class="fr num">'+v+'<em> / '+cnt[k]+'</em></span></div>';});
+  /* 지역별 개수: 박스와 맛집을 눌러서 바꿔 봄 */
+  var fd=recMD==="food",fc={},top=1;
+  if(fd)my.list.forEach(function(p){if(p.s==="v"&&SPC[p.c]){var k=sdOf(p);fc[k]=(fc[k]||0)+1;top=Math.max(top,fc[k]);}});
+  if(fc["기타"])keys=keys.concat("기타");
+  h+='<div class="seg3 n2 rsw" role="group" aria-label="지역별로 볼 것"><button data-act="rmd" data-v="box" aria-pressed="'+(!fd)+'">가본 박스</button><button data-act="rmd" data-v="food" aria-pressed="'+fd+'">가본 맛집</button></div><div class="cardw" style="margin-top:10px">';
+  keys.forEach(function(k){var v=(fd?fc:vc)[k]||0;h+='<div class="bar"><span class="nm">'+esc(CFG.regionName(k))+'</span><span class="tr'+(fd?' fd':'')+'"><i style="width:'+Math.max(v?4:0,v/(fd?top:cnt[k])*100).toFixed(1)+'%"></i></span><span class="fr num'+(fd?' fd':'')+'">'+v+(fd?'<em>곳</em>':'<em> / '+cnt[k]+'</em>')+'</span></div>';});
   h+='</div>';
   var mv=my.list.filter(function(p){return p.s==="v";}).sort(function(a,b){return String((b.vs[0]||{}).d||"").localeCompare(String((a.vs[0]||{}).d||""));});
   h+='<div class="h2">내 장소<span>'+(my.list.length?'다녀옴 '+mv.length+' · 가고싶어요 '+(my.list.length-mv.length):'')+'</span></div>'+(my.list.length?'<div class="cardw">'+mv.concat(my.list.filter(function(p){return p.s!=="v";})).slice(0,5).map(myRow).join("")+'</div>':'<p class="small">아래 + 버튼이나 지도를 길게 눌러 식당·카페 같은 곳을 저장할 수 있어요.</p>');
@@ -2061,6 +2068,7 @@ document.addEventListener("click",function(e){
   else if(act==="del"){CFG.delCustom(id);hidePlace();closeSheet();stats();paint();drawMap();toast("지웠어요");}
   else if(act==="save"){saveForm();}
   else if(act==="cancel"){closeSheet();}
+  else if(act==="rmd"){recMD=t.getAttribute("data-v");renderRec();var rb=document.querySelector('.rsw [aria-pressed="true"]');if(rb)rb.focus({preventScroll:true});}
   else if(act==="exp"){exportRec(t);}
   else if(act==="imp"){importRec();}
   else if(act==="allreg"){document.querySelector("#chips [data-all]").click();}

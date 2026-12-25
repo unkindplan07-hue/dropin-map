@@ -445,7 +445,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="72";
+var hayC={},APPV="73";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1468,7 +1468,7 @@ function renderRec(){
   keys.forEach(function(k){var v=(fd?fc:vc)[k]||0;h+='<div class="bar"><span class="nm">'+esc(CFG.regionName(k))+'</span><span class="tr'+(fd?' fd':'')+'"><i style="width:'+Math.max(v?4:0,v/(fd?top:cnt[k])*100).toFixed(1)+'%"></i></span><span class="fr num'+(fd?' fd':'')+'">'+v+(fd?'<em>곳</em>':'<em> / '+cnt[k]+'</em>')+'</span></div>';});
   h+='</div>';
   var mv=my.list.filter(function(p){return p.s==="v";}).sort(function(a,b){return String((b.vs[0]||{}).d||"").localeCompare(String((a.vs[0]||{}).d||""));});
-  h+='<div class="h2">내 장소<span>'+(my.list.length?'다녀옴 '+mv.length+' · 가고싶어요 '+(my.list.length-mv.length):'')+'</span></div>'+(my.list.length?'<div class="cardw">'+mv.concat(my.list.filter(function(p){return p.s!=="v";})).slice(0,5).map(myRow).join("")+'</div>':'<p class="small">찾기 탭의 + 버튼이나 지도를 길게 눌러 식당·카페 같은 곳을 저장할 수 있어요.</p>');
+  h+='<div class="h2">내 장소<span>'+(my.list.length?'다녀옴 '+mv.length+' · 가고싶어요 '+(my.list.length-mv.length):'')+'</span></div>'+(my.list.length?'<div class="cardw">'+mv.concat(my.list.filter(function(p){return p.s!=="v";})).slice(0,5).map(myRow).join("")+'</div>':'<p class="small">찾기 탭에서 지도를 길게 눌러 식당·카페 같은 곳을 저장할 수 있어요.</p>');
   var recent=vis.slice().sort(function(x,y){return String(rec[y.id].d||"").localeCompare(String(rec[x.id].d||""));}).slice(0,5);
   h+='<div class="h2">최근에 다녀온 곳</div>';
   h+=recent.length?'<div class="cardw">'+recent.map(function(b){var r=rec[b.id];return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(r.d?' · '+esc(r.d):'')+'</span></span>'+(r.r?'<span class="num stv">★ '+r.r+'</span>':'')+'</button>';}).join("")+'</div>':'<p class="small">박스 상세에서 “다녀왔어요”를 누르면 여기에 쌓여요.</p>';
@@ -2453,8 +2453,7 @@ function wzShow(ti,body){
 }
 function wzRow(at,em,b,sm,c){return '<button class="wzr'+(c||"")+'" '+at+'>'+(em?'<span class="em" style="flex:none" aria-hidden="true">'+em+'</span>':'')+'<span><b>'+esc(b)+'</b>'+(sm?'<small>'+esc(sm)+'</small>':'')+'</span></button>';}
 function addOpen(){
-  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게"):"")
-    +'<div class="wzh">내 지도에만 저장</div>'+wzRow('data-my="pick"',"","지도에서 장소 고르기","",' s')+wzRow('data-my="bring"',"","네이버·카카오·구글에서 가져오기","",' s'));
+  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게"):""));
 }
 function recList(){
   var q=finder(document.getElementById("wzq").value),a=all(),l,B=meIn()&&{la:ME.la,lo:ME.lo},ti;

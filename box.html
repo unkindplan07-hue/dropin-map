@@ -275,6 +275,8 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .gos{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}.gos span{flex:1;min-width:0}.gos b,.goh b{display:block;font-size:15px}.gos small,.goh small{font-size:12.5px;color:var(--mut)}.gos i{flex:none;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--ink);border-radius:12px;padding:9px 14px}
 .goh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;flex-wrap:wrap}.goh button{min-height:44px;margin:-10px 0;padding:0;border:0;background:none;font-size:12.5px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .gow{display:flex;gap:8px;margin-top:10px}.gow a{flex:1;min-width:0;border-radius:14px;background:#F5F5F5;padding:10px 6px;text-align:center}.gow small{display:block;font-size:12px;color:var(--mut)}.gow b{display:block;margin-top:2px;font-size:15px;letter-spacing:-.02em}
+.eats{margin-top:14px;border-radius:20px;background:#fff;padding:16px;box-shadow:0 1px 2px rgba(18,18,18,.04),0 4px 14px rgba(18,18,18,.04)}.eah b{display:block;font-size:17px}.eah small,.eat small{display:block;font-size:12.5px;color:var(--mut)}.ean{margin:12px 0 0;font-size:14px;color:var(--mut)}.eats>.btn{width:100%;margin-top:14px}
+.eat{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 0;border:0;border-bottom:1px solid #EEE;background:none;text-align:left;font:inherit;color:inherit}.eat .em{flex:none;width:42px;height:42px;border-radius:14px;background:#F5F5F5;display:grid;place-items:center;font-size:20px}.eat>div{flex:1;min-width:0}.eat b{font-size:15px;overflow-wrap:anywhere}.eat b i{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#EEE;font-style:normal;font-size:11px;color:#555}.eat p{margin:5px 0 0;font-size:14px;line-height:1.45}.eat .et{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.et i{padding:3px 8px;border-radius:8px;background:#FFF1EA;color:#A83A00;font-style:normal;font-size:12px}.eat>a{flex:none;display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.eam{margin-top:16px;font-size:13px;font-weight:700;color:var(--mut)}#rpe{width:100%;height:48px;margin:0 0 10px;padding:0 14px;border:0;border-radius:14px;background:#F5F5F5;font:inherit;font-size:16px}
 .km{font-style:normal;font-weight:700;color:var(--ink)}
 .ptabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1.5px solid #DEDEDE;margin-top:22px}
 .ptabs button{height:46px;border:0;background:transparent;font-size:15px;color:var(--mut);margin-bottom:-1.5px}
@@ -359,6 +361,7 @@ body.sheeton #attr{display:none}
 <script src="names-ko.js"></script>
 <script src="promo.js"></script>
 <script src="events.js"></script>
+<script src="eats.js"></script>
 <script src="dropin.js"></script>
 <script src="insta.js"></script>
 <script>
@@ -423,7 +426,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="55";
+var hayC={},APPV="56";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -845,6 +848,21 @@ function dropHtml(b){
   h+=[["예약",d.r],["시간",d.t],["참고",d.n]].map(function(x){return x[1]?'<div class="dpr"><span>'+x[0]+'</span><span>'+esc(x[1])+'</span></div>':"";}).join("");
   return h+'<p>'+DROPIN_AT+' 검색 결과예요. 바뀌었을 수 있으니 가기 전에 확인하세요. <a href="'+esc(d.u)+'" target="_blank" rel="noopener">출처: '+dropSrc(d.u)+' ↗</a></p></div>';
 }
+/* 운동 끝나고 여기: eats.js에 적힌 이 박스 사람들의 추천 + 내가 저장한 가까운 식당·카페·술집(걸어서 20분 안) */
+function walkMin(b,la,lo){var q=gpsOf(b),R=Math.PI/180,u=Math.sin((q[0]-la)*R/2),v=Math.sin((q[1]-lo)*R/2);return 12742*Math.asin(Math.sqrt(u*u+Math.cos(la*R)*Math.cos(q[0]*R)*v*v))*1.35/4.2*60;}
+function eatRow(o,b){
+  var gps=isFinite(o.la)&&isFinite(o.lo)&&o.la&&o.lo,m=gps?walkMin(b,o.la,o.lo):+o.min||0,nm=String(o.n).replace(/[,\/]/g," "),
+    u=o.ex?"":gps?"https://map.kakao.com/link/to/"+encodeURIComponent(nm)+","+o.la+","+o.lo:"https://map.kakao.com/link/search/"+encodeURIComponent(o.a?o.a+" "+nm:nm);
+  return '<div class="eat'+(o.ex?' ex':'')+'"><span class="em" aria-hidden="true">'+(MCAT[o.c]||MCAT.food)[0]+'</span><div><b>'+esc(o.n)+(o.ex?'<i>예시</i>':'')+(o.ad?'<i>광고</i>':'')+'</b><small>'+[o.by?esc(o.by):"",m?'걸어서 약 '+minT(m):""].filter(Boolean).join(" · ")+'</small>'+(o.s?'<p>'+esc(o.s)+'</p>':'')+((o.t||[]).length?'<p class="et">'+o.t.map(function(x){return '<i>'+esc(x)+'</i>';}).join("")+'</p>':'')+'</div>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">길찾기</a>':'')+'</div>';
+}
+function eatHtml(b){
+  if(b.cu)return "";
+  var L=(typeof EATS==="undefined"?[]:EATS).filter(function(o){return o&&o.n&&o.b===b.id;}),ex=L.some(function(o){return o.ex;}),
+    M=my.list.filter(function(p){return p.c==="food"||p.c==="cafe"||p.c==="bar";}).map(function(p){return [walkMin(b,p.la,p.lo),p];}).filter(function(x){return x[0]<=20;}).sort(function(x,y){return x[0]-y[0];}).slice(0,5);
+  return '<div class="eats"><div class="eah"><b>운동 끝나고 여기</b><small>이 박스 사람들이 가는 집</small></div>'+(L.length?L.map(function(o){return eatRow(o,b);}).join(""):'<p class="ean">아직 추천이 없어요. 아는 집이 있다면 첫 추천을 남겨주세요.</p>')+(ex?'<p class="small">어떻게 보이는지 보여주는 예시예요. 실제 가게가 아니에요.</p>':'')
+    +(M.length?'<div class="eam">내가 저장한 가까운 곳</div>'+M.map(function(x){var p=x[1];return '<button class="eat" data-my="open" data-id="'+p.id+'"><span class="em" aria-hidden="true">'+MCAT[p.c][0]+'</span><div><b>'+esc(p.n)+'</b><small>걸어서 약 '+minT(x[0])+(p.r?' · ★'+p.r:'')+'</small></div></button>';}).join(""):'')
+    +'<button class="btn" data-rp="eat" data-id="'+b.id+'">맛집 추천하기</button></div>';
+}
 function placeHtml(b){
   var r=rec[b.id]||{},s=st(b.id),m=pmark(b.n),lnk=link(b),map=CFG.mapLink(b),all0=all();
   var same=all0.filter(function(o){return CFG.regionOf(o)===CFG.regionOf(b);}),sameV=same.filter(function(o){return st(o.id)==="v";}).length;
@@ -858,7 +876,7 @@ function placeHtml(b){
   h+=goHtml(b);
   h+='<div class="ptabs" role="tablist"><button role="tab" data-act="ptab" data-t="pi" aria-selected="'+(ptab==="pi")+'">정보</button><button role="tab" data-act="ptab" data-t="pm" aria-selected="'+(ptab==="pm")+'">내 기록</button></div>';
   /* 정보 */
-  h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'>'+dropHtml(b)+'<div class="tiles" style="margin-top:14px"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
+  h+='<section class="sec" id="pi"'+(ptab==="pi"?"":" hidden")+'>'+dropHtml(b)+eatHtml(b)+'<div class="tiles" style="margin-top:14px"><div class="tile"><span>지부 등록</span><b class="num">'+(b.y?(CFG.cc==="us"?b.y:b.y+'<i>년째</i>'):'-')+'</b></div><div class="tile"><span>'+esc(CFG.regionLabel(b))+' 박스</span><b class="num">'+same.length+'<i>곳</i></b></div><div class="tile"><span>내가 간 곳</span><b class="num" style="color:var(--grn)">'+sameV+'<i>곳</i></b></div></div>';
   h+='<div class="cardw" style="margin-top:14px"><div class="irow">'+ic(IC.pin)+'<div><small>주소</small><span>'+esc(b.a||"주소 정보 없음")+'</span><span class="m">'+esc(CFG.subOf(b))+'</span></div>'+(b.a?'<button class="go" data-act="copy" data-id="'+b.id+'">복사</button>':'')+'</div>';
   h+='<div class="irow">'+ic(IC.clock)+'<div><small>지부 등록</small><span>'+(b.y?esc(CFG.yrsText(b)):'등록 연도 정보 없음')+'</span></div></div>';
   h+='<div class="irow">'+ic(IC.globe)+'<div><small>공식 페이지</small><span style="color:var(--acct)">'+(lnk?esc(lnk.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):(b.f&1?'공식 명단에 없는 박스예요':'공식 페이지 주소 없음'))+'</span></div>'+(lnk?'<a class="go" href="'+esc(lnk)+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>';
@@ -934,13 +952,22 @@ function rpOpen(b){
   m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="정보 수정 제보"><div class="mmh"><b>정보 수정 제보</b><button data-rp="close" aria-label="닫기">✕</button></div><p class="rpn">'+esc(b.n)+'</p><div class="tags" role="group" aria-label="무엇이 틀렸나요">'+RPK.map(function(x,i){return '<button data-rp="k" data-v="'+i+'">'+x[0]+'</button>';}).join("")+'</div><textarea id="rpt" rows="4" maxlength="500" aria-label="맞는 정보"></textarea><p class="evn">'+(rpUrl()?'누르면 내용이 복사되고 카카오톡 채팅방이 열려요. 붙여넣어 보내주세요.':'제보 받는 채팅방을 준비하고 있어요. 지금은 내용 복사만 돼요.')+'</p><div class="mmf"><button class="btn go" data-rp="send">'+(rpUrl()?'복사하고 카카오톡 열기':'제보 내용 복사')+'</button></div></div>';
   m.hidden=false;rpKind(0);
 }
+/* 맛집 추천: 제보와 같은 창과 같은 채팅방을 씀 */
+function eatOpen(b){
+  var m=document.getElementById("memo"),T=typeof EATTAG==="undefined"?[]:EATTAG;RP={b:b,eat:1,who:"회원"};
+  function tg(k,L,on){return L.map(function(x){return '<button data-rp="'+k+'" data-v="'+esc(x)+'" aria-pressed="'+(x===on)+'">'+esc(x)+'</button>';}).join("");}
+  m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집 추천"><div class="mmh"><b>운동 끝나고 어디 가세요?</b><button data-rp="close" aria-label="닫기">✕</button></div><p class="rpn">'+esc(b.n)+'</p><input id="rpe" type="text" maxlength="60" placeholder="가게 이름" aria-label="가게 이름"><div class="tags" role="group" aria-label="추천하는 사람">'+tg("who",["회원","코치","드랍인"],"회원")+'</div><div class="tags" role="group" aria-label="이런 점이 좋아요">'+tg("tag",T)+'</div><textarea id="rpt" rows="3" maxlength="300" aria-label="추천하는 이유" placeholder="예) 저녁 수업 끝나고 다 같이 가요"></textarea><p class="evn">'+(rpUrl()?'누르면 내용이 복사되고 카카오톡 채팅방이 열려요. 붙여넣어 보내주시면 확인하고 올려요.':'지금은 내용 복사만 돼요.')+'</p><div class="mmf"><button class="btn go" data-rp="send">'+(rpUrl()?'복사하고 카카오톡 열기':'추천 내용 복사')+'</button></div></div>';
+  m.hidden=false;
+}
 function rpKind(k){RP.k=k;document.querySelectorAll('#memo [data-rp="k"]').forEach(function(x,i){x.setAttribute("aria-pressed",String(i===k));});document.getElementById("rpt").placeholder=RPK[k][1];}
 function rpEnd(){RP=null;var m=document.getElementById("memo");m.hidden=true;m.textContent="";}
 function rpSend(){
-  var t=document.getElementById("rpt"),v=t.value.trim(),b=RP.b,u=rpUrl(),x;
-  if(!v&&RP.k!==3){toast("맞는 정보를 적어주세요");t.focus();return;}
-  x="[정보 수정 제보]\n박스: "+b.n+" ("+(CFG.subOf(b)||"-")+")\n번호: "+b.id+"\n종류: "+RPK[RP.k][0]+(v?"\n내용: "+v:"");
-  function ok(){if(RP)rpEnd();toast(u?"복사했어요. 채팅방에 붙여넣으세요":"제보 내용을 복사했어요");}
+  var t=document.getElementById("rpt"),v=t.value.trim(),b=RP.b,u=rpUrl(),x,eat=RP.eat,ne=document.getElementById("rpe");
+  if(eat&&!ne.value.trim()){toast("가게 이름을 적어주세요");ne.focus();return;}
+  if(!eat&&!v&&RP.k!==3){toast("맞는 정보를 적어주세요");t.focus();return;}
+  x="[정보 수정 제보]\n박스: "+b.n+" ("+(CFG.subOf(b)||"-")+")\n번호: "+b.id+"\n종류: "+(eat?"":RPK[RP.k][0])+(v?"\n내용: "+v:"");
+  if(eat){var tg=[].map.call(document.querySelectorAll('#memo [data-rp="tag"][aria-pressed="true"]'),function(e){return e.getAttribute("data-v");});x="[맛집 추천]\n박스: "+b.n+" ("+(CFG.subOf(b)||"-")+")\n번호: "+b.id+"\n가게: "+ne.value.trim()+"\n추천: "+RP.who+(tg.length?"\n좋은 점: "+tg.join(", "):"")+(v?"\n이유: "+v:"");}
+  function ok(){if(RP)rpEnd();toast(u?"복사했어요. 채팅방에 붙여넣으세요":"내용을 복사했어요");}
   function no(){if(RP){t.value=x;t.focus();t.select();}toast("복사가 안 됐어요. 글을 직접 복사해 주세요");}
   try{navigator.clipboard.writeText(x).then(ok,no);}catch(_){no();}
   if(u)window.open(u,"_blank","noopener");
@@ -948,8 +975,11 @@ function rpSend(){
 document.addEventListener("click",function(ev){
   var t=ev.target.closest&&ev.target.closest("[data-rp]");if(!t)return;var k=t.getAttribute("data-rp"),b;
   if(k==="open"){b=boxById(t.getAttribute("data-id"));if(b)rpOpen(b);}
+  else if(k==="eat"){b=boxById(t.getAttribute("data-id"));if(b)eatOpen(b);}
   else if(!RP)return;
   else if(k==="close")rpEnd();
+  else if(k==="tag")t.setAttribute("aria-pressed",String(t.getAttribute("aria-pressed")!=="true"));
+  else if(k==="who"){RP.who=t.getAttribute("data-v");document.querySelectorAll('#memo [data-rp="who"]').forEach(function(x){x.setAttribute("aria-pressed",String(x===t));});}
   else if(k==="k")rpKind(+t.getAttribute("data-v"));
   else if(k==="send")rpSend();
 });

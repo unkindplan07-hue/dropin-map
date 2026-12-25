@@ -445,7 +445,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="71";
+var hayC={},APPV="72";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1489,7 +1489,7 @@ function renderSet(){
   var tm=themeOf(),h='<div class="h2">화면 밝기</div><div class="opt o3">'+[["light","밝게"],["dark","어둡게"],["auto","휴대폰 따라"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(tm===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
   h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
   if(fbOn)h+='<div class="h2">맛집 나눔 · 게시판</div><div class="cardw"><button class="act" data-sp="admin"><span><b>맛집·게시판 관리</b><small>'+(admDot()?'<i class="nw">새 글이나 신고가 있어요</i>':'관리자만 들어갈 수 있어요')+'</small></span></button></div><div class="cardp" style="margin-top:12px">'+spPriv()+bdPriv()+'</div>';
-  h+='<div class="h2">도구</div><div class="cardw"><button class="act" data-act="addmode"><span><b>박스 직접 추가</b><small>빠진 박스를 지도에서 눌러 내 지도에 올려요</small></span></button><button class="act" data-act="rnd"><span><b>안 가본 박스 뽑기</b><small>안 가본 박스 중 하나를 무작위로 골라요</small></span></button></div>';
+  h+='<div class="h2">도구</div><div class="cardw"><button class="act" data-act="rnd"><span><b>안 가본 박스 뽑기</b><small>안 가본 박스 중 하나를 무작위로 골라요</small></span></button></div>';
   h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
   h+='<div class="h2">도움말</div><details class="cardp pv"><summary>손가락으로 지도 움직이는 법</summary><p class="small" style="margin-top:0"><b>길게 누르기</b> 그 자리를 내 장소로 저장<br><b>두 번 톡톡</b> 확대<br><b>두 번째에 누른 채 위아래로 밀기</b> 한 손으로 확대·축소<br><b>두 손가락으로 톡</b> 축소<br><b>박스를 길게 누르기</b> 바로 상세 기록 열기</p></details>';
@@ -1925,7 +1925,6 @@ document.addEventListener("click",function(e){
   else if(act==="me"){getMe(function(){var w=meIn();if(!PK)return;if(!w){toast("지도 밖이라 표시할 수 없어요");return;}flyTo(Math.max(z,pickZoom()),w[0],w[1],pkOy());});}
   else if(act==="menu"){addOpen();}
   else if(act==="bring"){PST=false;if(tab!=="map")setTab("map");bringSheet();}
-  else if(act==="box"){if(tab!=="map")setTab("map");closeSheet();addMode=true;document.body.classList.add("adding");ban.hidden=false;}
   else if(act==="here"){if(!PK)return;
     /* 멀리서 정하면 위치가 크게 틀리므로 먼저 확대 */
     if(pkFar()){var w=pkPos();var to=TL.live()?TL.zFor(16.2):pickZoom(),step=z*8<to;flyTo(step?z*6:to,w[0],w[1],pkOy());toast(step?"가려는 곳을 가운데 표시에 맞춰주세요":"가게에 맞춘 뒤 다시 눌러주세요");return;}
@@ -2349,7 +2348,6 @@ document.addEventListener("click",function(e){
   else if(act==="tiles"){TL.on=t.getAttribute("data-v")==="1";try{localStorage.setItem("app:tiles",TL.on?"1":"0");}catch(_){}
     if(TL.on){if(TL.state==="fail")TL.state="unknown";tileProbe();}
     var lv=TL.live();MAXZ=lv?TL.zFor(TL.maxn):TL.oldMax;if(z>MAXZ)z=MAXZ;useGeo(lv);apply();renderSet();}
-  else if(act==="addmode"){setTab("map");closeSheet();addMode=true;document.body.classList.add("adding");ban.hidden=false;}
   else if(act==="rnd"){setTab("map");rndBox();}
 });
 document.addEventListener("keydown",function(e){if(e.target.id==="feelt"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();feelTxt=e.target.value;feelAdd(e.target.getAttribute("data-id"));}});

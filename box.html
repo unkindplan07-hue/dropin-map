@@ -32,8 +32,7 @@ a{color:inherit;text-decoration:none}
 .scr h1{margin:0;font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-.01em}
 .scr .sub{margin:4px 0 0;font-size:14px;color:var(--mut)}
 /* 하단 탭 */
-#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);z-index:30;background:var(--card);border-top:1px solid var(--line);padding:0 max(8px,calc(50% - 300px)) env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-#tabs .plus{color:var(--ink);font-weight:700;letter-spacing:-.03em}#tabs .plus i{display:grid;place-items:center;width:50px;height:50px;margin:-26px 0 -3px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 5px 14px rgba(255,79,0,.35)}#tabs .plus svg{stroke-width:2.4}
+#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);z-index:30;background:var(--card);border-top:1px solid var(--line);padding:0 max(8px,calc(50% - 300px)) env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #tabs button{border:0;background:transparent;color:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;padding:0}
 #tabs button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #tabs .dot{position:relative}#tabs .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 11px);width:9px;height:9px;border-radius:50%;background:#E5392E;border:2px solid #fff}.nw{font-style:normal;font-weight:700;color:var(--red)}
@@ -79,7 +78,7 @@ body.placeon #tabs{display:none}
 #nls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 14px 18px}#near.min #nls{visibility:hidden}#near.off{background:none;box-shadow:none;transition:none}#near.off #nhd,#near.off #nls{display:none}
 .nr{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-bottom:8px;padding:12px 14px;border:0;border-radius:18px;background:var(--card);text-align:left}.nr>span{flex:1;min-width:0}.nr b{display:block;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}.nr small{display:block;font-size:13px;color:var(--mut)}.nr small i{font-style:normal;font-weight:700;color:var(--grn)}.nr small i.w{color:var(--wish)}.nr em{flex:none;font-style:normal;font-size:15px;font-weight:800}.nr em.q{font-size:12.5px;font-weight:500;color:var(--mut)}.nr .em{flex:none;font-size:22px}
 #nls .more{margin-top:4px}#nls .empty{padding:14px 6px}#nls .ad{margin-bottom:8px}
-#nbt{position:absolute;right:14px;bottom:calc(100% + 34px);display:flex;gap:8px}#nbt button{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--card);font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(18,18,18,.18)}#nbt [hidden]{display:none}#near.max #nbt{display:none}
+#nbt{position:absolute;right:14px;bottom:calc(100% + 34px);display:flex;gap:8px}#nbt button{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--card);font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(18,18,18,.18)}#nbt [hidden]{display:none}#near.max #nbt,#near.max .plus{display:none}#near .plus{position:absolute;left:14px;bottom:calc(100% + 34px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 4px 14px rgba(18,18,18,.18)}#near .plus svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .wzr{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-bottom:8px;padding:12px 16px;border:0;border-radius:18px;background:var(--bg);text-align:left}.wzr>span{flex:1;min-width:0}.wzr b{display:block;font-size:16px;overflow-wrap:anywhere}.wzr small{font-size:13px;color:var(--mut)}.wzr .em{flex:none;font-size:24px}.wzh{margin:14px 4px 8px;font-size:13px;font-weight:700;color:var(--mut)}.wzr.s{min-height:54px;padding:8px 16px}.wzr.s b{font-size:15px}
 .banner{position:absolute;left:16px;right:72px;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:7;background:var(--ink);color:var(--inv);border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;box-shadow:var(--sh)}
 .banner button{border:1px solid;background:transparent;color:inherit;border-radius:10px;padding:4px 10px;font-size:12px}
@@ -352,7 +351,7 @@ body.sheeton #attr{display:none}
       <div id="fpan" hidden><b>보기</b><div class="pills" id="seg" role="group" aria-label="보기"><button data-f="all" data-g="box" aria-pressed="true">전체</button><button data-f="d" data-g="box" aria-pressed="false">드랍인 정보</button><button data-f="v" data-g="box" aria-pressed="false">다녀옴</button><button data-f="w" data-g="box" aria-pressed="false">가고싶어요</button><button data-f="n" data-g="box" aria-pressed="false">아직</button><button data-f="p" data-g="food" aria-pressed="false">내 장소</button></div><b>지역</b>
       <div class="regs" id="chips" role="group" aria-label="지역 고르기"></div></div>
     </div>
-    <section id="near" aria-label="가까운 곳"><div id="nbt"><button id="zf">전국 지도</button><button id="loc">내 위치</button></div><div id="nhd"><button id="ngr" aria-label="목록 펼치기"><i></i></button><div><h2 id="nti"></h2><span id="nac"></span></div></div><div id="nls"></div></section>
+    <section id="near" aria-label="가까운 곳"><button class="plus" data-add="open" aria-label="기록·올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="nbt"><button id="zf">전국 지도</button><button id="loc">내 위치</button></div><div id="nhd"><button id="ngr" aria-label="목록 펼치기"><i></i></button><div><h2 id="nti"></h2><span id="nac"></span></div></div><div id="nls"></div></section>
     <button id="lvb" aria-pressed="false"></button>
   </section>
 
@@ -370,7 +369,6 @@ body.sheeton #attr{display:none}
 <nav id="tabs" aria-label="화면 이동">
   <button data-act="tab" data-t="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg>찾기</button>
   <button data-act="tab" data-t="cal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더</button>
-  <button class="plus" data-add="open"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>기록·올리기</button>
   <button data-act="tab" data-t="bd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V16.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/></svg>게시판</button>
   <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg>내 기록</button>
 </nav>
@@ -447,7 +445,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="68";
+var hayC={},APPV="69";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1470,7 +1468,7 @@ function renderRec(){
   keys.forEach(function(k){var v=(fd?fc:vc)[k]||0;h+='<div class="bar"><span class="nm">'+esc(CFG.regionName(k))+'</span><span class="tr'+(fd?' fd':'')+'"><i style="width:'+Math.max(v?4:0,v/(fd?top:cnt[k])*100).toFixed(1)+'%"></i></span><span class="fr num'+(fd?' fd':'')+'">'+v+(fd?'<em>곳</em>':'<em> / '+cnt[k]+'</em>')+'</span></div>';});
   h+='</div>';
   var mv=my.list.filter(function(p){return p.s==="v";}).sort(function(a,b){return String((b.vs[0]||{}).d||"").localeCompare(String((a.vs[0]||{}).d||""));});
-  h+='<div class="h2">내 장소<span>'+(my.list.length?'다녀옴 '+mv.length+' · 가고싶어요 '+(my.list.length-mv.length):'')+'</span></div>'+(my.list.length?'<div class="cardw">'+mv.concat(my.list.filter(function(p){return p.s!=="v";})).slice(0,5).map(myRow).join("")+'</div>':'<p class="small">아래 + 버튼이나 지도를 길게 눌러 식당·카페 같은 곳을 저장할 수 있어요.</p>');
+  h+='<div class="h2">내 장소<span>'+(my.list.length?'다녀옴 '+mv.length+' · 가고싶어요 '+(my.list.length-mv.length):'')+'</span></div>'+(my.list.length?'<div class="cardw">'+mv.concat(my.list.filter(function(p){return p.s!=="v";})).slice(0,5).map(myRow).join("")+'</div>':'<p class="small">찾기 탭의 + 버튼이나 지도를 길게 눌러 식당·카페 같은 곳을 저장할 수 있어요.</p>');
   var recent=vis.slice().sort(function(x,y){return String(rec[y.id].d||"").localeCompare(String(rec[x.id].d||""));}).slice(0,5);
   h+='<div class="h2">최근에 다녀온 곳</div>';
   h+=recent.length?'<div class="cardw">'+recent.map(function(b){var r=rec[b.id];return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(r.d?' · '+esc(r.d):'')+'</span></span>'+(r.r?'<span class="num stv">★ '+r.r+'</span>':'')+'</button>';}).join("")+'</div>':'<p class="small">박스 상세에서 “다녀왔어요”를 누르면 여기에 쌓여요.</p>';
@@ -2456,7 +2454,7 @@ function wzShow(ti,body){
 }
 function wzRow(at,em,b,sm,c){return '<button class="wzr'+(c||"")+'" '+at+'>'+(em?'<span class="em" style="flex:none" aria-hidden="true">'+em+'</span>':'')+'<span><b>'+esc(b)+'</b>'+(sm?'<small>'+esc(sm)+'</small>':'')+'</span></button>';}
 function addOpen(){
-  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게")+wzRow('data-bd="write"',"💬","게시판에 글쓰기","드랍인 후기, 질문, 같이 운동할 사람"):"")
+  closeSheet();wzShow("무엇을 남길까요?",wzRow('data-add="rec"',"🏋️","오늘 운동 기록","어디서 했는지, 어땠는지")+(fbOn?wzRow('data-add="post"',"🍽️","맛집 올리기","운동 끝나고 가는 집을 모두에게"):"")
     +'<div class="wzh">내 지도에만 저장</div>'+wzRow('data-my="pick"',"","지도에서 장소 고르기","",' s')+wzRow('data-my="bring"',"","네이버·카카오·구글에서 가져오기","",' s')+wzRow('data-my="box"',"","목록에 없는 박스 추가","",' s'));
 }
 function recList(){

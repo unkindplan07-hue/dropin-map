@@ -83,7 +83,7 @@ body.placeon #tabs{display:none}
 .banner{position:absolute;left:16px;right:72px;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:7;background:var(--ink);color:var(--inv);border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;box-shadow:var(--sh)}
 .banner button{border:1px solid;background:transparent;color:inherit;border-radius:10px;padding:4px 10px;font-size:12px}
 #toast{pointer-events:none;position:fixed;left:50%;bottom:calc(var(--nav) + 44px);transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--inv);border-radius:99px;padding:9px 16px;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--sh)}
-body.placeon #toast{bottom:120px}
+#toast.tcal{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 26px)}body.placeon #toast{bottom:120px}
 body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 122px)}
 /* 지도 핀 */
 .pin,.cl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
@@ -130,14 +130,11 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 .zr{position:absolute;left:0;top:calc(var(--r)*var(--s))}
 #czp button{position:absolute;left:calc(var(--c)*var(--w));top:0;width:calc(var(--w) - var(--g));height:calc(var(--s) - var(--g));margin:0 calc(var(--g)/2);padding:0;border:0;border-radius:min(12px,calc(var(--s)*.24));background:var(--fill);color:var(--ink);overflow:hidden;text-align:left}
 #czp .su u{color:var(--red)}#czp .f{background:var(--fill2)}#czp .l1,.czg .l1{background:#7FDBA6}#czp .l1 u{color:inherit}#czp .lp,.czg .lp{background:#FFD98A}#czp .ev,.czg .ev{background:#F4695F}#czp .ev u{color:inherit}#czp .hr,.czg em.hr{background:#8DB8F8}#czp .hr u{color:inherit}
-#czp .ec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(3px,22%);background:#E5392E}.z2 #czp .ec::after,.z2 #czp .hc::before{height:8px}
-#czp .hc::before{content:"";position:absolute;left:0;right:0;top:0;height:max(3px,22%);background:#2F6BD8}.czg button.hb{color:var(--blu)}.evr.hr::before{background:#5C93EC}.evr.hr b i{color:var(--blu);background:var(--blus)}
-.czg.czl{padding-top:4px}.czg button{display:flex;align-items:center;gap:5px;margin:-14px -4px;padding:14px 4px;border:0;background:none;font:inherit;font-weight:700;color:var(--red)}
+#czp .ec::after,#czp .hc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(3px,22%);background:#E5392E}.z2 #czp .ec::after,.z2 #czp .hc::after{height:8px}
+#czp .hc::after{background:#2F6BD8}
+.czg.czl{padding-top:4px}.czc{display:flex;align-items:center}.czc span{margin-right:4px}.czc button{display:grid;place-items:center;width:38px;height:44px;margin:-10px 0;padding:0;border:0;background:none}.czg .czc em{width:20px;height:20px;border-radius:50%}.czc [aria-pressed="true"] em{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 
-.evl{max-height:min(64vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:4px -4px 0;padding:0 4px}.evs1{max-height:32vh;margin-bottom:10px}
-.evr{position:relative;padding:12px 0 12px 14px;border-top:1px solid var(--line)}.evr:first-child{border-top:0}.evr::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:#F4695F}
-.evr b,.evr span{display:block;word-break:keep-all;overflow-wrap:anywhere}.evr b{font-size:15px;line-height:1.4}.evr b i{font-style:normal;font-size:11px;font-weight:700;color:var(--red);background:var(--reds);border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}.evr b i.no{color:var(--mut);background:var(--fill);margin:0 0 0 6px}.evr span{font-size:13px;line-height:1.5;color:var(--mut)}
-.evr p{display:flex;flex-wrap:wrap;gap:0 16px;margin:0}.evr p button,.evr p a{min-height:44px;display:flex;align-items:center;margin-bottom:-10px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.evl{max-height:min(64vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:4px -4px 0;padding:0 4px}
 .evn{font-size:12px;line-height:1.5;color:var(--mut);margin:10px 0 0}
 #czp s{position:absolute;right:6px;top:6px;width:min(9px,calc(var(--s)*.34));height:min(9px,calc(var(--s)*.34));border-radius:50%;background:#7C3AED;box-shadow:0 0 0 1.5px var(--halo)}.z0 #czp s{top:50%;transform:translateY(-50%)}#czp q{position:absolute;left:6px;top:6px;width:min(9px,calc(var(--s)*.34));height:min(9px,calc(var(--s)*.34));border-radius:50%;background:#F59E0B;box-shadow:0 0 0 1.5px var(--halo)}#czp q::before,#czp q::after{content:none}.z0 #czp q{top:50%;transform:translateY(-50%)}.z2 #czp q{left:auto;right:21px}
 .z0 #czp s+b{padding-right:12px}.czg .dt{width:9px;height:9px;border-radius:50%;background:#7C3AED}.czg .hw{color:var(--ink)}
@@ -355,7 +352,7 @@ body.sheeton #attr{display:none}
     <button id="lvb" aria-pressed="false"></button>
   </section>
 
-  <section class="view" id="v-cal" aria-label="캘린더"><div class="czb"><div class="czh"><h1>캘린더</h1><button id="czt" data-cal="home" title="처음 크기로"></button><button class="now" data-cal="now">오늘</button></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span><span><em class="ev"></em>대회 신청일</span></div><div class="czg czl"><button data-cal="evs">대회 일정 ›</button><button class="hb" data-cal="hero">히어로 와드 ›</button><span class="hw">누르면 색칠 · 꾹 누르면 메모</span></div></div></section>
+  <section class="view" id="v-cal" aria-label="캘린더"><div class="czb"><div class="czh"><h1>캘린더</h1><button id="czt" data-cal="home" title="처음 크기로"></button><button class="now" data-cal="now">오늘</button></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span></div><div class="czg czl"><div class="czc" role="group" aria-label="칠할 색"><span>칠할 색</span><button data-cal="ink" data-v="1" aria-pressed="true" aria-label="초록, 운동"><em class="l1"></em></button><button data-cal="ink" data-v="2" aria-pressed="false" aria-label="빨강"><em class="ev"></em></button><button data-cal="ink" data-v="3" aria-pressed="false" aria-label="파랑"><em class="hr"></em></button></div><span class="hw">누르면 색칠 · 꾹 누르면 메모</span></div></div></section>
   <section class="view" id="v-bd" aria-label="게시판"><div class="scr"><div class="hrow"><h1>게시판</h1><button class="btn go" data-bd="write">글쓰기</button></div><div class="tags bdf" id="bdf" role="group" aria-label="말머리"></div><div id="bdl"></div></div><button id="bdn" data-bd="top" hidden></button></section>
   <section class="view" id="v-rec" aria-label="내 기록"><div class="scr"><div class="hrow"><h1>내 기록</h1><button class="gear" data-act="tab" data-t="set" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button></div><div id="rbody"></div></div></section>
   <section class="view" id="v-set" aria-label="설정"><div class="scr"><div class="hrow bk"><button class="gear" data-act="tab" data-t="rec" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>설정</h1></div><div id="sbody"></div></div></section>
@@ -378,7 +375,6 @@ body.sheeton #attr{display:none}
 <script src="data.js"></script>
 <script src="names-ko.js"></script>
 <script src="promo.js"></script>
-<script src="events.js"></script>
 <script src="eats.js"></script>
 <script src="fb.js"></script>
 <script src="dropin.js"></script>
@@ -445,7 +441,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="74";
+var hayC={},APPV="75";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -715,7 +711,7 @@ function stats(){
   uiRefresh();
 }
 var toastT=0;
-function toast(t){var el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true;},2200);}
+function toast(t){var el=document.getElementById("toast");el.classList.toggle("tcal",tab==="cal"&&!pbox);el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true;},2200);}
 
 /* ---------- 새 화면: 지도 미리보기 · 박스 상세 · 목록 · 내 기록 · 설정 ---------- */
 var CFG={
@@ -1619,7 +1615,7 @@ function setStatus(id,v){
   saveRec();
 }
 function exportRec(btn){
-  var txt=JSON.stringify({v:8,paint:cal.paint,skill:ld("cfdi3:skill",undefined),goals:ld("cfdi3:goals",undefined),topics:ld("cfdi3:topics",undefined),rec:rec,custom:custom,places:my.list,log:cal.list,goal:cal.goal});
+  var txt=JSON.stringify({v:8,paint:cal.paint,mark:cal.mark,skill:ld("cfdi3:skill",undefined),goals:ld("cfdi3:goals",undefined),topics:ld("cfdi3:topics",undefined),rec:rec,custom:custom,places:my.list,log:cal.list,goal:cal.goal});
   function fallback(){
     var ta=document.createElement("textarea");ta.value=txt;ta.rows=3;ta.style.cssText="width:100%;margin-top:8px;font-size:12px";
     btn.parentNode.parentNode.insertBefore(ta,btn.parentNode.nextSibling);ta.focus();ta.select();toast("글자를 길게 눌러 복사하세요");
@@ -1639,6 +1635,7 @@ function importRec(){
     if(!e)return;n++;var i=cal.list.map(function(q){return q.id;}).indexOf(e.id);if(i<0)cal.list.push(e);else cal.list[i]=e;
   });
   if(o.paint){var pt=cal.cleanPaint(o.paint);Object.keys(pt).forEach(function(d){cal.paint[d]=pt[d];});}
+  if(o.mark){var mk=cal.cleanMark(o.mark);Object.keys(mk).forEach(function(d){cal.mark[d]=mk[d];});}
   if(o.goal>=1&&o.goal<=7)cal.goal=Math.floor(o.goal);
   /* 기술 지도는 화면에서 뺐지만(skill-map-backup 브랜치) 예전 기록은 그대로 옮겨 둠 */
   if(o.skill&&typeof o.skill==="object"&&!Array.isArray(o.skill))sv("cfdi3:skill",Object.assign({},ld("cfdi3:skill",{}),o.skill));
@@ -1985,9 +1982,10 @@ var cal=(function(){
   }
   var g=+ld("cfdi3:goal",3);
   function paint(o){var r={};if(o&&typeof o==="object")Object.keys(o).forEach(function(d){if(isDay(d)&&(o[d]===1||o[d]===0))r[d]=o[d];});return r;}
-  return {cleanPaint:paint,paint:paint(ld("cfdi3:paint",{})),clean:clean,list:(ld("cfdi3:log",[])||[]).map(clean).filter(Boolean),goal:g>=1&&g<=7?Math.floor(g):3,day:today()};
+  function mark(o){var r={};if(o&&typeof o==="object")Object.keys(o).forEach(function(d){if(isDay(d)&&(o[d]===2||o[d]===3))r[d]=o[d];});return r;}
+  return {cleanMark:mark,mark:mark(ld("cfdi3:mark",{})),cleanPaint:paint,paint:paint(ld("cfdi3:paint",{})),clean:clean,list:(ld("cfdi3:log",[])||[]).map(clean).filter(Boolean),goal:g>=1&&g<=7?Math.floor(g):3,day:today()};
 })();
-function saveCal(){try{localStorage.setItem("cfdi3:log",JSON.stringify(cal.list));localStorage.setItem("cfdi3:goal",String(cal.goal));localStorage.setItem("cfdi3:paint",JSON.stringify(cal.paint));return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
+function saveCal(){try{localStorage.setItem("cfdi3:log",JSON.stringify(cal.list));localStorage.setItem("cfdi3:goal",String(cal.goal));localStorage.setItem("cfdi3:paint",JSON.stringify(cal.paint));localStorage.setItem("cfdi3:mark",JSON.stringify(cal.mark));return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
 function entById(id){return cal.list.filter(function(e){return e.id===id;})[0];}
 function entName(e){var b=e.b&&boxById(e.b);return e.t||(b?b.n:e.bn)||(e.m||"").split("\n")[0].slice(0,40)||EK[e.c][1];}
 /* 날짜 → 그날 있었던 일 */
@@ -2018,7 +2016,7 @@ function dayRow(o){
    칸 높이(cz.s)에 따라 색 → 날짜 → 글이 나타나고, 칸 너비는 화면을 채우는 너비보다 줄지 않음. 보이는 주만 그림 */
 var cz={s:0,x:0,y:0,min:10,max:176,w:0,h:0,D:{},an:0,a:"",n:0,rows:{}},CZP=8;
 function czRange(){
-  var y=+today().slice(0,4),lo=y,hi=y+1;Object.keys(cz.D).concat(Object.keys(cal.paint)).forEach(function(d){var k=+d.slice(0,4);if(k>=2000&&k<lo)lo=k;if(k>hi&&k<=y+5)hi=k;});
+  var y=+today().slice(0,4),lo=y,hi=y+1;Object.keys(cz.D).concat(Object.keys(cal.paint),Object.keys(cal.mark)).forEach(function(d){var k=+d.slice(0,4);if(k>=2000&&k<lo)lo=k;if(k>hi&&k<=y+5)hi=k;});
   var a=dWeek((lo-1)+"-01-01"),n=Math.round((dObj(dWeek(hi+"-12-31"))-dObj(a))/6048e5)+1;
   if(cz.a&&cz.a!==a)cz.y+=Math.round((dObj(a)-dObj(cz.a))/6048e5)*cz.s;   /* 앞에 해가 더 붙어도 보던 자리 유지 */
   cz.a=a;cz.n=n;
@@ -2026,43 +2024,16 @@ function czRange(){
 function czRowOf(d){return Math.floor(Math.round((dObj(d)-dObj(cz.a))/864e5)/7);}
 function czName(o){return o.k==="e"?EK[o.e.c][0]+" "+(o.e.h?o.e.h+" ":"")+(o.e.t||o.e.b||!o.e.m?entName(o.e)+(o.e.m?"\n"+o.e.m:""):o.e.m):o.k==="p"?MCAT[o.p.c][0]+" "+o.p.n:"📍 "+short(o.b.n)+(o.r.w?"\n"+o.r.w:"");}
 function czOn(d,x){return cal.paint[d]===undefined?!!(x&&x.w):!!cal.paint[d];}
-/* 대회: events.js에 적은 것과 내가 '대회'로 적은 날. 운동 색을 칠한 날에는 아래쪽 빨간 띠로 남음 */
-var EVD={},EVL=(typeof EVENTS==="undefined"?[]:EVENTS).filter(function(o){return o&&o.n&&isDay(o.from)&&isDay(o.to)&&o.to>=o.from;}).sort(function(a,b){return a.from.localeCompare(b.from);});
-EVL.forEach(function(o){if(o.long)return;for(var d=o.from,i=0;d<=o.to&&i<60;d=dAdd(d,1),i++)(EVD[d]||(EVD[d]=[])).push(o);});
-/* 달력에 색이 들어가는 것: 신청일(접수)과, 목록에서 "달력에 표시"를 누른 것만. 나머지는 목록과 꾹 누른 창에서 보임 */
-var EVS=ld("cfdi3:evshow",{})||{};
-function evKey(o){return o.from?o.n+"|"+o.from:"h|"+o.d;}
-function evVis(o){return o.k==="접수"||!!EVS[evKey(o)];}
-function evAt(d){return (EVD[d]||[]).filter(evVis);}
-function evBtn(o,d){return '<button data-cal="evgo" data-d="'+d+'">달력에서 보기</button>'+(o.k==="접수"?'':'<button data-cal="evsh" data-k="'+esc(evKey(o))+'" aria-pressed="'+evVis(o)+'">'+(evVis(o)?'표시 지우기':'달력에 표시')+'</button>');}
-function evOn(d,x){return !!evAt(d).length||!!x&&x.a.some(function(o){return o.k==="e"&&o.e.c==="race";});}
-/* 히어로 와드: events.js의 HERODAYS. 매년 같은 날이라 해마다 저절로 나옴 */
-var HR=(typeof HERODAYS==="undefined"?[]:HERODAYS).filter(function(o){return o&&o.n&&(o.d==="mem"||/^\d\d-\d\d$/.test(o.d||""));});
-function heroDay(o,y){if(o.d!=="mem")return y+"-"+o.d;var d=new Date(y,4,31);d.setDate(31-(d.getDay()+6)%7);return dStr(d);}
-function heroOn(d){return HR.filter(function(o){return heroDay(o,+d.slice(0,4))===d;});}
-function heroRow(o,d,go){
-  var g=dGap(d);
-  return '<div class="evr hr"><b><i>'+esc(o.k)+'</i>'+esc(o.n)+'</b><span>'+(d.slice(0,4)!==today().slice(0,4)?d.slice(0,4)+"년 ":"")+ +d.slice(5,7)+"."+ +d.slice(8)+'('+"일월화수목금토"[dObj(d).getDay()]+')'+(g>0?' · D-'+g:g===0?' · 오늘':'')+'</span><span>'+esc(o.s)+'</span><span>'+esc(o.w)+'</span><p>'+(go?evBtn(o,d):'')+(/^https:\/\//.test(o.url||"")?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener">출처 보기</a>':'')+'</p></div>';
-}
-function openHero(){
-  if(pbox)hidePlace();var y=+today().slice(0,4),l=HR.map(function(o){var d=heroDay(o,y);return [d<today()?heroDay(o,y+1):d,o];}).sort(function(a,b){return a[0].localeCompare(b[0]);}),m=document.getElementById("memo");pbox="evs";
-  m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="히어로 와드"><div class="mmh"><b>히어로 와드</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="evl">'+(l.length?l.map(function(q){return heroRow(q[1],q[0],true);}).join(""):'<p class="evn">표시할 날이 없어요</p>')+'</div><p class="evn">달력에 색으로 보고 싶으면 “달력에 표시”를 누르세요. 나라를 지키거나 사람을 구하다 떠난 분들을 기리는 와드예요. 하는지, 몇 시인지는 박스에 물어보세요.</p></div>';
-  m.hidden=false;if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
-}
-function evRow(o,go){
-  var a=+o.from.slice(5,7)+"."+ +o.from.slice(8),z=+o.to.slice(5,7)+"."+ +o.to.slice(8),g=dGap(o.from),D="일월화수목금토",y=o.from.slice(0,4)!==today().slice(0,4)?o.from.slice(0,4)+"년 ":"";
-  return '<div class="evr"><b><i>'+esc(o.k)+'</i>'+esc(o.n)+(o.no?'<i class="no">확인 필요</i>':'')+'</b><span>'+y+a+'('+D[dObj(o.from).getDay()]+')'+(z!==a?' ~ '+z+'('+D[dObj(o.to).getDay()]+')':'')+(g>0?' · D-'+g:o.to>=today()?' · 진행 중':'')+(o.w?' · '+esc(o.w):'')+'</span>'+(o.s?'<span>'+esc(o.s)+'</span>':'')+'<p>'+(go&&!o.long?evBtn(o,o.from):'')+(/^https:\/\//.test(o.url||"")?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener">'+(o.no||/news|herald|etoday/.test(o.url)?'출처 보기':'공식 페이지')+'</a>':'')+'</p></div>';
-}
-function openEvs(){
-  if(pbox)hidePlace();var l=EVL.filter(function(o){return o.to>=today();}),m=document.getElementById("memo");pbox="evs";
-  m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="대회 일정"><div class="mmh"><b>대회 일정</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="evl">'+(l.length?l.map(function(o){return evRow(o,true);}).join(""):'<p class="evn">다가오는 대회가 없어요</p>')+'</div><p class="evn">달력에는 신청일만 빨갛게 나와요. 더 보고 싶은 대회는 “달력에 표시”를 누르세요. 2026년 12월 24일에 찾은 일정이라 바뀔 수 있으니 신청 전에 공식 페이지를 확인하세요.</p></div>';
-  m.hidden=false;if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
-}
-function czCls(d,x){var v=evOn(d,x),w=heroOn(d).filter(evVis).length;return czOn(d,x)?"l1"+(v?" ec":"")+(w?" hc":""):v?"ev"+(w?" hc":""):w?"hr":x&&x.plan?"lp":"";}
+/* 직접 고른 색(2 빨강, 3 파랑). 뜻은 정해두지 않고 표시만. 운동한 날에는 초록 아래쪽 띠로 보임.
+   예전 대회 일정·히어로 와드는 events-backup 브랜치에 있음 */
+var INK=1,INKN=["","","빨강","파랑"];
+function czCls(d,x){var v=cal.mark[d];return czOn(d,x)?"l1"+(v?v===2?" ec":" hc":""):v?v===2?"ev":"hr":x&&x.plan?"lp":"";}
 /* 보라색 원: 글이나 장소 기록이 있는 날 */
 function czNote(x){return !!x&&x.a.some(function(o){return o.k==="e"?!isPlan(o.e)&&(o.e.m||o.e.t&&o.e.c==="memo"):o.k==="b"?o.r.w:o.k==="p";});}
 function czPaint(d){
-  var x=cz.D[d],on=!czOn(d,x);if(on===!!(x&&x.w))delete cal.paint[d];else cal.paint[d]=on?1:0;
+  var x=cz.D[d],on;
+  if(INK>1){on=cal.mark[d]!==INK;if(on)cal.mark[d]=INK;else delete cal.mark[d];}
+  else{on=!czOn(d,x);if(on===!!(x&&x.w))delete cal.paint[d];else cal.paint[d]=on?1:0;}
   var f=document.activeElement&&document.activeElement.getAttribute("data-d")===d;saveCal();renderCal();
   var b=document.querySelector('#czp [data-d="'+d+'"]');if(b){b.classList.add("pop");if(f)b.focus({preventScroll:true});}
   if(czFar())toast(dText(d)+(on?" 칠했어요":" 지웠어요"));
@@ -2070,8 +2041,8 @@ function czPaint(d){
 function czRow(r){
   var T=today(),h="",e=document.createElement("div");e.className="zr";e.style.setProperty("--r",r);
   for(var i=0;i<7;i++){
-    var s=dAdd(cz.a,r*7+i),x=cz.D[s],hw=heroOn(s).filter(evVis),ew=evAt(s),d=+s.slice(8),m=+s.slice(5,7);
-    h+='<button data-cal="day" data-d="'+s+'" class="'+czCls(s,x)+(s===T?' t':'')+(s>T?' f':'')+(i===0?' su':'')+'" style="--c:'+i+'" aria-pressed="'+czOn(s,x)+'" aria-label="'+dText(s)+(evOn(s,x)?', 대회 일정 있음':'')+(hw.length?', 히어로 와드 있음':'')+(x&&x.plan?', 일정 있음':'')+(czNote(x)?', 메모 있음':'')+'">'+(czNote(x)?'<s></s>':'')+(x&&x.plan&&(czOn(s,x)||evOn(s,x)||hw.length)?'<q></q>':'')+'<b>'+(d===1?'<em>'+(m===1?s.slice(2,4)+'년 ':'')+m+'월</em>':'')+'<u>'+d+'</u></b>'+(x||ew.length||hw.length?'<span>'+ew.map(function(o){return '<i>🏆 '+esc(o.n)+'</i>';}).join("")+hw.map(function(o){return '<i>🎖️ '+esc(o.n)+'</i>';}).join("")+(x?x.a.slice(0,4).map(function(o){return '<i>'+esc(czName(o).slice(0,160))+'</i>';}).join(""):'')+'</span>':'')+'</button>';
+    var s=dAdd(cz.a,r*7+i),x=cz.D[s],mk=cal.mark[s],d=+s.slice(8),m=+s.slice(5,7);
+    h+='<button data-cal="day" data-d="'+s+'" class="'+czCls(s,x)+(s===T?' t':'')+(s>T?' f':'')+(i===0?' su':'')+'" style="--c:'+i+'" aria-pressed="'+(czOn(s,x)||!!mk)+'" aria-label="'+dText(s)+(mk?', '+INKN[mk]+' 표시':'')+(x&&x.plan?', 일정 있음':'')+(czNote(x)?', 메모 있음':'')+'">'+(czNote(x)?'<s></s>':'')+(x&&x.plan&&(czOn(s,x)||mk)?'<q></q>':'')+'<b>'+(d===1?'<em>'+(m===1?s.slice(2,4)+'년 ':'')+m+'월</em>':'')+'<u>'+d+'</u></b>'+(x?'<span>'+x.a.slice(0,4).map(function(o){return '<i>'+esc(czName(o).slice(0,160))+'</i>';}).join("")+'</span>':'')+'</button>';
   }
   e.innerHTML=h;return e;
 }
@@ -2152,8 +2123,8 @@ function dayNote(d,k){var l=cal.list.filter(function(x){return x.d===d&&!x.t&&!x
 function openMemo(d){
   if(pbox)hidePlace();var e=dayNote(d,0),g=dayNote(d,1),x=calDays()[d],n=x?x.a.filter(function(o){return !(o.e&&(o.e===e||o.e===g))&&!(o.k==="b"&&!o.r.w);}).length:0,m=document.getElementById("memo");
   MM={d:d,k:g&&!(e&&e.m)?1:0,t:[e?e.m:"",g?g.m:""],o:[e?e.m:"",g?g.m:""],h:g?g.h:"",oh:g?g.h:"",g:!!g,del:-1};pbox="memo";
-  m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="'+dText(d)+' 메모"><div class="mmh"><b>'+dText(d)+'</b><button data-act="pclose" aria-label="닫기">✕</button></div>'+(EVD[d]||heroOn(d).length?'<div class="evl evs1">'+(EVD[d]||[]).map(function(o){return evRow(o);}).join("")+heroOn(d).map(function(o){return heroRow(o,d);}).join("")+'</div>':'')+'<div class="seg3 n2" role="group" aria-label="종류"><button data-cal="mk" data-v="0">메모</button><button data-cal="mk" data-v="1">일정</button></div><label class="mmi" id="mmi">시간 (선택)<input type="time" id="mmh"></label><textarea id="mmt" maxlength="3000" rows="4"></textarea>'+(n?'<button class="mmo" data-cal="other">이날의 다른 기록 '+n+'개 보기 ›</button>':'')+'<div class="mmf">'+'<button class="btn red" id="mmd" data-cal="mdel">지우기</button>'+'<button class="btn go" data-cal="msave">저장</button></div></div>';
-  m.hidden=false;var t=document.getElementById("mmt");document.getElementById("mmh").value=MM.h;memoKind();if(!EVD[d]&&!heroOn(d).length)t.focus({preventScroll:true});   /* 대회가 있는 날은 자판이 가리지 않게 */
+  m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="'+dText(d)+' 메모"><div class="mmh"><b>'+dText(d)+'</b><button data-act="pclose" aria-label="닫기">✕</button></div>'+'<div class="seg3 n2" role="group" aria-label="종류"><button data-cal="mk" data-v="0">메모</button><button data-cal="mk" data-v="1">일정</button></div><label class="mmi" id="mmi">시간 (선택)<input type="time" id="mmh"></label><textarea id="mmt" maxlength="3000" rows="4"></textarea>'+(n?'<button class="mmo" data-cal="other">이날의 다른 기록 '+n+'개 보기 ›</button>':'')+'<div class="mmf">'+'<button class="btn red" id="mmd" data-cal="mdel">지우기</button>'+'<button class="btn go" data-cal="msave">저장</button></div></div>';
+  m.hidden=false;var t=document.getElementById("mmt");document.getElementById("mmh").value=MM.h;memoKind();t.focus({preventScroll:true});
   if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
 }
 function memoTabs(){document.querySelectorAll('#memo [data-cal="mk"]').forEach(function(b){var k=+b.getAttribute("data-v");b.setAttribute("aria-pressed",String(k===MM.k));b.classList.toggle("has",!!(MM.t[k].trim()||k&&(MM.h||MM.g)));});}
@@ -2255,10 +2226,7 @@ document.addEventListener("click",function(ev){
   var act=t.getAttribute("data-cal"),v=t.getAttribute("data-v"),id=t.getAttribute("data-id"),c=t.getAttribute("data-c"),e=id&&entById(id),b;
   if(act==="home")czHome();
   else if(act==="now")czDay(today());
-  else if(act==="evs")openEvs();
-  else if(act==="hero")openHero();
-  else if(act==="evsh"){var ek=t.getAttribute("data-k"),on=!EVS[ek];if(on)EVS[ek]=1;else delete EVS[ek];sv("cfdi3:evshow",EVS);t.setAttribute("aria-pressed",String(on));t.textContent=on?"표시 지우기":"달력에 표시";renderCal();toast(on?"달력에 표시했어요":"달력에서 지웠어요");}
-  else if(act==="evgo"){closePlace();czDay(t.getAttribute("data-d"));}
+  else if(act==="ink"){INK=+v;document.querySelectorAll('#v-cal [data-cal="ink"]').forEach(function(n){n.setAttribute("aria-pressed",String(n===t));});}
   else if(act==="day"){cal.day=t.getAttribute("data-d");czPaint(cal.day);}
   else if(act==="msave"){
     if(MM&&MM.k&&!MM.g&&!MM.t[1].trim()&&!MM.h&&!MM.t[0].trim()&&!MM.o[0]){toast("일정 내용이나 시간을 적어주세요");document.getElementById("mmt").focus();return;}

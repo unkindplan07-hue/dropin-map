@@ -6,4 +6,4 @@ var FB={key:"AIzaSyC1rBNAyUyFs5cWYpz1twkGIIDOm5q571Q",project:"dropinthebox-3ead
      아래 값이 비어 있으면 그 단추가 안 나옴. 모두 공개되는 값이고, 비밀 값(Client Secret)은 절대 적지 않기
      gid: 구글 웹 클라이언트 ID   aid: 애플 Services ID   kid: 카카오 REST API 키   nid: 네이버 Client ID
      api: 카카오·네이버를 확인해 주는 서버 주소 (server/login-worker.js) */
-  login:"test",gid:"",aid:"",kid:"",nid:"",api:""};
+  login:"test",gid:"116143308694-p1mh9v7040c56sbfbk256kddmhubrvgr.apps.googleusercontent.com",aid:"",kid:"",nid:"",api:""};

@@ -3,9 +3,9 @@
 window.STREET=(function(){
 "use strict";
 var SRC="https://tiles.openfreemap.org/planet",EXT=4096;
-var C={land:"#FBFBF9",sea:"#FFFFFF",bld:"#ECEEEE",bldLine:"#DCE0E4",minor:"#D3D8DE",mid:"#C3C9D1",main:"#F2C14E",rail:"#B4BAC4",dong:"#C3C9CF",gu:"#7C868E",prov:"#2A3036",coast:"#8E989F",cas:"#fff",halo:"rgba(255,255,255,.92)",ri:"#7A848C",place:"#5F686F",st:"#2A3036",dot:"#9AA3A9",rname:"#5B4A17",sname:"#6E767E"};
+var C={land:"#FBFBF9",sea:"#FFFFFF",bld:"#ECEEEE",bldLine:"#DCE0E4",minor:"#D3D8DE",mid:"#C3C9D1",main:"#CBC6BA",rail:"#B4BAC4",dong:"#C3C9CF",gu:"#7C868E",prov:"#2A3036",coast:"#8E989F",cas:"#fff",halo:"rgba(255,255,255,.92)",ri:"#7A848C",place:"#5F686F",st:"#2A3036",dot:"#9AA3A9",rname:"#4F4A3E",sname:"#6E767E"};
 /* 다크모드 색 */
-var LT=C,DK={land:"#1B1D20",sea:"#0E0F11",bld:"#25282C",bldLine:"#32363B",minor:"#33383E",mid:"#454C54",main:"#B98A2B",rail:"#5B626B",dong:"#4A5157",gu:"#77818A",prov:"#A9B1B8",coast:"#5E676F",cas:"#141517",halo:"rgba(16,17,19,.9)",ri:"#949DA5",place:"#AAB2B9",st:"#F0F2F4",dot:"#7D868D",rname:"#F6DDA0",sname:"#9FA8B0"};
+var LT=C,DK={land:"#1B1D20",sea:"#0E0F11",bld:"#25282C",bldLine:"#32363B",minor:"#33383E",mid:"#454C54",main:"#6A655A",rail:"#5B626B",dong:"#4A5157",gu:"#77818A",prov:"#A9B1B8",coast:"#5E676F",cas:"#141517",halo:"rgba(16,17,19,.9)",ri:"#949DA5",place:"#AAB2B9",st:"#F0F2F4",dot:"#7D868D",rname:"#D8D2C4",sname:"#9FA8B0"};
 var td=new TextDecoder();
 
 /* ---- 벡터 타일(PBF) 읽기 ---- */

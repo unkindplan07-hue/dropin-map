@@ -1,6 +1,6 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v81";
-var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","dropin.js","insta.js","dong.js","kr-detail.js","manifest.webmanifest",
+var V="dropin-v82";
+var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","dropin.js","insta.js","dong.js","kr-detail.js","manifest.webmanifest","fonts/fonts.css",
   "icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(new Request(u,{cache:"reload"})).catch(function(){});}));}).then(function(){return self.skipWaiting();}));
@@ -23,6 +23,10 @@ self.addEventListener("fetch",function(e){
     e.respondWith(caches.open(V).then(function(c){return c.match(r).then(function(m){
       var f=fetch(r).then(function(res){if(res&&(res.ok||res.type==="opaque"))c.put(r,res.clone());return res;}).catch(function(){return m;});
       return m||f;});}));
+    return;
+  }
+  if(/\/fonts\/p\d+\.woff2$/.test(u.pathname)){ /* 글꼴은 바뀌지 않으니 앱 버전과 따로 저장해 두고 계속 씀 */
+    e.respondWith(caches.open("font-1").then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res;});});}));
     return;
   }
   /* 앱 파일: 이 버전의 저장본을 쓰고, 없을 때만 인터넷에서 받음 (버전이 섞이지 않게) */

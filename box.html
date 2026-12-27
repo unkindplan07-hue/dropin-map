@@ -105,9 +105,10 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 .pin::before{content:"";position:absolute;inset:-8px}
 .pin.v{background:var(--ink);color:var(--inv)}.pin.p{width:var(--pw);margin-left:calc(var(--pw)/-2);background:var(--acc);color:#121212;font-size:14px;letter-spacing:-.02em}.pin.p.v{background:var(--ink);color:var(--inv)}html[data-dk] .pin:not(.v):not(.p){background:#2C2F33}
 .pin.w{color:var(--acct)}
-.pin.lg:not(.p){width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;background:#fff!important}.pin.lg.v:not(.p){box-shadow:0 0 0 3px var(--ink),0 3px 10px rgba(18,18,18,.28)}.pin.lg.w::after{content:"★";position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;box-shadow:0 1px 4px rgba(18,18,18,.3)}
+/* 로고가 있는 박스: 원 없이 로고 모양만. 다녀옴은 ✓, 저장은 ★ 배지 */
+.pin.lg{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:0;background:none!important;box-shadow:none}.pin.lg::before{inset:-2px}.pin.lg.v::after,.pin.lg.w::after{content:"★";position:absolute;right:-2px;top:-2px;width:20px;height:20px;border-radius:50%;background:var(--card);color:var(--acct);display:grid;place-items:center;font-size:12px;box-shadow:0 1px 4px rgba(18,18,18,.3)}.pin.lg.v::after{content:"✓";background:var(--ink);color:var(--inv)}
 .pin.c{outline:2px dashed var(--mut);outline-offset:-2px}
-.pin.sel{height:40px;margin-top:-20px;border-radius:20px;font-size:16px;z-index:5;box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--star),0 8px 18px rgba(18,18,18,.3)}.pin.sel:not(.p){width:40px;margin-left:-20px}.pin.lg.sel:not(.p){width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:28px;box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--star),0 8px 18px rgba(18,18,18,.3)}
+.pin.sel{height:40px;margin-top:-20px;border-radius:20px;font-size:16px;z-index:5;box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--star),0 8px 18px rgba(18,18,18,.3)}.pin.sel:not(.p){width:40px;margin-left:-20px}.pin.lg.sel{width:84px!important;height:84px;margin:-42px 0 0 -42px!important;border-radius:0;box-shadow:none}
 .pl{position:absolute;left:0;top:0;pointer-events:none;font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:17px;height:17px;text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 3px var(--halo),0 0 3px var(--halo),0 0 4px var(--halo)}
 .pl em{font-style:normal;color:var(--wish);margin-left:2px}
 .cl{border-radius:50%;background:conic-gradient(var(--ink) 0 var(--p,0%),var(--card) 0);box-shadow:0 4px 14px rgba(18,18,18,.2);display:grid;place-items:center}
@@ -525,7 +526,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="91";
+var hayC={},APPV="92";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -753,7 +754,7 @@ function paint(){
   clusters.forEach(function(c,i){
     if(c.sx<-40||c.sy<-40||c.sx>vw+40||c.sy>vh+40)return;
     if(c.m.length===1&&(z>=LZ||sel===c.m[0].id)){   /* 멀리서 볼 때는 한 곳이어도 숫자 1로 */
-      var lw=LOGO[c.m[0].id]?(sel===c.m[0].id?28:22):16;occ.push([c.sx-lw,c.sy-lw,lw*2,lw*2]);singles.push({b:c.m[0],x:c.sx,y:c.sy,s:st(c.m[0].id),i:i,o:occ.length-1,hw:lw>22?35:lw});
+      var lw=LOGO[c.m[0].id]?(sel===c.m[0].id?42:30):16;occ.push([c.sx-lw,c.sy-lw,lw*2,lw*2]);singles.push({b:c.m[0],x:c.sx,y:c.sy,s:st(c.m[0].id),i:i,o:occ.length-1,hw:lw});
     }else{
       var n=c.m.length,sz=clSize(n),vn=c.m.filter(function(b){return st(b.id)==="v";}).length;
       h+='<div class="cl" data-k="c'+i+'" style="--p:'+Math.round(vn/n*100)+'%;width:'+sz+'px;height:'+sz+'px;margin:-'+sz/2+'px 0 0 -'+sz/2+'px;font-size:'+(sz>42?15:13)+'px;transform:translate('+c.sx.toFixed(1)+'px,'+c.sy.toFixed(1)+'px)"><b>'+n+'</b></div>';
@@ -764,7 +765,7 @@ function paint(){
   singles.forEach(function(p){
     var b=p.b,sy=sel===b.id,lg=LOGO[b.id],d=p.s==="w"||lg?null:drop(b),t=d&&d.p>=1000?wonT(d.p)+(d.f?"~":""):"",w=t?t.length*9+24:0,rc=[p.x-w/2,p.y-16,w,32];
     if(t&&(sy||!occ.some(function(o,k){return k!==p.o&&hit(rc,o);}))){occ[p.o]=rc;p.hw=w/2;}else t="";
-    h+='<div class="pin'+(t?' p':'')+(p.s==="v"?' v':p.s==="w"?' w':'')+(lg?' lg':'')+(b.cu?' c':'')+(sy?' sel':'')+'" data-k="p'+p.i+'" style="'+(t?'--pw:'+w+'px;':'')+'transform:translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px)" title="'+esc(b.n)+'">'+(t||(lg?logoI(b.id):p.s==="w"?'★':pmark(b.n)))+'</div>';
+    h+='<div class="pin'+(t?' p':'')+(p.s==="v"?' v':p.s==="w"?' w':'')+(lg?' lg':'')+(b.cu?' c':'')+(sy?' sel':'')+'" data-k="p'+p.i+'" style="'+(t?'--pw:'+w+'px;':'')+'transform:translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px)" title="'+esc(b.n)+'">'+(t||(lg?logoI(b.id,"-p"):p.s==="w"?'★':pmark(b.n)))+'</div>';
   });
   /* 이름표: 확대하면 보이고, 겹치면 숨김 */
   if(z>=LZ||sel){
@@ -820,8 +821,8 @@ var CFG={
 var tab="map",lshow=120,pbox=null;
 /* 로고가 있는 박스: 첫 글자 대신 로고를 보여줌. 바탕을 투명하게 딴 정사각 그림을 logos/에 넣고 여기와 sw.js의 CORE에 더하면 됨 */
 var LOGO={b235:"logos/b235.webp",b475:"logos/b235.webp"};   /* CrossFit Shut Up and Go 부평, 도화 */
-var LGBG={b235:"#E3EBF9",b475:"#E3EBF9"};   /* 상세 화면 위쪽 바탕색. 큰 그림은 logos/이름-l.webp */
-function logoI(id){return LOGO[id]?'<img class="lgi" src="'+LOGO[id]+'" alt="" draggable="false">':"";}
+var LGBG={b235:"#E3EBF9",b475:"#E3EBF9"};   /* 상세 화면 위쪽 바탕색. 큰 그림은 logos/이름-l.webp, 지도용(둘레를 따라 흰 테두리)은 logos/이름-p.webp */
+function logoI(id,k){return LOGO[id]?'<img class="lgi" src="'+(k?LOGO[id].replace(".webp",k+".webp"):LOGO[id])+'" alt="" draggable="false">':"";}
 function mono(b,sz){if(LOGO[b.id])return '<span class="mk lg'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+logoI(b.id)+'</span>';var m=pmark(b.n);return '<span class="mk'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.4)+'px">'+m+'</span>';}
 function openSheet(html,keep){var y=sheet.scrollTop;sheet.innerHTML='<div class="grip"></div>'+html;sheet.classList.add("show");document.body.classList.add("sheeton");sheet.scrollTop=keep?y:0;}
 function closeSheet(){sheet.classList.remove("show");document.body.classList.remove("sheeton");sel=null;DRAFT=null;if(PK)endPick();PST=false;paint();renderNear();}

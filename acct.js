@@ -230,7 +230,7 @@ var ACCT=(function(){
     if(x.code===403)return "허락되지 않은 작업이에요";
     return "문제가 생겼어요. 잠시 뒤 다시 해주세요";
   }
-  return {on:on,gid:C.gid||"",gated:function(){return on&&!full();},acc:acc,me:me,signUp:signUp,signIn:signIn,sendVerify:sendVerify,verified:verified,reset:reset,google:google,googleBack:googleBack,
+  return {on:on,test:C.login==="test"&&!!(C.key&&C.project),flip:function(v){if(v)put("app:login","1");else del("app:login");},gid:C.gid||"",gated:function(){return on&&!full();},acc:acc,me:me,signUp:signUp,signIn:signIn,sendVerify:sendVerify,verified:verified,reset:reset,google:google,googleBack:googleBack,
     profile:profile,join:join,edit:edit,sync:sync,touch:touch,settle:settle,claim:claim,count:count,out:out,recent:recent,reauth:signInKeep,leave:leave,say:say,forget:forget,hook:H,
     kept:function(){return get("cfdi3:stash:anon")!==null;},take:function(){var r=unstash("anon");return r;},last:function(){return base().t;},get state(){return ST;},
     rk:RK,nick:function(v){v=v.trim();return !v?"닉네임을 적어 주세요":Array.from(v).length>12||v.length>12?"12자까지 쓸 수 있어요":/운영자|관리자/.test(v)?"이 닉네임은 쓸 수 없어요":"";}};

@@ -302,11 +302,13 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .act:last-child{border-bottom:0}.act>span{flex:1}.act b{display:block;font-size:16px}.act small{font-size:13px;color:var(--mut)}
 /* 박스 화면 윗부분: 어두운 그림 대신 버튼만 */
 .ph.lo{height:calc(env(safe-area-inset-top,0px) + 66px);background:var(--bg)}.ph.lo::before{content:none}.ph.lo+.pb2{margin-top:0;padding-top:10px;border-radius:0}.pb2>.dpc{margin-top:22px}
+/* 로고가 있는 박스: 위쪽 배경에 로고를 크게 깔고, 내용은 그 위로 올라온 판에 */
+.ph.lo.lgc{height:calc(env(safe-area-inset-top,0px) + min(98vw,48vh,420px));background:var(--lgbg,#fff)}.lgx{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 44px);height:calc(100% - env(safe-area-inset-top,0px) - 80px);aspect-ratio:1;transform:translateX(-54%);object-fit:contain;pointer-events:none}.ph.lgc .rb{box-shadow:0 2px 10px rgba(18,18,18,.14)}
+.ph.lo.lgc+.pb2{position:relative;margin-top:-28px;padding-top:26px;border-radius:28px 28px 0 0;background:var(--bg)}
 #pbar .sb{flex:none;height:58px;padding:0 20px;border:0;border-radius:29px;background:var(--fill);display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;color:var(--ink)}#pbar .sb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#pbar .sb.v{background:var(--acc);color:#121212}#pbar>div.b3{gap:10px}a.bt{display:grid;place-items:center;text-decoration:none}
 /* 박스 상세 (전체 화면) */
 #place{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overflow-x:hidden;display:none;overscroll-behavior:contain}
 #place.on{display:block}
-.plg{margin-bottom:14px}
 .ph{height:228px;position:relative;overflow:hidden;background:linear-gradient(140deg,#2E2E2E,#121212)}
 .ph::before{content:attr(data-l);position:absolute;right:-8px;bottom:-60px;font-size:230px;font-weight:800;line-height:1;color:rgba(255,255,255,.14)}
 .ph .tb{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;justify-content:space-between}
@@ -523,7 +525,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="90";
+var hayC={},APPV="91";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -818,6 +820,7 @@ var CFG={
 var tab="map",lshow=120,pbox=null;
 /* 로고가 있는 박스: 첫 글자 대신 로고를 보여줌. 바탕을 투명하게 딴 정사각 그림을 logos/에 넣고 여기와 sw.js의 CORE에 더하면 됨 */
 var LOGO={b235:"logos/b235.webp",b475:"logos/b235.webp"};   /* CrossFit Shut Up and Go 부평, 도화 */
+var LGBG={b235:"#E3EBF9",b475:"#E3EBF9"};   /* 상세 화면 위쪽 바탕색. 큰 그림은 logos/이름-l.webp */
 function logoI(id){return LOGO[id]?'<img class="lgi" src="'+LOGO[id]+'" alt="" draggable="false">':"";}
 function mono(b,sz){if(LOGO[b.id])return '<span class="mk lg'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+logoI(b.id)+'</span>';var m=pmark(b.n);return '<span class="mk'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.4)+'px">'+m+'</span>';}
 function openSheet(html,keep){var y=sheet.scrollTop;sheet.innerHTML='<div class="grip"></div>'+html;sheet.classList.add("show");document.body.classList.add("sheeton");sheet.scrollTop=keep?y:0;}
@@ -980,8 +983,8 @@ function eatHtml(b){
 function placeHtml(b){
   var r=rec[b.id]||{},s=st(b.id),lnk=link(b),map=CFG.mapLink(b),all0=all();
   var same=all0.filter(function(o){return CFG.regionOf(o)===CFG.regionOf(b);}),sameV=same.filter(function(o){return st(o.id)==="v";}).length;
-  var h='<div class="ph lo"><div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><div><button class="rb" data-act="share" data-id="'+b.id+'" aria-label="공유">'+ic(IC.share)+'</button><button class="rb'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">'+ic(IC.star)+'</button></div></div></div>';
-  h+='<div class="pb2">'+(LOGO[b.id]?'<div class="plg">'+mono(b,96)+'</div>':'')+'<h1 style="margin:0">'+esc(b.n)+'</h1><p class="psb">'+esc([CFG.subOf(b),b.a].filter(Boolean).join(" · ")||"주소 정보 없음")+'</p><div class="pk-c">'+(s==="v"?'<i class="ch on">다녀왔어요'+(r.d?' · '+esc(r.d):'')+'</i>':s==="w"?'<i class="ch b">가고싶어요에 담았어요</i>':'')+kind(b,1)+'</div>';
+  var h='<div class="ph lo'+(LOGO[b.id]?' lgc" style="--lgbg:'+LGBG[b.id]+'"><img class="lgx" src="'+LOGO[b.id].replace(".webp","-l.webp")+'" alt="">':'">')+'<div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><div><button class="rb" data-act="share" data-id="'+b.id+'" aria-label="공유">'+ic(IC.share)+'</button><button class="rb'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">'+ic(IC.star)+'</button></div></div></div>';
+  h+='<div class="pb2">'+'<h1 style="margin:0">'+esc(b.n)+'</h1><p class="psb">'+esc([CFG.subOf(b),b.a].filter(Boolean).join(" · ")||"주소 정보 없음")+'</p><div class="pk-c">'+(s==="v"?'<i class="ch on">다녀왔어요'+(r.d?' · '+esc(r.d):'')+'</i>':s==="w"?'<i class="ch b">가고싶어요에 담았어요</i>':'')+kind(b,1)+'</div>';
   h+=dropHtml(b)+goHtml(b);
   h+='<div class="qa"><a href="'+esc(map)+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>네이버</a>';
   h+=(lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>공식 페이지</a>':'<a aria-disabled="true"><span>'+ic(IC.globe)+'</span>공식 페이지</a>');

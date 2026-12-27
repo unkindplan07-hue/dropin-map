@@ -199,10 +199,10 @@ body.sheeton:not(.placeon) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0
 #bjz.pk{justify-content:flex-end;padding:0;background:rgba(18,18,18,.55)}.pkb{width:100%;max-width:640px;padding:26px 18px calc(24px + env(safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:var(--bg);color:var(--ink);text-align:left;animation:pku .36s cubic-bezier(.2,.9,.3,1)}@keyframes pku{from{transform:translateY(100%)}}
 #bjz .pkb h2{margin:0 6px 16px;font-size:23px}.pkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pkg button{display:flex;flex-direction:column;min-width:0;padding:0 0 16px;border:0;border-radius:24px;overflow:hidden;text-align:left;color:#121212}.pkg svg{display:block;width:100%;height:128px}.pkg b{padding:14px 16px 0;font-size:19px;letter-spacing:-.03em}.pkg small{padding:3px 16px 0;font-size:14px;line-height:1.35}.pkg b,.pkg small{word-break:keep-all}@media(max-width:359px){.pkg b{padding:12px 12px 0;font-size:17px}.pkg small{padding:3px 12px 0;font-size:13px}}.pkm{background:#DDEBD8}.pkr{--bxs:#DD6228;background:#FF7A3D}
 .pkb .cx{display:block;width:100%;height:50px;margin-top:10px;border:0;border-radius:25px;background:var(--fill);color:var(--ink);font-size:16px;font-weight:700}
-#bjz.dw{--bxs:#DD6228;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(18px + env(safe-area-inset-bottom,0px));background:#FF7A3D;color:#121212}#bjz.dw .x2{background:rgba(18,18,18,.12);color:#121212}
-.dwh{display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:118px;padding:46px 22px 0}#bjz .dwh h2{margin:0;font-size:27px;line-height:1.15}#bjz .dwh p{margin:6px 0 0;color:#121212;font-weight:600}
+#bjz.dw{--bxs:rgba(18,18,18,.17);overflow:hidden;transition:background-color .45s;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(18px + env(safe-area-inset-bottom,0px));background:#FF7A3D;color:#121212}#bjz.dw .x2{background:rgba(18,18,18,.12);color:#121212}
+.dwh{display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:140px;padding:46px 22px 0}#bjz .dwh h2{margin:0;font-size:27px;line-height:1.15}#bjz .dwh p{margin:6px 0 0;color:#121212;font-weight:600;line-height:1.4;word-break:keep-all}
 .dwc{display:flex;flex:none;gap:7px;width:100%;margin-top:14px;padding:2px 20px;overflow-x:auto;scrollbar-width:none}.dwc::-webkit-scrollbar{display:none}.dwc button{flex:none;height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.42);color:#121212;font-size:15px;font-weight:700}.dwc [aria-pressed=true]{background:#121212;color:#fff}
-.dwh,.dwc,.dwf{position:relative;z-index:1}#bjz.dw .x2{z-index:2}.dws{flex:1;width:100%;min-height:0;padding:0;border:0;background:none;color:inherit}.dws svg{display:block;width:100%;height:100%;overflow:visible}
+.dws{position:relative;z-index:1;-webkit-tap-highlight-color:transparent}.dwh,.dwc,.dwf{position:relative;z-index:2}#bjz.dw .x2{z-index:3}.dwv{position:absolute;z-index:0;width:40px;height:40px;margin:-20px;border-radius:50%}#dwt span{display:inline-block}#dwt.rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.55}#bjz.dw.wt{color:#fff}#bjz.dw.wt .dwh p{color:#fff}#bjz.dw.wt .dwc button{background:rgba(255,255,255,.2);color:#fff}#bjz.dw.wt .dwc [aria-pressed=true]{background:#fff;color:#121212}#bjz.dw.wt .x2{background:rgba(255,255,255,.2);color:#fff}#bjz.dw.wt .dwf .btn{background:rgba(255,255,255,.2);color:#fff}#bjz.dw.wt .dwf .k{background:#fff;color:#121212}.dws{flex:1;width:100%;min-height:0;padding:0;border:0;background:none;color:inherit}.dws svg{display:block;width:100%;height:100%;overflow:visible}
 .dwf{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:460px;min-height:113px;align-content:end;padding:0 18px}#bjz .dwf .btn{min-width:0;height:52px;margin:0;border-radius:26px;background:#fff;color:#121212;font-size:16px;font-weight:700}#bjz .dwf .k{background:#121212;color:#fff}#bjz .dwf .w{grid-column:1/-1}.dwf [disabled]{opacity:.45}
 @media (prefers-reduced-motion:reduce){.pkb,.bjf>span{animation:none;transition:none}}
 /* 월별: 한 달만 한 장으로. 칸 안에 적은 글이 보이고, 옆으로 밀거나 화살표로 넘김 */
@@ -567,7 +567,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="98";
+var hayC={},APPV="99";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1166,78 +1166,141 @@ function bjOpen(keep){
   sv("cfdi3:bjseen",L.map(function(x){return x.b.id;}));
 }
 function calm(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||!Element.prototype.animate;}
+/* 움직임을 실제 물리처럼: f(진행 0~1, 초)로 장면을 잘게 만들고, spr은 용수철(0에서 1로, 살짝 넘쳤다 돌아옴) */
+function kf(ms,f){var a=[],n=Math.max(8,Math.round(ms/20)),i;for(i=0;i<=n;i++)a.push(f(i/n,i/n*ms/1000));return a;}
+function spr(t,w,z){var d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t));}
 /* 화면을 열면 위의 나무 상자에서 뱃지가 튀어나와 제 구멍으로 날아가 꽂힘 (보이는 것만) */
 function bjFly(){
   var bx=document.querySelector(".bjt svg"),o,k=0;if(!bx||calm())return;o=bx.getBoundingClientRect();
   [].forEach.call(document.querySelectorAll(".bjs.in .bjx"),function(e){
     var r=e.getBoundingClientRect(),x,y,a;if(r.top>window.innerHeight||k>15)return;
     x=o.left+o.width*.5-(r.left+r.width/2);y=o.top+o.height*.3-(r.top+r.height/2);e.style.filter="none";e.style.zIndex=3;
-    a=e.animate([{transform:"translate("+x+"px,"+y+"px) scale(.35)",opacity:0,easing:"cubic-bezier(.2,.7,.4,1)"},{transform:"translate("+x*.8+"px,"+(y-74)+"px) scale(.95) rotate(-14deg)",opacity:1,offset:.38,easing:"cubic-bezier(.5,0,.7,.6)"},{transform:"translate(0,0) scale(1.14)",opacity:1,offset:.86},{transform:"none",opacity:1}],{duration:720,delay:330+k++*95,fill:"backwards"});
+    var h=Math.min(-60,y-70)-y,T=.62;   /* 위로 던져졌다가 중력으로 떨어져 꽂힘 */
+    a=e.animate(kf(1000,function(u,t){
+      var p=Math.min(1,t/T),q=t>T?1-spr(t-T,30,.3):0,Y=y*(1-p)*(1-p)+2*p*(1-p)*(y+h*2);
+      return {transform:"translate("+x*(1-p)+"px,"+Y+"px) rotate("+(1-p)*-200*(x>0?1:-1)+"deg) scale("+(p<1?.35+.75*Math.min(1,p*1.6):1+q*.1)+")",opacity:Math.min(1,p*9)};
+    }),{duration:1000,delay:330+k++*70,fill:"backwards"});
     a.onfinish=function(){e.style.filter=e.style.zIndex="";};
   });
-  if(k)bx.animate([{transform:"none"},{transform:"scale(1.05,.94)"},{transform:"none"}],{duration:190,delay:330,iterations:k});
+  if(k)bx.animate([{transform:"none"},{transform:"scale(1.05,.94)"},{transform:"none"}],{duration:140,delay:330,iterations:k});
 }
 /* 뱃지 상자 위에 뜨는 창 하나를 크게 보기, 고르는 창, 랜덤 뽑기가 함께 씀 */
 function bjzShow(c,label,h){
-  var z=document.getElementById("bjz"),on=!z.hidden;z.className=c;z.setAttribute("aria-label",label);z.innerHTML=h;z.hidden=false;
+  var z=document.getElementById("bjz"),on=!z.hidden;z.className=c;z.style.backgroundColor="";z.setAttribute("aria-label",label);z.innerHTML=h;z.hidden=false;
   if(!on)try{history.pushState({p:1,z:1},"");}catch(_){}
 }
 function bjLeave(){var n=history.state&&history.state.z?2:1;document.getElementById("bjz").hidden=true;hidePlace();try{history.go(-n);}catch(_){}setTab("map");}
 function pkOpen(){
   bjzShow("pk","다음 박스 찾기",'<div class="pkb"><h2>다음 박스, 어떻게 찾을까요?</h2><div class="pkg"><button class="pkm" data-bj="map"><svg viewBox="0 0 170 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-60" width="300" height="128" fill="#CFE3C8"/><path d="M-60 104C10 84 50 118 110 96S200 70 240 84V128H-60Z" fill="#A9D3E6"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-60 52L70 62L240 26" stroke-width="13"/><path d="M52 -10L66 62L44 96M128 -10L122 50L150 92" stroke-width="7"/></g><ellipse cx="96" cy="86" rx="15" ry="5" fill="#121212" opacity=".2"/><path d="M96 86C78 62 71 54 71 41A25 25 0 0 1 121 41C121 54 114 62 96 86Z" fill="#FF4F00"/><circle cx="96" cy="41" r="10" fill="#fff"/><circle cx="26" cy="30" r="7" fill="#121212"/><circle cx="148" cy="66" r="7" fill="#121212"/></svg><b>지도에서 고르기</b><small>둘러보고 직접 골라요</small></button><button class="pkr" data-bj="dw"><svg viewBox="-60 -34 440 330" aria-hidden="true"><use href="#bxb"/><g transform="translate(176 72) rotate(-9)"><circle r="66" fill="#fff"/><text y="33" text-anchor="middle" font-size="92" font-weight="800" fill="#121212">?</text></g><use href="#bxf"/></svg><b>랜덤 뽑기</b><small>상자가 하나 골라줘요</small></button></div><button class="cx" data-bj="x">닫기</button></div>');
 }
-/* ---------- 랜덤 뽑기: 안 가본 박스를 나무 상자에 넣고 흔들면 하나가 튀어나옴 ---------- */
-var DW={r:"",b:null,n:0};
+/* ---------- 랜덤 뽑기: 안 가본 박스를 나무 상자에 넣고, 상자를 누르거나 휴대폰을 흔들면 하나가 튀어나옴 ---------- */
+var DW={r:"",b:null,n:0,on:0,an:[],end:0};
 function dwPool(r){return all().filter(function(b){return st(b.id)!=="v"&&(!r||(r==="near"?ME&&crow(b)<=20000:b.sd===r));});}
+/* 휴대폰 흔들기. 아이폰은 사람이 누른 순간에만 허락을 물을 수 있고, 앱을 새로 열면 다시 물을 수 있음 */
+var MO={ok:0,hit:[],gx:0,gy:0,gz:0},DME=window.DeviceMotionEvent,moIos=!!(DME&&typeof DME.requestPermission==="function"&&/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))   /* 크롬에도 같은 기능이 있지만 묻지 않아도 됨 */,moCan=!!DME&&!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
+if(moCan&&!moIos)MO.ok=1;
+function moAsk(auto){
+  DME.requestPermission().then(function(r){
+    if(r==="granted"){MO.ok=1;sv("cfdi3:shake",1);moOn();if(!auto)toast("이제 휴대폰을 흔들어 뽑을 수 있어요");}
+    else{sv("cfdi3:shake",0);if(!auto)toast("허용하지 않아서 상자를 눌러 뽑을 수 있어요");}
+    if(dwLive()&&!DW.b&&!DW.on)dwIdle();
+  },function(){});
+}
+function dwLive(){return bjzOn()&&document.getElementById("bjz").className.split(" ")[0]==="dw";}
+function moOn(){window.removeEventListener("devicemotion",moEv);MO.hit=[];if(MO.ok)window.addEventListener("devicemotion",moEv);}
+function moEv(e){
+  if(!dwLive()){window.removeEventListener("devicemotion",moEv);return;}
+  var a=e.acceleration,g=e.accelerationIncludingGravity,x,y,z,t=Date.now(),q;
+  if(a&&a.x!=null){x=a.x;y=a.y;z=a.z;}
+  else if(g&&g.x!=null){MO.gx+=(g.x-MO.gx)*.1;MO.gy+=(g.y-MO.gy)*.1;MO.gz+=(g.z-MO.gz)*.1;x=g.x-MO.gx;y=g.y-MO.gy;z=g.z-MO.gz;}
+  else return;
+  if(DW.on||t-DW.end<1500){MO.hit=[];return;}
+  q=document.getElementById("dwq");if(q&&!calm())q.style.transform="rotate("+Math.max(-11,Math.min(11,x*.8)).toFixed(1)+"deg)";   /* 흔드는 대로 상자가 기우뚱 */
+  if(x*x+y*y+z*z<150)return;
+  MO.hit=MO.hit.filter(function(h){return t-h<1100;});if(!MO.hit.length||t-MO.hit[MO.hit.length-1]>110)MO.hit.push(t);
+  if(MO.hit.length>=3){MO.hit=[];if(q)q.style.transform="";dwGo();}
+}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(_){}}
 function dwOpen(b){
   if(DW.r==="near"&&!ME)DW.r="";
-  var R0=[["","전국"]].concat(ME&&dwPool("near").length?[["near","내 근처 20km"]]:[],BJR.filter(function(k){return dwPool(k).length;}).map(function(k){return [k,k];})),ray="",i;
+  var R0=[["","전국"]].concat(ME&&dwPool("near").length?[["near","내 근처 20km"]]:[],BJR.filter(function(k){return dwPool(k).length;}).map(function(k){return [k,k];}));
   if(!R0.some(function(x){return x[0]===DW.r;}))DW.r="";
-  for(i=0;i<12;i++)ray+='<path d="M0 0L-34 -330H34Z" transform="rotate('+i*30+')"/>';
-  bjzShow("dw","랜덤 뽑기",'<button class="x2" data-bj="x" aria-label="닫기">✕</button><div class="dwh" aria-live="polite"><h2 id="dwt"></h2><p id="dwp"></p></div><div class="dwc" role="group" aria-label="뽑을 지역">'+R0.map(function(x){return '<button data-bj="dr" data-v="'+x[0]+'" aria-pressed="'+(x[0]===DW.r)+'">'+x[1]+'</button>';}).join("")+'</div><button class="dws" data-bj="dd" aria-label="상자 흔들기"><svg viewBox="-40 -226 420 610" aria-hidden="true"><g transform="translate(175 -84)"><g id="dwr" fill="#fff" opacity="0">'+ray+'</g></g><g transform="translate(150 350)"><g id="dwx"><g transform="translate(-150 -350)"><use href="#bxb"/><g id="dwk"></g><use href="#bxf"/></g></g></g><g id="dwc"></g></svg></button><div class="dwf" id="dwf"></div>');
+  bjzShow("dw","랜덤 뽑기",'<button class="x2" data-bj="x" aria-label="닫기">✕</button><div class="dwh" aria-live="polite"><h2 id="dwt"></h2><p id="dwp"></p></div><div class="dwc" role="group" aria-label="뽑을 지역">'+R0.map(function(x){return '<button data-bj="dr" data-v="'+x[0]+'" aria-pressed="'+(x[0]===DW.r)+'">'+x[1]+'</button>';}).join("")+'</div><button class="dws" data-bj="dt" aria-label="상자를 눌러 뽑기"><svg viewBox="-40 -226 420 610" aria-hidden="true"><g transform="translate(175 -74)"><circle id="dwo" r="120" fill="none" stroke="#fff" stroke-width="10" opacity="0"/></g><g transform="translate(150 350)"><g id="dwq" style="transition:transform .14s ease-out"><g id="dwx"><g transform="translate(-150 -350)"><use href="#bxb"/><g id="dwk"></g><use href="#bxf"/></g></g></g></g><g id="dwc"></g></svg></button><div class="dwf" id="dwf"></div>');
   if(b)dwDone(b,true);else dwIdle();
+  moOn();
+}
+function dwStop(){DW.an.forEach(function(a){try{a.cancel();}catch(_){}});DW.an=[];}
+function dwTone(b){   /* 바탕을 뽑힌 뱃지의 색으로 */
+  var z=document.getElementById("bjz"),c=!b?["#FF7A3D","#121212"]:LOGO[b.id]?["#FFE9D2","#121212"]:BJC[(parseInt(String(b.id).slice(1),10)||0)%8];
+  if(b&&c[0]==="#FF7A3D")c=["#FFC7A6","#121212"];
+  return {z:z,c:c[0],w:c[1]==="#fff",set:function(){z.style.backgroundColor=c[0];z.classList.toggle("wt",c[1]==="#fff");}};
 }
 function dwIdle(){
-  DW.n++;DW.b=null;var n=dwPool(DW.r).length;document.getElementById("dwk").textContent="";document.getElementById("dwr").setAttribute("opacity",0);
-  document.getElementById("dwt").textContent="어떤 박스가 나올까요?";document.getElementById("dwp").textContent=n?"안 가본 박스 "+n.toLocaleString()+"곳이 들어 있어요":"안 가본 박스가 없어요";
-  document.getElementById("dwf").innerHTML='<button class="btn k w" data-bj="dd"'+(n?'':' disabled')+'>상자 흔들어 뽑기</button>';
+  DW.n++;DW.on=0;DW.b=null;dwStop();var n=dwPool(DW.r).length,k=document.getElementById("dwk"),v=document.querySelector(".dwv"),t=document.getElementById("dwt");if(v)v.remove();dwTone().set();
+  document.getElementById("dwc").textContent="";t.className="";t.removeAttribute("aria-label");t.textContent="어떤 박스가 나올까요?";
+  document.getElementById("dwp").innerHTML=n?"안 가본 박스 "+n.toLocaleString()+"곳이 들어 있어요<br>"+(MO.ok?"상자를 누르거나 휴대폰을 흔들어 보세요":"상자를 눌러 보세요"):"안 가본 박스가 없어요";
+  document.getElementById("dwf").innerHTML=(moCan&&moIos&&!MO.ok&&n?'<button class="btn w" data-bj="mo">흔들어서 뽑기 켜기</button>':'')+'<button class="btn k w" data-bj="dd"'+(n?'':' disabled')+'>뽑기</button>';
+  k.innerHTML='<g transform="translate(176 0)"><g class="dj" style="transform:translateY(250px)"><circle r="50" fill="#fff"/><text y="25" text-anchor="middle" font-size="70" font-weight="800" fill="#121212">?</text></g></g>';
+  if(!n||calm())return;
+  /* 기다리는 동안: 물음표가 빼꼼 내다보고 상자가 들썩 */
+  DW.an=[k.querySelector(".dj").animate(kf(3200,function(u,t){var q=t<.5?0:t<1.9?spr(t-.5,11,.5):1-Math.min(1,(t-1.9)/.22);return {transform:"translateY("+(250-q*136)+"px) rotate("+(t>.9&&t<1.8?Math.sin((t-.9)*14)*8*(1.8-t):0)+"deg)"};}),{duration:3200,iterations:Infinity}),
+    document.getElementById("dwx").animate(kf(3200,function(u,t){var q=t<.45?0:t<1.9?Math.exp(-(t-.45)*6)*Math.sin((t-.45)*24):Math.exp(-(t-2.08)*8)*(t<2.08?0:Math.sin((t-2.08)*26));return {transform:"scale("+(1-q*.05)+","+(1+q*.07)+")"};}),{duration:3200,iterations:Infinity})];
 }
 function dwDone(b,still){
-  DW.b=b;var g=document.getElementById("dwk");
-  if(still)g.innerHTML='<g transform="translate(175 -84)">'+bjArt(b,236)+'</g>';
-  document.getElementById("dwr").setAttribute("opacity",".2");
-  document.getElementById("dwt").textContent=b.n;document.getElementById("dwp").textContent=CFG.subOf(b)+(ME?" · "+kmT(crow(b)):"");
-  document.getElementById("dwf").innerHTML='<button class="btn k" data-bj="b" data-id="'+b.id+'">박스 정보 보기</button><button class="btn" data-bj="dm" data-id="'+b.id+'">지도에서 보기</button><button class="btn w" data-bj="dd">다시 뽑기</button>';
+  DW.b=b;DW.on=0;DW.end=Date.now();var g=document.getElementById("dwk"),t=document.getElementById("dwt"),f=document.getElementById("dwf");
+  if(still){dwStop();g.innerHTML='<g transform="translate(175 -74)"><g id="dwl">'+bjArt(b,246)+'</g></g>';dwTone(b).set();}
+  t.className="";t.setAttribute("aria-label",b.n);t.innerHTML=b.n.split(" ").map(function(w){return '<span>'+Array.from(w).map(function(c){return '<span class="c">'+esc(c)+'</span>';}).join("")+'</span>';}).join(" ");
+  document.getElementById("dwp").textContent=CFG.subOf(b)+(ME?" · "+kmT(crow(b)):"");
+  f.innerHTML='<button class="btn k" data-bj="b" data-id="'+b.id+'">박스 정보 보기</button><button class="btn" data-bj="dm" data-id="'+b.id+'">지도에서 보기</button><button class="btn w" data-bj="dd">다시 뽑기</button>';
+  if(calm())return;
+  DW.an.push(document.getElementById("dwl").animate([{transform:"translateY(0) rotate(-1.5deg)"},{transform:"translateY(-11px) rotate(1.5deg)"}],{duration:1900,delay:still?0:700,direction:"alternate",iterations:Infinity,easing:"ease-in-out",fill:"none"}));
+  if(still)return;
+  /* 글자가 하나씩 튀어 오르고 버튼이 따라 올라옴 */
+  function up(e,d,y){e.animate(kf(620,function(u,t){var q=spr(t,15,.58);return {transform:"translateY("+(1-q)*y+"px)",opacity:Math.min(1,t*9)};}),{duration:620,delay:d,fill:"backwards"});}
+  [].forEach.call(t.querySelectorAll(".c"),function(e,i){up(e,Math.min(i*26,420),30);});up(document.getElementById("dwp"),220,18);
+  [].forEach.call(f.children,function(e,i){up(e,260+i*75,46);});
 }
 function dwGo(){
-  var l=dwPool(DW.r),b,me,g=document.getElementById("dwk"),x=document.getElementById("dwx"),c=document.getElementById("dwc"),h="",i;
-  if(DW.on===DW.n&&DW.n)return;   /* 이미 뽑는 중 */
+  var l=dwPool(DW.r),b,me,g=document.getElementById("dwk"),x=document.getElementById("dwx"),c=document.getElementById("dwc"),T=document.getElementById("dwt"),h="",i,old=DW.b,TS=1450;
+  if(DW.on)return;   /* 이미 뽑는 중 */
   if(!l.length){toast("안 가본 박스가 없어요");return;}
-  if(DW.b&&l.length>1)l=l.filter(function(q){return q!==DW.b;});
+  if(old&&l.length>1)l=l.filter(function(q){return q!==old;});
   b=l[Math.floor(Math.random()*l.length)];
-  if(calm()){dwIdle();dwDone(b,true);return;}
-  dwIdle();me=DW.on=DW.n;document.getElementById("dwt").textContent="두구두구두구…";document.getElementById("dwp").textContent="상자를 흔들고 있어요";document.querySelector("#dwf .btn").disabled=true;
-  function live(){return DW.n===me&&g.isConnected&&bjzOn();}
-  /* 1. 상자가 흔들리고 다른 뱃지들이 들썩임 */
-  for(i=0;i<6;i++)h+='<g transform="translate('+[140,205,168,128,212,176][i]+' 0)"><g class="dj" style="transform:translateY(250px)">'+bjArt(l[Math.floor(Math.random()*l.length)],98)+'</g></g>';
+  dwIdle();if(calm()){dwDone(b,true);return;}
+  dwStop();DW.on=1;me=DW.n;document.getElementById("dwq").style.transform="";
+  document.getElementById("dwp").textContent="두구두구두구…";document.getElementById("dwf").innerHTML='<button class="btn k w" disabled>뽑는 중</button>';
+  function live(){return DW.n===me&&g.isConnected&&dwLive();}
+  function rnd(){return l[Math.floor(Math.random()*l.length)];}
+  /* 이름이 후루룩 넘어가다 점점 느려짐 */
+  T.className="rl";T.parentNode.setAttribute("aria-busy","true");
+  (function roll(k){if(!live()||DW.b)return;if(k<17){T.textContent=rnd().n;setTimeout(roll,45+k*k*.55,k+1);}})(0);
+  /* 1. 점점 세게 흔들리고, 안의 뱃지들이 중력대로 튀었다 떨어짐 */
+  for(i=0;i<8;i++)h+='<g transform="translate('+[142,204,170,126,214,178,150,196][i]+' 0)"><g class="dj" style="transform:translateY(250px)">'+bjArt(rnd(),92)+'</g></g>';
   g.innerHTML=h;
-  [].forEach.call(g.querySelectorAll(".dj"),function(e,k){e.animate([{transform:"translateY(250px)",easing:"cubic-bezier(.1,.7,.4,1)"},{transform:"translateY("+[62,30,70,20,48,-20][k]+"px) rotate("+(k%2?16:-16)+"deg)",easing:"cubic-bezier(.6,0,.9,.4)"},{transform:"translateY(250px)"}],{duration:520,delay:90+k*215});});
-  x.animate([0,-5,5,-6,6,-6,7,-7,7,0].map(function(r,k){return {transform:"translateY("+(k%2?-9:0)+"px) rotate("+r+"deg)"};}),{duration:1500,easing:"linear"});
-  /* 2. 잠깐 움츠렸다가 하나가 튀어나옴 */
+  [].forEach.call(g.querySelectorAll(".dj"),function(e,k){var H=[90,120,150,170,205,230,262,290][k],d=Math.sqrt(H)*36,s1=k%2?1:-1;e.animate(kf(d,function(u){return {transform:"translate("+s1*18*(u-.5)+"px,"+(250-4*H*u*(1-u))+"px) rotate("+s1*(u*150-50)+"deg)"};}),{duration:d,delay:60+k*128});});
+  x.animate(kf(TS,function(u,t){var e=(.2+.8*u)*Math.min(1,(1-u)*9,u*12),p=2*Math.PI*(3.4*t+1.5*t*t),r=Math.sin(p),j=Math.abs(Math.cos(p));return {transform:"translate("+r*7*e+"px,"+-15*e*j+"px) rotate("+r*7.5*e+"deg) scale("+(1-.035*e*j)+","+(1+.05*e*j)+")"};}),{duration:TS});
+  buzz([25,90,25,80,30,70,30,60,35,50,35,45,40]);
+  /* 2. 납작하게 움츠렸다가 용수철처럼 펴지며 뱃지를 쏘아 올림. 뱃지는 동전처럼 돌면서 올라감 */
   setTimeout(function(){
     if(!live())return;
-    g.innerHTML='<g transform="translate(175 -84)"><g id="dwn" style="transform:translateY(330px) scale(.5)">'+bjArt(b,236)+'</g></g>';
-    x.animate([{transform:"none"},{transform:"scale(1.08,.86)",offset:.45},{transform:"scale(.95,1.08)",offset:.65},{transform:"none"}],{duration:560,easing:"ease-out"});
-    document.getElementById("dwn").animate([{transform:"translateY(330px) scale(.5) rotate(-30deg)",easing:"cubic-bezier(.15,.75,.35,1)"},{transform:"translateY(-26px) scale(1.12) rotate(7deg)",offset:.62,easing:"ease-in-out"},{transform:"none"}],{duration:900,delay:250,fill:"forwards"});
-  },1560);
+    g.innerHTML='<g transform="translate(175 -74)"><g id="dwn" style="transform:translateY(330px) scale(.45)"><g id="dwl">'+bjArt(b,246)+'</g></g></g>';
+    x.animate(kf(1300,function(u,t){var q=t<.3?1-Math.pow(1-t/.3,3):1-spr(t-.3,27,.2);return {transform:"scale("+(1+.1*q)+","+(1-.2*q)+")"};}),{duration:1300});
+    document.getElementById("dwn").animate(kf(1500,function(u,t){var q=spr(t,8.2,.52),a=Math.cos(Math.pow(1-Math.min(1,t/1.05),2.4)*Math.PI*5),v=Math.max(0,1-t*4);return {transform:"translateY("+(1-q)*330+"px) rotate("+(1-q)*-24+"deg) scale("+(.45+.55*q)*Math.max(.06,Math.abs(a))*(1-.12*v)+","+(.45+.55*q)*(1+.18*v)+")"};}),{duration:1500,delay:300,fill:"forwards"});
+  },TS);
+  /* 3. 뱃지 색이 화면 가득 번지고 이름이 나옴 */
   setTimeout(function(){
-    if(!live())return;var q="",k,a=["#F6DDB6","#C08F50","#fff","#121212"];
-    for(k=0;k<18;k++)q+='<g transform="translate(175 118)"><rect x="-7" y="-4" width="14" height="8" rx="2" fill="'+a[k%4]+'" style="opacity:0"/></g>';c.innerHTML=q;
-    [].forEach.call(c.querySelectorAll("rect"),function(e,k){var s1=(k-8.5)*21,u=-110-(k*53%130);e.animate([{transform:"none",opacity:1,easing:"cubic-bezier(.1,.7,.5,1)"},{transform:"translate("+s1*.7+"px,"+u+"px) rotate("+k*70+"deg)",opacity:1,offset:.42,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"translate("+s1+"px,240px) rotate("+k*150+"deg)",opacity:0}],{duration:1250});});
-    var r=document.getElementById("dwr");r.animate([{opacity:0,transform:"rotate(-30deg) scale(.3)"},{opacity:.2,transform:"none"}],{duration:900,easing:"cubic-bezier(.2,.8,.3,1)"});
-    dwDone(b);DW.on=0;
-    setTimeout(function(){if(c.isConnected&&DW.b===b)c.textContent="";},1300);
-  },2200);
+    if(!live())return;
+    var z=dwTone(b),v=document.createElement("i"),r=document.getElementById("dwo").getBoundingClientRect(),o=z.z.getBoundingClientRect(),H=o.height,k,q="",a=["#fff","#F6DDB6","#FF7A3D","#121212","#C08F50"];
+    v.className="dwv";v.style.left=r.left+r.width/2-o.left+"px";v.style.top=r.top+r.height/2-o.top+"px";v.style.background=z.c;z.z.insertBefore(v,z.z.firstChild);
+    v.animate([{transform:"scale(0)"},{transform:"scale("+Math.hypot(o.width,H)/19+")"}],{duration:720,easing:"cubic-bezier(.3,0,.15,1)",fill:"forwards"});
+    setTimeout(function(){if(live()&&DW.b===b)z.set();},120);setTimeout(function(){v.remove();},760);
+    document.getElementById("dwo").animate([{transform:"scale(.7)",opacity:.9,strokeWidth:"16px"},{transform:"scale(2.3)",opacity:0,strokeWidth:"1px"}],{duration:800,easing:"cubic-bezier(.1,.7,.3,1)"});
+    for(k=0;k<30;k++)q+='<g transform="translate(175 126)">'+(k%3?'<rect x="-8" y="-4.500" width="16" height="9" rx="2.500"':'<circle r="5.500"')+' fill="'+a[k%5]+'" style="opacity:0"/></g>';c.innerHTML=q;
+    [].forEach.call(c.querySelectorAll("rect,circle"),function(e,k){var A=(-90+(Math.random()*2-1)*34)*Math.PI/180,V=560+Math.random()*420,w=6+Math.random()*9,s1=Math.random()*360;
+      e.animate(kf(1700,function(u,t){var d=(1-Math.exp(-1.5*t))/1.5;return {transform:"translate("+(Math.cos(A)*V*1.25*d+Math.sin(t*w)*7)+"px,"+(Math.sin(A)*V*d+430*t*t)+"px) rotate("+(s1+t*w*40)+"deg) scaleY("+Math.cos(t*w*1.4)+")",opacity:u>.8?(1-u)*5:1};}),{duration:1700});});
+    T.parentNode.removeAttribute("aria-busy");buzz(60);dwDone(b);
+    setTimeout(function(){if(c.isConnected&&DW.b===b)c.textContent="";},1750);
+  },TS+560);
 }
 function bjZoom(id){
   var x=BJ.l.filter(function(q){return q.b.id===id;})[0],b,r;if(!x)return;b=x.b;r=rec[b.id]||{};BJ.big=1;
@@ -1253,11 +1316,16 @@ document.addEventListener("click",function(ev){
   else if(k==="f")t.classList.toggle("tn");
   else if(k==="x")history.back();
   else if(k==="t")toast(t.getAttribute("data-v"));
-  else if(k==="b"){b=boxById(t.getAttribute("data-id"));if(b){BJ.y=document.getElementById("place").scrollTop;DW.back=document.getElementById("bjz").className==="dw"?b:null;openPlace(b);BJ.ret=1;}}   /* 박스 정보에서 뒤로 가면 뱃지 상자로 돌아옴 */
+  else if(k==="b"){b=boxById(t.getAttribute("data-id"));if(b){BJ.y=document.getElementById("place").scrollTop;DW.back=dwLive()?b:null;openPlace(b);BJ.ret=1;}}   /* 박스 정보에서 뒤로 가면 뱃지 상자로 돌아옴 */
   else if(k==="go")pkOpen();
   else if(k==="map")bjLeave();
-  else if(k==="dw")dwOpen();
-  else if(k==="dd"){if(t.className==="dws"&&DW.b)document.querySelector('#dwf [data-bj="b"]').click();else dwGo();}
+  else if(k==="dw"){if(moCan&&moIos&&!MO.ok&&ld("cfdi3:shake",0))moAsk(true);dwOpen();}
+  else if(k==="mo")moAsk();
+  else if(k==="dd")dwGo();
+  else if(k==="dt"){   /* 상자를 누르면 뽑기, 나온 뱃지를 누르면 박스 정보 */
+    if(DW.b&&ev.target.closest("#dwl"))document.querySelector('#dwf [data-bj="b"]').click();
+    else if(!DW.b||ev.target===t||ev.target.closest("#dwx"))dwGo();
+  }
   else if(k==="dr"){DW.r=t.getAttribute("data-v");[].forEach.call(t.parentNode.children,function(x){x.setAttribute("aria-pressed",String(x===t));});dwIdle();}
   else if(k==="dm"){b=boxById(t.getAttribute("data-id"));bjLeave();document.querySelector('#seg [data-f="all"]').click();if(b)select(b,true);}
 });

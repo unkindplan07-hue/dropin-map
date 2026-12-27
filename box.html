@@ -523,7 +523,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="89";
+var hayC={},APPV="90";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -817,7 +817,7 @@ var CFG={
 };
 var tab="map",lshow=120,pbox=null;
 /* 로고가 있는 박스: 첫 글자 대신 로고를 보여줌. 바탕을 투명하게 딴 정사각 그림을 logos/에 넣고 여기와 sw.js의 CORE에 더하면 됨 */
-var LOGO={b235:"logos/b235.webp"};   /* CrossFit Shut Up and Go */
+var LOGO={b235:"logos/b235.webp",b475:"logos/b235.webp"};   /* CrossFit Shut Up and Go 부평, 도화 */
 function logoI(id){return LOGO[id]?'<img class="lgi" src="'+LOGO[id]+'" alt="" draggable="false">':"";}
 function mono(b,sz){if(LOGO[b.id])return '<span class="mk lg'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+logoI(b.id)+'</span>';var m=pmark(b.n);return '<span class="mk'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.4)+'px">'+m+'</span>';}
 function openSheet(html,keep){var y=sheet.scrollTop;sheet.innerHTML='<div class="grip"></div>'+html;sheet.classList.add("show");document.body.classList.add("sheeton");sheet.scrollTop=keep?y:0;}

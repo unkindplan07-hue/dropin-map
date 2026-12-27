@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>로그인 · DROP IN THE BOX</title>
+<meta name="theme-color" content="#FF4F00">
+<meta name="apple-mobile-web-app-title" content="DROP IN THE BOX">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>/* 밝기: box.html과 같은 설정을 씀 */
+(function(){var t="auto";try{t=localStorage.getItem("app:theme")||t;}catch(_){}if(t==="dark"||t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-dk","");})();
+</script>
+<script src="fb.js"></script>
+<script src="acct.js"></script>
+<style>
+:root{--bg:#fff;--ink:#121212;--mut:#666;--line:#D6D6D6;--acc:#FF7A3D;--acct:#C93E00;--accs:#FFF0E8;--fill:#F4F4F4;--inv:#fff;--red:#B3261E;color-scheme:light}
+html[data-dk]{--bg:#121212;--ink:#F2F2F2;--mut:#A6A6A6;--line:#4A4A4A;--acct:#FF8F5E;--accs:#3A2318;--fill:#262626;--inv:#121212;--red:#FF9189;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{font:16px/1.5 Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1{margin:0;font-size:27px;line-height:1.3;font-weight:800;letter-spacing:-.035em}h1:focus{outline:0}
+p{margin:8px 0 0;color:var(--mut);font-size:15px}
+/* 첫 화면: 시작 화면의 상자가 위로 올라가고 아래에서 단추가 올라옴 */
+#home{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#FF7A3D;overflow:hidden}
+#art{flex:1;display:grid;place-items:center;min-height:200px;padding:calc(20px + env(safe-area-inset-top,0px)) 0 20px;--bxs:#DD6228}
+#art svg{display:block;width:min(80vw,40vh,340px);aspect-ratio:400/356;overflow:visible}#art .d1,#art .d2{fill:#fff}
+.sh{width:100%;max-width:560px;margin:0 auto;padding:30px 24px calc(24px + env(safe-area-inset-bottom,0px));border-radius:32px 32px 0 0;background:var(--bg)}
+.intro #home{animation:hbg .5s both}.intro #art svg{animation:hart .6s cubic-bezier(.3,.9,.3,1) both}.intro .sh{animation:hsh .55s .05s cubic-bezier(.2,.9,.3,1) both}
+@keyframes hbg{from{background:#FF4F00}}@keyframes hart{from{transform:translateY(17vh) scale(1.12)}}@keyframes hsh{from{transform:translateY(100%)}}
+.b{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:10px;padding:8px 20px;border:0;border-radius:28px;background:var(--acc);color:#121212;font-size:17px;font-weight:700;transition:transform .15s,opacity .15s}
+.b:active{transform:scale(.98)}.b:disabled{opacity:.5;cursor:default}.b.k{background:var(--ink);color:var(--inv)}.b.w{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b svg{width:20px;height:20px}
+.fine{margin-top:12px;text-align:center;font-size:13px}.fine a,.ck a{display:inline-block;padding:4px 2px;color:inherit;text-underline-offset:3px}
+/* 나머지 화면 */
+.pg{display:flex;flex-direction:column;width:100%;max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px))}
+.pg:not([hidden]){animation:pin .28s cubic-bezier(.2,.8,.3,1)}@keyframes pin{from{opacity:0;transform:translateX(18px)}}
+.bk{display:grid;place-items:center;width:48px;height:48px;margin:0 0 10px -12px;padding:0;border:0;border-radius:50%;background:none}.bk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp{height:58px}label.l,.l{display:block;color:var(--ink);margin:22px 0 8px;font-size:14px;font-weight:700}
+.i{width:100%;height:56px;padding:0 18px;border:2px solid transparent;border-radius:16px;background:var(--fill);font-size:17px}.i:focus{outline:0;border-color:var(--ink);background:var(--bg)}.i::placeholder{color:var(--mut)}.i[aria-invalid=true]{border-color:var(--red)}
+.pw{position:relative}.pw .i{padding-right:72px}.pw button{position:absolute;right:6px;top:6px;height:44px;padding:0 12px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:700}
+.h{margin:8px 0 0;font-size:13.5px;color:var(--mut)}.h.ok{color:var(--acct);font-weight:700}
+.er{margin:14px 0 0;color:var(--red);font-size:15px;font-weight:600}.er:empty{display:none}
+.ck{display:flex;align-items:center;min-height:44px;font-size:15px}.ck label{display:flex;align-items:center;gap:10px;flex:1;min-height:44px;cursor:pointer}.ck input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+.ck input:checked{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
+html[data-dk] .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ck a{margin-left:auto;padding:10px 0 10px 12px;color:var(--mut);font-size:14px}
+.z{margin-top:auto;padding-top:26px}.ln{display:flex;justify-content:center;flex-wrap:wrap}.ln button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.bx{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:8px;padding:8px 14px;border:0;border-radius:16px;background:var(--fill);text-align:left}.bx.on{background:var(--accs)}.bx b{display:block;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.bx small{display:block;color:var(--mut);font-size:13px}.bx i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#121212;font-style:normal;font-weight:800}.bx img{flex:none;width:42px;height:42px;object-fit:contain}.bx span{flex:1;min-width:0}.bx em{font-style:normal;font-size:14px;font-weight:700;color:var(--mut)}
+#wait{display:grid;place-content:center;justify-items:center;gap:16px;min-height:100vh;min-height:100dvh;text-align:center;font-weight:700}#wait::before{content:"";width:36px;height:36px;border:4px solid var(--fill);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){*,#home,#art svg,.sh{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+@media (min-width:900px){.sh{margin-bottom:auto;border-radius:32px}#art{flex:0 0 auto;margin-top:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bxb"><path d="M52 356L322 356L372 318L372 330L330 372L64 372Z" style="fill:var(--bxs,#D94300)" /><path d="M40 150L260 150L310 114L90 114Z" fill="#F6DDB6" /><path d="M60 144L252 144L290 119L100 119Z" fill="#4A3017" /><path d="M100 119H290L281 125H91Z" fill="#6E4A26" /></g>
+<g id="bxf"><path d="M40 150H260V350H40Z" fill="#F1CF9C" /><path d="M260 150L310 114V314L260 350Z" fill="#D3A567" /><g fill="none" stroke="#DDB47A" stroke-width="2" stroke-linecap="round"><path d="M56 172C110 164 150 184 246 170M56 186C120 180 170 196 246 184M66 342C120 336 180 346 236 338M196 214C214 206 232 212 246 208M200 232C216 226 230 232 246 226"/></g><path d="M246 150H260V170H246Z" fill="#C08F50" /><path d="M260 170L272 161.4V181.4L260 190Z" fill="#F6DDB6" /><path d="M40 150H54V170H40Z" fill="#C08F50" /><path d="M246 190H260V210H246Z" fill="#C08F50" /><path d="M260 210L272 201.4V221.4L260 230Z" fill="#F6DDB6" /><path d="M40 190H54V210H40Z" fill="#C08F50" /><path d="M246 230H260V250H246Z" fill="#C08F50" /><path d="M260 250L272 241.4V261.4L260 270Z" fill="#F6DDB6" /><path d="M40 230H54V250H40Z" fill="#C08F50" /><path d="M246 270H260V290H246Z" fill="#C08F50" /><path d="M260 290L272 281.4V301.4L260 310Z" fill="#F6DDB6" /><path d="M40 270H54V290H40Z" fill="#C08F50" /><path d="M246 310H260V330H246Z" fill="#C08F50" /><path d="M260 330L272 321.4V341.4L260 350Z" fill="#F6DDB6" /><path d="M40 310H54V330H40Z" fill="#C08F50" /><path d="M40 150H260M260 150L310 114" fill="none" stroke="#A87738" stroke-width="2"/><path d="M279 178Q279 171 284 167.500L290 163Q296 159 296 166V176Q296 183 291 186.500L285 191Q279 195 279 188Z" fill="#4A3017" /><g transform="matrix(1 -0.72 0 1 270 300)"><path d="M0 0V-2.9Q0 -5.4 0.8 -7Q1.6 -8.7 3.2 -9.8Q4.8 -10.9 7 -11.6L9.3 -12.3Q10.6 -12.7 11.5 -13.3Q12.3 -13.9 12.8 -14.7Q13.2 -15.6 13.2 -16.7V-16.8Q13.2 -18.5 12.1 -19.6Q10.9 -20.6 8.9 -20.6Q6.9 -20.6 5.7 -19.5Q4.5 -18.4 4.5 -16.4V-15.8H0.1V-16.3Q0.1 -18.9 1.2 -20.7Q2.4 -22.6 4.4 -23.5Q6.4 -24.5 8.9 -24.5Q11.3 -24.5 13.3 -23.5Q15.3 -22.6 16.5 -20.9Q17.6 -19.2 17.6 -16.9V-16.6Q17.6 -14.3 16.7 -12.7Q15.7 -11.1 14.1 -10.1Q12.5 -9.1 10.5 -8.4L8.3 -7.7Q6.8 -7.3 6 -6.7Q5.1 -6.2 4.8 -5.6Q4.5 -4.9 4.5 -4V-3.9H17.4V0ZM30.9 0V-4.9H19.1V-9.9L27.4 -24H35.3V-8.8H39.3V-4.9H35.3V0ZM23.3 -8.8H30.9V-21.2H30.3L23.3 -9.3Z" fill="#7A4E1E" /></g><circle cx="64" cy="163" r="3" fill="#8C6530"/><circle cx="236" cy="163" r="3" fill="#8C6530"/><circle cx="64" cy="337" r="3" fill="#8C6530"/><circle cx="236" cy="337" r="3" fill="#8C6530"/><path d="M73.2 258V214.9H58V206H98.1V214.9H83V258ZM103.3 258V206H113.1V227.5H132.4V206H142.2V258H132.4V236.4H113.1V258ZM150.6 258V206H184V214.9H160.4V227.3H181.9V236.2H160.4V249.1H184.4V258ZM58 320V311.4H64.8V276.6H58V268H84.7Q89.5 268 93 269.6Q96.6 271.2 98.5 274.1Q100.5 277.1 100.5 281.1V281.9Q100.5 285.5 99.2 287.7Q97.8 290 96 291.2Q94.2 292.4 92.5 293V294.3Q94.2 294.7 96.1 296Q98 297.2 99.4 299.5Q100.8 301.8 100.8 305.5V306.3Q100.8 310.6 98.8 313.6Q96.8 316.7 93.2 318.4Q89.7 320 85 320ZM74.6 311.1H83.9Q87 311.1 89 309.5Q91 308 91 305.1V304.3Q91 301.4 89.1 299.9Q87.1 298.3 83.9 298.3H74.6ZM74.6 289.4H83.7Q86.7 289.4 88.7 287.8Q90.7 286.3 90.7 283.5V282.8Q90.7 280 88.8 278.4Q86.8 276.9 83.7 276.9H74.6ZM127.5 321Q117.7 321 111.9 315.7Q106.1 310.3 106.1 300.2V287.8Q106.1 277.7 111.9 272.3Q117.7 267 127.5 267Q137.3 267 143.1 272.3Q148.9 277.7 148.9 287.8V300.2Q148.9 310.3 143.1 315.7Q137.3 321 127.5 321ZM127.5 312.3Q133 312.3 136.1 309.1Q139.1 305.9 139.1 300.5V287.5Q139.1 282.1 136.1 278.9Q133 275.7 127.5 275.7Q122.1 275.7 119 278.9Q115.9 282.1 115.9 287.5V300.5Q115.9 305.9 119 309.1Q122.1 312.3 127.5 312.3ZM152.8 320 168 293.8 152.9 268H164.1L174.4 286.8H175.7L186.1 268H197.2L182.1 293.8L197.4 320H186.2L175.7 300.8H174.4L163.9 320Z" fill="#121212" /></g>
+</defs></svg>
+<main>
+<section id="home" hidden>
+  <div id="art" role="img" aria-label="DROP IN THE BOX"><svg viewBox="-24 28 400 356" aria-hidden="true"><use href="#bxb"/><path class="d1" d="M80 92V83.4H86.8V48.6H80V40H101.4Q111.9 40 117.3 45.3Q122.8 50.6 122.8 61.1V70.9Q122.8 81.4 117.3 86.7Q111.9 92 101.4 92ZM96.6 83.1H101.5Q107.5 83.1 110.2 80Q113 76.8 113 71.2V60.8Q113 55.1 110.2 52Q107.5 48.9 101.5 48.9H96.6ZM129.5 92V40H152.1Q157 40 160.6 41.7Q164.2 43.4 166.2 46.5Q168.3 49.7 168.3 53.9V54.8Q168.3 59.5 166 62.4Q163.8 65.3 160.5 66.6V67.9Q163.5 68.1 165.1 70Q166.8 71.9 166.8 75V92H157V76.4Q157 74.6 156 73.5Q155.1 72.4 152.9 72.4H139.3V92ZM139.3 63.5H151Q154.5 63.5 156.5 61.6Q158.4 59.7 158.4 56.6V55.8Q158.4 52.7 156.5 50.8Q154.6 48.9 151 48.9H139.3ZM195.1 93Q185.3 93 179.5 87.7Q173.7 82.3 173.7 72.2V59.8Q173.7 49.7 179.5 44.3Q185.3 39 195.1 39Q204.9 39 210.7 44.3Q216.5 49.7 216.5 59.8V72.2Q216.5 82.3 210.7 87.7Q204.9 93 195.1 93ZM195.1 84.3Q200.6 84.3 203.7 81.1Q206.7 77.9 206.7 72.5V59.5Q206.7 54.1 203.7 50.9Q200.6 47.7 195.1 47.7Q189.7 47.7 186.6 50.9Q183.6 54.1 183.6 59.5V72.5Q183.6 77.9 186.6 81.1Q189.7 84.3 195.1 84.3ZM223.7 92V40H245.1Q250 40 253.7 42Q257.5 43.9 259.6 47.5Q261.7 51.1 261.7 56V57Q261.7 61.8 259.5 65.4Q257.3 69 253.6 71Q249.8 73 245.1 73H233.5V92ZM233.5 64.1H244.1Q247.6 64.1 249.7 62.1Q251.9 60.2 251.9 56.9V56.1Q251.9 52.8 249.7 50.8Q247.6 48.9 244.1 48.9H233.5Z"/><path class="d2" d="M80 152V100H89.8V152ZM98.1 152V100H116.8L127.1 145.3H128.4V100H138.1V152H119.4L109.1 106.7H107.8V152Z"/><use href="#bxf"/></svg></div>
+  <div class="sh"><h1 tabindex="-1">박스 찾고, 다녀온 곳을<br>모아 보세요</h1><p class="er" role="alert" id="eh"></p><div style="height:10px"></div>
+    <button class="b w" id="goo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>구글로 시작하기</button><button class="b k" data-go="up">이메일로 시작하기</button>
+    <p class="fine"><a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a></p></div>
+</section>
+<form class="pg" id="up" hidden novalidate><button type="button" class="bk" data-go="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">이메일로 가입할게요</h1>
+  <label class="l" for="ue">이메일</label><input class="i" id="ue" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120">
+  <label class="l" for="up1">비밀번호</label><div class="pw"><input class="i" id="up1" type="password" autocomplete="new-password" maxlength="100" aria-describedby="uh"><button type="button" data-eye="up1">보기</button></div><p class="h" id="uh">8자 이상으로 정해 주세요</p>
+  <div style="height:10px"></div>
+  <div class="ck"><label><input type="checkbox" class="must">만 14세 이상이에요</label></div>
+  <div class="ck"><label><input type="checkbox" class="must">이용약관 동의</label><a href="terms.html" aria-label="이용약관 보기">보기</a></div>
+  <div class="ck"><label><input type="checkbox" class="must">개인정보 수집·이용 동의</label><a href="privacy.html" aria-label="개인정보처리방침 보기">보기</a></div>
+  <p class="er" role="alert"></p>
+  <div class="z"><button class="b">확인 메일 받기</button><div class="ln"><button type="button" data-go="in">이미 회원이에요</button><button type="button" data-go="pw">비밀번호 찾기</button></div></div></form>
+<form class="pg" id="in" hidden novalidate><button type="button" class="bk" data-go="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">다시 만나서 반가워요</h1>
+  <label class="l" for="ie">이메일</label><input class="i" id="ie" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120">
+  <label class="l" for="ip">비밀번호</label><div class="pw"><input class="i" id="ip" type="password" autocomplete="current-password" maxlength="100"><button type="button" data-eye="ip">보기</button></div>
+  <p class="er" role="alert"></p>
+  <div class="z"><button class="b">로그인</button><div class="ln"><button type="button" data-go="up">회원가입</button><button type="button" data-go="pw">비밀번호 찾기</button></div></div></form>
+<form class="pg" id="pw" hidden novalidate><button type="button" class="bk" data-go="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">비밀번호를 새로 정할게요</h1><p id="pt">가입한 이메일로 비밀번호를 바꾸는 링크를 보내 드려요.</p>
+  <label class="l" for="pe">이메일</label><input class="i" id="pe" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120">
+  <p class="er" role="alert"></p><div class="z"><button class="b">메일 받기</button><div class="ln"><button type="button" data-go="in">로그인으로</button></div></div></form>
+<form class="pg" id="vf" hidden novalidate><div class="sp"></div><h1 tabindex="-1">메일을 확인해 주세요</h1><p><b id="ve" style="color:var(--ink);overflow-wrap:anywhere"></b><br>이 주소로 보낸 메일의 링크를 누르고 돌아오세요. 안 보이면 스팸 메일함도 봐 주세요.</p>
+  <p class="er" role="alert"></p><div class="z"><button class="b">링크를 눌렀어요</button><div class="ln"><button type="button" id="re">메일 다시 받기</button><button type="button" id="oth">다른 계정 쓰기</button></div></div></form>
+<form class="pg" id="prof" hidden novalidate><div class="sp"></div><h1 tabindex="-1">어떻게 불러 드릴까요?</h1>
+  <label class="l" for="nk">닉네임</label><input class="i" id="nk" type="text" autocomplete="nickname" maxlength="12" aria-describedby="nh"><p class="h" id="nh">게시판에 보이는 이름이에요. 본명 말고 12자까지 쓸 수 있어요.</p>
+  <label class="l" for="bq">내 박스 (안 골라도 돼요)</label><div id="bp"></div><input class="i" id="bq" type="search" autocomplete="off" placeholder="박스 이름이나 동네"><div id="bl"></div>
+  <div id="mg" hidden><p class="l">이 휴대폰에 있던 기록</p><div class="ck"><label><input type="checkbox" id="mc" checked><span id="mt"></span></label></div><p class="h">옮기지 않으면 이 휴대폰에 따로 남겨 둬요.</p></div>
+  <div id="ag" hidden><p class="l">약관 동의</p><div class="ck"><label><input type="checkbox" class="must">만 14세 이상이에요</label></div><div class="ck"><label><input type="checkbox" class="must">이용약관 동의</label><a href="terms.html" aria-label="이용약관 보기">보기</a></div><div class="ck"><label><input type="checkbox" class="must">개인정보 수집·이용 동의</label><a href="privacy.html" aria-label="개인정보처리방침 보기">보기</a></div></div>
+  <p class="er" role="alert"></p><div class="z"><button class="b">시작하기</button><div class="ln"><button type="button" id="oth2">다른 계정 쓰기</button></div></div></form>
+<form class="pg" id="mig" hidden novalidate><div class="sp"></div><h1 tabindex="-1">이 휴대폰에 기록이 있어요</h1><p><span id="mt2"></span>를 내 계정으로 옮길까요? 내 기록이 아니면 따로 두세요.</p>
+  <p class="er" role="alert"></p><div class="z"><button class="b">내 계정으로 옮기기</button><button type="button" class="b w" id="nomig">따로 두기</button></div></form>
+<div id="wait" role="status"><span>잠시만요</span></div>
+</main>
+<script>
+(function(){
+  function $(i){return document.getElementById(i);}
+  var A=ACCT,cur="",box="",HOME=["home","up","in","pw"];
+  function app(){var n="box.html";try{n=localStorage.getItem("app:next")||n;localStorage.removeItem("app:next");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace(/^box\.html(\?post=[A-Za-z0-9]+)?$/.test(n)?n:"box.html");}
+  function show(k,err){
+    ["home","up","in","pw","vf","prof","mig","wait"].forEach(function(x){$(x).hidden=x!==k;});cur=k;
+    document.querySelector('meta[name="theme-color"]').content=k==="home"?"#FF7A3D":getComputedStyle(document.body).backgroundColor;
+    var e=k==="home"?$("eh"):document.querySelector("#"+k+" .er");if(e)e.textContent=err||"";
+    if(k==="wait")return;scrollTo(0,0);var h=document.querySelector("#"+k+" h1");if(h&&!document.body.classList.contains("intro"))h.focus({preventScroll:true});
+  }
+  function go(k){
+    ["ue","ie","pe"].forEach(function(i){if($(i).value)["ue","ie","pe"].forEach(function(j){if(!$(j).value)$(j).value=$(i).value;});});
+    document.body.classList.remove("intro");if(HOME.indexOf(cur)>0&&k!=="home")history.replaceState({k:k},"");else if(k!==cur)history.pushState({k:k},"");show(k);
+  }
+  window.addEventListener("popstate",function(e){if(HOME.indexOf(cur)>=0)show(e.state&&HOME.indexOf(e.state.k)>=0?e.state.k:"home");});
+  function fail(k,x){show(k,typeof x==="string"?x:A.say(x));}
+  function busy(f,on){var b=f.querySelector(".b:not([type=button])");b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent="잠시만요…";}else if(b.dataset.t)b.textContent=b.dataset.t;}
+  function run(f,p,t){busy(f,true);p().then(function(){busy(f,false);},function(x){busy(f,false);if(cur===f.id)f.querySelector(".er").textContent=t||A.say(x);});}
+
+  /* 로그인한 다음 갈 곳: 메일 확인 → 처음이면 닉네임 → 기록 옮기기 → 지도 */
+  function next(){
+    var a=A.acc();if(!a){show("home");return Promise.resolve();}
+    if(!a.vf){$("ve").textContent=a.em;show("vf");return Promise.resolve();}
+    return A.profile().then(function(p){
+      if(!p){prof();return;}
+      if(A.settle()==="ask"){$("mt2").textContent=words();show("mig");return;}
+      return done();
+    });
+  }
+  function done(){show("wait");return A.sync(true).catch(function(){}).then(app);}   /* 못 맞췄으면 앱에서 다시 함 */
+  function words(){var c=A.count(),t=[];if(c.v)t.push("다녀온 박스 "+c.v+"곳");if(c.l)t.push("캘린더 기록 "+c.l+"개");if(c.p)t.push("내 장소 "+c.p+"곳");return t.join(", ")||"저장한 기록";}
+  function prof(){
+    var own="";try{own=localStorage.getItem("cfdi3:own")||"";$("nk").value=$("nk").value||JSON.parse(localStorage.getItem("cfdi3:nick")||'""')||"";}catch(_){}
+    var has=!own&&A.count().n>0;$("mg").hidden=!has;$("mt").textContent=words()+" 옮기기";$("ag").hidden=A.acc().pv!=="google";boxes();show("prof");
+  }
+  $("up").onsubmit=function(e){e.preventDefault();var f=this,v=$("ue").value.trim(),p=$("up1").value,m=!/^\S+@\S+\.\S+$/.test(v)?"이메일 주소를 다시 확인해 주세요":p.length<8?"비밀번호는 8자 이상이어야 해요":agree(f);
+    f.querySelector(".er").textContent=m;if(m)return;run(f,function(){return A.signUp(v,p).then(next,function(x){if(A.acc())return next().then(function(){$("vf").querySelector(".er").textContent="메일을 보내지 못했어요. 아래에서 다시 받아 주세요";});if(/EMAIL_EXISTS/.test(x.why||"")){go("in");$("in").querySelector(".er").textContent=A.say(x);return;}throw x;});});};
+  function agree(f){var n=0;f.querySelectorAll(".must").forEach(function(c){if(!c.checked)n++;});return n?"위 항목에 모두 동의해야 시작할 수 있어요":"";}
+  $("in").onsubmit=function(e){e.preventDefault();var f=this;if(!$("ie").value.trim()||!$("ip").value){f.querySelector(".er").textContent="이메일과 비밀번호를 적어 주세요";return;}run(f,function(){return A.signIn($("ie").value.trim(),$("ip").value).then(next);});};
+  $("pw").onsubmit=function(e){e.preventDefault();var f=this,v=$("pe").value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){f.querySelector(".er").textContent="이메일 주소를 다시 확인해 주세요";return;}run(f,function(){return A.reset(v).then(function(){$("pt").textContent="가입한 이메일이라면 메일이 도착해요. 링크에서 새 비밀번호를 정하고 로그인해 주세요. 안 보이면 스팸 메일함도 봐 주세요.";f.querySelector(".er").textContent="";});});};
+  function check(quiet){return A.verified().then(function(y){if(y)return next();if(!quiet)$("vf").querySelector(".er").textContent="아직 확인되지 않았어요. 메일의 링크를 눌러 주세요";});}
+  $("vf").onsubmit=function(e){e.preventDefault();run(this,function(){return check();});};
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&cur==="vf")check(true).catch(function(){});});
+  $("re").onclick=function(){var b=this,e=$("vf").querySelector(".er");b.disabled=true;setTimeout(function(){b.disabled=false;},30000);A.sendVerify().then(function(){e.textContent="메일을 다시 보냈어요";},function(x){e.textContent=A.say(x);});};
+  $("oth").onclick=$("oth2").onclick=function(){A.forget();history.replaceState({k:"home"},"");show("home");};
+  $("prof").onsubmit=function(e){e.preventDefault();var f=this,v=$("nk").value.trim(),m=A.nick(v)||($("ag").hidden?"":agree(f));f.querySelector(".er").textContent=m;if(m)return;
+    run(f,function(){return A.join(v,box).catch(function(x){if(x.code===409||x.st==="FAILED_PRECONDITION")return A.profile();throw x;}).then(function(){if(A.settle()==="ask")A.claim($("mg").hidden||$("mc").checked);return done();});});};
+  $("mig").onsubmit=function(e){e.preventDefault();run(this,function(){A.claim(true);return done();});};
+  $("nomig").onclick=function(){try{A.claim(false);}catch(_){$("mig").querySelector(".er").textContent="저장 공간이 부족해 따로 둘 수 없어요";return;}done();};
+  $("up1").oninput=function(){var n=this.value.length,h=$("uh");h.className="h"+(n>=8?" ok":"");h.textContent=n>=8?"8자 이상, 좋아요":"8자 이상으로 정해 주세요";};
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-go],[data-eye]");if(!b)return;var k=b.dataset.go,i;
+    if(b.dataset.eye){i=$(b.dataset.eye);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"보기":"숨기기";return;}
+    if(k==="back"){if(history.state&&history.state.k)history.back();else show("home");}else go(k);});
+
+  /* 구글은 카카오톡 같은 앱 안의 화면에서 로그인을 막음 */
+  var UA=navigator.userAgent,inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB| Line\/|DaumApps/i.test(UA);
+  $("goo").hidden=!A.gid;
+  $("goo").onclick=function(){
+    if(inapp){if(/KAKAOTALK/i.test(UA)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href.split("#")[0]);}$("eh").textContent="이 화면에서는 구글 로그인이 안 돼요. 크롬이나 사파리로 열거나 이메일로 시작해 주세요";return;}
+    var b=this;b.disabled=true;setTimeout(function(){b.disabled=false;},4000);A.google().catch(function(x){b.disabled=false;$("eh").textContent=A.say(x);});};
+  window.addEventListener("pageshow",function(e){if(e.persisted)$("goo").disabled=false;});
+
+  /* 내 박스 고르기 */
+  var BX=null;
+  function sq(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"").replace(/크로스핏|crossfit/g,"");}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function boxes(){if(BX)return;BX=[];["data.js","names-ko.js"].reduce(function(p,u){return p.then(function(){return new Promise(function(ok,no){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});});},Promise.resolve()).then(function(){
+    BX=BOXES.map(function(b,i){var k=KONAMES[i]||"";return {id:"b"+i,n:b[0],s:b[1]+" "+b[2],q:sq(b[0]+"|"+k+"|"+b[1]+b[2])};});find();},function(){BX=null;});}
+  function row(b,on){return '<button type="button" class="bx'+(on?" on":"")+'" data-b="'+b.id+'">'+(b.id==="b235"||b.id==="b475"?'<img src="logos/b235-c.webp" alt="">':'<i aria-hidden="true">'+esc((b.n.replace(/crossfit|크로스핏/ig,"").trim()||b.n)[0].toUpperCase())+'</i>')+'<span><b>'+esc(b.n)+'</b><small>'+esc(b.s)+'</small></span><em>'+(on?"빼기":"고르기")+'</em></button>';}
+  function find(){var v=sq($("bq").value),l=v&&BX?BX.filter(function(b){return b.q.indexOf(v)>=0;}):[];$("bl").innerHTML=l.slice(0,5).map(function(b){return row(b);}).join("")+(v&&BX&&BX.length&&!l.length?'<p class="h">찾는 박스가 없어요. 나중에 골라도 돼요.</p>':"");}
+  $("bq").oninput=find;$("bq").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();this.blur();}};
+  $("bp").onclick=$("bl").onclick=function(e){var t=e.target.closest("[data-b]");if(!t)return;var b=box?null:BX.filter(function(x){return x.id===t.dataset.b;})[0];box=b?b.id:"";$("bp").innerHTML=b?row(b,1):"";$("bq").hidden=!!b;$("bq").value="";find();};
+
+  /* 시작 */
+  if(!A.on){app();return;}
+  if(/[?&]post=([A-Za-z0-9]+)/.test(location.search))try{localStorage.setItem("app:next","box.html?post="+RegExp.$1);}catch(_){}
+  var g=A.googleBack();
+  if(g){g.then(function(r){if(r.why==="del"){try{sessionStorage.setItem("app:del","1");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace("box.html");return;}return next();}).catch(function(x){if(!A.gated()){app();return;}fail("home",x);});return;}
+  if(!A.gated()){app();return;}
+  if(A.acc()){next().catch(function(x){show("home",A.say(x));});return;}
+  var w="",it=0;try{w=sessionStorage.getItem("app:why")||"";sessionStorage.removeItem("app:why");it=sessionStorage.getItem("app:lg");sessionStorage.removeItem("app:lg");}catch(_){}
+  if(it)document.body.classList.add("intro");
+  show("home",w==="off"?"이용이 막힌 계정이에요. 카카오톡 채팅방으로 물어봐 주세요":w==="old"?"로그인한 지 오래됐거나 비밀번호가 바뀌었어요. 다시 로그인해 주세요":w==="bye"?"탈퇴했어요. 그동안 고마웠어요":"");
+  if(w)$("eh").style.color="var(--ink)";
+})();
+</script>
+</body>
+</html>

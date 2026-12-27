@@ -9,9 +9,15 @@
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script src="fb.js"></script>
+<script src="acct.js"></script>
+<script>/* 회원만 쓰게 켜져 있는데 로그인하지 않았으면 로그인 화면으로. 공유된 글 주소는 로그인 뒤에 열림 */
+if(ACCT.gated()){(function(){var m=/[?&]post=([A-Za-z0-9]+)/.exec(location.search);try{if(sessionStorage.getItem("app:intro"))sessionStorage.setItem("app:lg","1");sessionStorage.removeItem("app:intro");}catch(_){}location.replace("login.html"+(m?"?post="+m[1]:""));})();}
+</script>
 <script>/* 시작 화면(index.html)을 거치지 않고 열렸으면 그리로 보냄. 글 주소(?post=)나 새 버전으로 바뀌며 다시 열릴 때는 바로 지도 */
 var INTRO="skip";
 (function(){
+  if(ACCT.gated())return;
   if(/[?&]post=/.test(location.search))return;
   try{
     var s=sessionStorage;if(s.getItem("app:nointro")){s.removeItem("app:nointro");s.removeItem("app:intro");return;}
@@ -339,6 +345,8 @@ body.sheeton #lvb,body.picking #lvb,body.adding #lvb{display:none}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt.o3{grid-template-columns:repeat(3,minmax(0,1fr))}.opt button{height:48px;border-radius:24px;border:0;background:var(--fill);font-weight:700}
 .opt button[aria-pressed="true"]{background:var(--ink);color:var(--inv)}
+.mec{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:16px 18px;border:0;border-radius:24px;background:var(--acc);color:#121212;text-align:left}.mec.big{padding:22px;border-radius:28px;margin:6px 0 10px}.mec span{flex:1;min-width:0}.mec b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3;overflow-wrap:anywhere}.mec.big b{font-size:24px}.mec small{font-size:14px}.mec em{font-style:normal;font-size:24px}.mec img{flex:none;object-fit:contain}.mec i{flex:none;display:grid;place-items:center;border-radius:50%;background:#121212;color:#fff;font-style:normal;font-weight:800}
+.mer{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;text-decoration:none}.mer b{flex:none;font-weight:600}.mer span{color:var(--mut);font-size:15px;text-align:right;overflow-wrap:anywhere;min-width:0}.mef{padding:6px 0 16px;border-bottom:1px solid var(--line)}.mef .fld{margin-top:10px}.mef.bye{margin-top:24px;padding:18px;border:0;border-radius:20px;background:var(--fill)}.mef.bye .bdi{background:var(--bg)}.mef.bye p{margin:0 0 8px;font-size:15px;line-height:1.6}.btn.red{background:var(--red);color:var(--bg)}.mel{display:block;min-height:48px;margin:6px auto 0;padding:0 16px;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:4px}.mb summary{cursor:pointer;min-height:44px}
 .act{display:flex;align-items:center;gap:14px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px 0;text-align:left;min-height:60px}
 .act:last-child{border-bottom:0}.act>span{flex:1}.act b{display:block;font-size:16px}.act small{font-size:13px;color:var(--mut)}
 /* 박스 화면 윗부분: 어두운 그림 대신 버튼만 */
@@ -503,7 +511,6 @@ button:active,a.btn:active,a.bt:active,.gow a:active{scale:.96}
 <script src="names-ko.js"></script>
 <script src="promo.js"></script>
 <script src="eats.js"></script>
-<script src="fb.js"></script>
 <script src="dropin.js"></script>
 <script src="insta.js"></script>
 <script>
@@ -543,7 +550,7 @@ var boxes=BOXES.map(function(r,i){return {id:"b"+i,n:r[0],sd:r[1],d:r[2],a:r[3],
 
 /* ---------- 저장 ---------- */
 function ld(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}if(ACCT.on&&ACCT.rk.indexOf(k)>=0)ACCT.touch();}
 var rec=ld("cfdi2:rec",null),custom=ld("cfdi3:custom",null);
 if(!rec){   /* 예전 버전 기록 옮기기 */
   rec={};var old=ld("cfdi:visits",{});
@@ -567,7 +574,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="99";
+var hayC={},APPV="100";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1361,6 +1368,7 @@ function spClean(o){
   return {id:"s_"+o.d,d:o.d,pub:1,s:"w",n:t(o.n,60),c:o.c,a:t(o.a,120),la:+o.la,lo:+o.lo,r:Math.min(5,Math.max(1,Math.round(+o.r)||5)),w:t(o.w,80),m:t(o.m,200),t:t(o.t,60),by:t(o.by,6),nk:t(o.nk,12),b:t(o.b,12),k:Math.max(0,+o.k||0),at:t(o.at,30),ok:!!o.ok,uid:t(o.uid,60)};
 }
 function fbPost(u,body,tok,form,ms){
+  if(!tok&&ACCT.on&&u.indexOf(FBS)===0)return ACCT.me().then(function(k){return fbPost(u,body,k.tok,form,ms);});   /* 회원제에서는 읽을 때도 열쇠가 필요함 */
   var c=typeof AbortController==="function"?new AbortController():null,T=setTimeout(function(){if(c)c.abort();},ms||15000),h={"Content-Type":form?"application/x-www-form-urlencoded":"application/json"};
   if(tok)h.Authorization="Bearer "+tok;
   return fetch(u,{method:"POST",headers:h,body:form?body:JSON.stringify(body),signal:c?c.signal:undefined}).then(function(r){return r.json().then(function(j){clearTimeout(T);if(!r.ok){var x=new Error("fb");x.code=r.status;x.why=j&&j.error&&(j.error.status||j.error.message)||"";throw x;}return j;});}).catch(function(x){clearTimeout(T);throw x;});
@@ -1369,6 +1377,7 @@ function fbErr(x){toast(x.code===429?"오늘 쓸 수 있는 양이 다 찼어요
 /* 가입 없이 쓰는 이름 없는 번호. 내 글을 내가 지울 수 있게 이 휴대폰에만 저장 */
 var ME2=null,ME2P=null;
 function fbMe(){
+  if(ACCT.on)return ACCT.me();
   if(ME2&&ME2.exp>Date.now())return Promise.resolve(ME2);if(ME2P)return ME2P;
   var o=ld("cfdi3:fbuser",null);
   function ok(t,rt,uid,sec){ME2={tok:t,uid:uid,exp:Date.now()+(+sec-120)*1000};sv("cfdi3:fbuser",{rt:rt,uid:uid});return ME2;}
@@ -1414,7 +1423,7 @@ function showSpot(o,fly,rep){
   openSheet('<div class="pk-h">'+myIcon(o,48)+'<div class="pk-t"><b>'+esc(o.n)+'</b><span>★'+o.r+' · '+esc(mySub(o))+'</span></div><button class="x" data-act="close" aria-label="닫기">✕</button></div><div class="eat sp sh1"><div>'+spBody(o)+spBtns(o)+'</div></div>'+(spMine(o)?'':rep?'<p class="meta">무엇이 문제인가요?</p><div class="tags">'+SPY.map(function(x){return '<button data-sp="why" data-v="'+x+'" data-d="'+esc(o.d)+'">'+x+'</button>';}).join("")+'</div>':'<button class="rpt" data-sp="rep" data-d="'+esc(o.d)+'">이 글 신고</button>'));
   var b=myPin(o);if(fly)flyTo(Math.max(z,CFG.zsel()),b.x,b.y2,Math.min(90,vh*.12));else paint();
 }
-function spPriv(){return '<details class="pv"><summary>개인정보 안내</summary><p>맛집을 올리면 별명, 추천하는 사람 종류, 가게 이름·주소·위치, 별점, 메뉴, 추천 글이 구글 Firebase에 저장되고 확인 뒤 모두에게 보여요.</p><p>가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요. 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>방문 날짜, 쓴 돈, 메모, 느낌, 내 위치는 보내지 않아요.</p><p>올린 글은 내 장소에서 “내리기”를 누르면 지워져요. 앱을 지우면 내가 지울 수 없으니 카카오톡 채팅방으로 알려주세요.</p></details>';}
+function spPriv(){return '<details class="pv"><summary>개인정보 안내</summary><p>맛집을 올리면 별명, 추천하는 사람 종류, 가게 이름·주소·위치, 별점, 메뉴, 추천 글이 구글 Firebase에 저장되고 확인 뒤 모두에게 보여요.</p><p>'+(ACCT.on?'글쓴이는 회원 번호와 닉네임으로 구분해요.':'가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요.')+' 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>방문 날짜, 쓴 돈, 메모, 느낌, 내 위치는 보내지 않아요.</p><p>올린 글은 내 장소에서 “내리기”를 누르면 지워져요. '+(ACCT.on?'':'앱을 지우면 내가 지울 수 없으니 카카오톡 채팅방으로 알려주세요.')+'</p></details>';}
 /* 내 장소 화면의 "모두에게 추천" 칸 */
 function pubHtml(p){
   if(!fbOn||!SPC[p.c])return "";
@@ -1430,7 +1439,7 @@ function postOpen(p,wz){
   var m=document.getElementById("memo"),bs=all().filter(function(b){return !b.cu;}).map(function(b){return [walkMin(b,p.la,p.lo),b];}).filter(function(x){return x[0]<=25;}).sort(function(x,y){return x[0]-y[0];}).slice(0,6);
   RP={p:p,who:"회원",r:p.r||5,w:wz?1:0};if(wz&&!pbox)wzIn();
   function tg(k,L,on){return L.map(function(x){return '<button data-rp="'+k+'" data-v="'+esc(x)+'" aria-pressed="'+(x===on)+'">'+esc(x)+'</button>';}).join("");}
-  m.innerHTML='<div class="mmb pst" role="dialog" aria-modal="true" aria-label="맛집 올리기"><div class="mmh"><b>'+esc(p.n)+'</b><button data-rp="close" aria-label="닫기">✕</button></div><div class="evl"><div class="stars"><div role="group" aria-label="별점">'+[1,2,3,4,5].map(function(i){return '<button data-sp="r" data-v="'+i+'" class="'+(i<=RP.r?'on':'')+'" aria-label="'+i+'점">★</button>';}).join("")+'</div></div><div class="wzh">추천 메뉴</div><input id="pw" type="text" maxlength="80" placeholder="예) 순대국밥, 수육" aria-label="추천 메뉴"><div class="wzh">좋은 점</div><div class="tags" role="group" aria-label="이런 점이 좋아요">'+tg("tag",typeof EATTAG==="undefined"?[]:EATTAG)+'</div><div class="wzh">안 적어도 돼요</div><textarea id="pm2" rows="2" maxlength="200" placeholder="한마디 예) 저녁 수업 끝나고 다 같이 가요" aria-label="추천하는 이유"></textarea><input id="pk2" type="text" maxlength="12" placeholder="별명 (본명 말고)" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'"><div class="tags" role="group" aria-label="추천하는 사람">'+tg("who",SPW,"회원")+'</div>'+(bs.length?'<select id="pb" aria-label="가까운 박스"><option value="">박스 고르지 않음</option>'+bs.map(function(x,i){return '<option value="'+x[1].id+'">'+esc(x[1].n)+'</option>';}).join("")+'</select>':'')+spPriv()+'</div><p class="evn">가게 이름·위치와 여기 적은 내용만 공개돼요. 확인한 뒤에 올라가요.</p><div class="mmf"><button class="btn go" data-sp="send">올리기</button></div></div>';
+  m.innerHTML='<div class="mmb pst" role="dialog" aria-modal="true" aria-label="맛집 올리기"><div class="mmh"><b>'+esc(p.n)+'</b><button data-rp="close" aria-label="닫기">✕</button></div><div class="evl"><div class="stars"><div role="group" aria-label="별점">'+[1,2,3,4,5].map(function(i){return '<button data-sp="r" data-v="'+i+'" class="'+(i<=RP.r?'on':'')+'" aria-label="'+i+'점">★</button>';}).join("")+'</div></div><div class="wzh">추천 메뉴</div><input id="pw" type="text" maxlength="80" placeholder="예) 순대국밥, 수육" aria-label="추천 메뉴"><div class="wzh">좋은 점</div><div class="tags" role="group" aria-label="이런 점이 좋아요">'+tg("tag",typeof EATTAG==="undefined"?[]:EATTAG)+'</div><div class="wzh">안 적어도 돼요</div><textarea id="pm2" rows="2" maxlength="200" placeholder="한마디 예) 저녁 수업 끝나고 다 같이 가요" aria-label="추천하는 이유"></textarea><input id="pk2"'+(ACCT.on?' hidden':'')+' type="text" maxlength="12" placeholder="별명 (본명 말고)" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'"><div class="tags" role="group" aria-label="추천하는 사람">'+tg("who",SPW,"회원")+'</div>'+(bs.length?'<select id="pb" aria-label="가까운 박스"><option value="">박스 고르지 않음</option>'+bs.map(function(x,i){return '<option value="'+x[1].id+'">'+esc(x[1].n)+'</option>';}).join("")+'</select>':'')+spPriv()+'</div><p class="evn">가게 이름·위치와 여기 적은 내용만 공개돼요. 확인한 뒤에 올라가요.</p><div class="mmf"><button class="btn go" data-sp="send">올리기</button></div></div>';
   m.hidden=false;
 }
 function postSend(btn){
@@ -1478,14 +1487,14 @@ function admDot(){var e=document.querySelector('#tabs [data-t="rec"]'),on=!!NEWA
 function admPeek(){if(fbOn&&ld("cfdi3:adm",0))fbQuery("meta").then(function(a){NEWAT=metaAt(a);admDot();var im=document.getElementById("imp");if(tab==="set"&&!pbox&&!(im&&im.value))renderSet();},function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)admPeek();});
 function admLoad(){
-  Promise.all([fbQuery("spots",null,null,ADM.tok,500),fbQuery("reports",null,null,ADM.tok,200),bdReps()]).then(function(R){
+  Promise.all([fbQuery("spots",null,null,ADM.tok,500),fbQuery("reports",null,null,ADM.tok,200),bdReps(),mbLoad()]).then(function(R){
     var m=document.getElementById("memo");if(pbox!=="evs"||m.hidden)return;
     var a=R[0].map(function(o){return spClean(o);}).filter(Boolean),w=a.filter(function(o){return !o.ok;}),ok=a.filter(function(o){return o.ok;}),by={};
     R[1].forEach(function(x){(by[x.s]||(by[x.s]=[])).push(x);});
     sv("cfdi3:adm",1);if(NEWAT)sv("cfdi3:admseen",NEWAT);else fbQuery("meta").then(function(q){NEWAT=metaAt(q);sv("cfdi3:admseen",NEWAT);},function(){});admDot();
     ok.sort(function(x,y){return (by[y.d]?1:0)-(by[x.d]?1:0)||y.at.localeCompare(x.at);});w.sort(function(x,y){return x.at.localeCompare(y.at);});
     function row(o){var q=by[o.d];return '<div class="eat sp"><div><b>'+esc(o.n)+' <em>★'+o.r+'</em></b><small>'+esc(mySub(o))+' · '+esc(o.at.slice(0,10))+'</small>'+(q?'<p class="wr">신고 '+q.length+'건: '+esc(q.map(function(x){return x.why;}).join(", "))+'</p>':'')+spBody(o)+'<p class="eb">'+(o.ok?'':'<button class="k" data-sp="ok" data-d="'+esc(o.d)+'">공개하기</button>')+(q?'<button data-sp="fine" data-v="'+esc(q.map(function(x){return x.d;}).join(" "))+'">문제없음</button>':'')+'<button data-sp="kill" data-d="'+esc(o.d)+'" data-v="'+esc((q||[]).map(function(x){return x.d;}).join(" "))+'">지우기</button><a href="https://map.kakao.com/link/map/'+encodeURIComponent(o.n.replace(/[,\/]/g," "))+','+o.la+','+o.lo+'" target="_blank" rel="noopener">지도 확인</a></p></div></div>';}
-    m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집·주절주절 관리"><div class="mmh"><b>맛집·주절주절 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="evl">'+bdRepHtml(R[2])+'<div class="eam">확인할 맛집 '+w.length+'개</div>'+(w.map(row).join("")||'<p class="ean">새로 올라온 글이 없어요</p>')+'<div class="eam">공개된 맛집 '+ok.length+'개</div>'+ok.map(row).join("")+'</div></div>';bdPics();
+    m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집·주절주절 관리"><div class="mmh"><b>맛집·주절주절 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><div class="evl">'+bdRepHtml(R[2])+mbHtml()+'<div class="eam">확인할 맛집 '+w.length+'개</div>'+(w.map(row).join("")||'<p class="ean">새로 올라온 글이 없어요</p>')+'<div class="eam">공개된 맛집 '+ok.length+'개</div>'+ok.map(row).join("")+'</div></div>';bdPics();
   }).catch(function(x){if(x.code===403){ADM=null;toast("관리자 계정이 아니에요");admOpen();}else fbErr(x);});
 }
 document.addEventListener("click",function(ev){
@@ -1638,7 +1647,7 @@ function bdDraw(){
     +(!my&&BD.at&&!BD.end&&!BD.err?'<button class="more" data-bd="more">'+(BD.busy?'불러오는 중…':'지난 글 더 보기')+'</button>':'')+bdPriv();
   bdPics();
 }
-function bdPriv(){return '<details class="pv" style="margin-top:14px"><summary>주절주절 규칙 · 개인정보 안내</summary><p>욕설, 비방, 광고, 다른 사람의 이름·전화번호·얼굴이 드러나는 글과 사진은 지워질 수 있어요. 신고가 3번 쌓이면 자동으로 가려지고 관리자가 확인해요.</p><p>글과 댓글, 사진, 별명, 붙인 박스는 구글 Firebase에 저장되고 누구나 볼 수 있어요. 내 기록과 내 위치는 보내지 않아요.</p><p>가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요. 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>내 글과 댓글은 언제든 지울 수 있어요. 앱을 지우면 직접 지울 수 없으니 카카오톡 채팅방으로 알려주세요.</p></details>';}
+function bdPriv(){return '<details class="pv" style="margin-top:14px"><summary>주절주절 규칙 · 개인정보 안내</summary><p>욕설, 비방, 광고, 다른 사람의 이름·전화번호·얼굴이 드러나는 글과 사진은 지워질 수 있어요. 신고가 3번 쌓이면 자동으로 가려지고 관리자가 확인해요.</p><p>글과 댓글, 사진, 별명, 붙인 박스는 구글 Firebase에 저장되고 '+(ACCT.on?'회원이면 누구나':'누구나')+' 볼 수 있어요. 내 기록과 내 위치는 보내지 않아요.</p><p>'+(ACCT.on?'글쓴이는 회원 번호와 닉네임으로 구분해요.':'가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요.')+' 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>내 글과 댓글은 언제든 지울 수 있어요. '+(ACCT.on?'':'앱을 지우면 직접 지울 수 없으니 카카오톡 채팅방으로 알려주세요.')+'</p></details>';}
 function bdMineLoad(){
   var u=ld("cfdi3:fbuser",null);if(!u){BD.mine=[];bdDraw();return;}BD.mine=null;bdDraw();
   fbMe().then(function(u){return fbQuery("posts","uid",u.uid,u.tok,100);}).then(function(a){BD.mine=a.map(bdClean).filter(Boolean).sort(function(x,y){return Date.parse(y.at)-Date.parse(x.at);});bdDraw();},function(x){BD.mine=[];bdDraw();fbErr(x);});
@@ -1716,7 +1725,7 @@ function bdCdraw(){
 /* 글쓰기: 닫아도 쓰던 글은 남음 */
 function bdWrite(id,o){
   var D=!o&&ld("cfdi3:draft",null)||{},w=BD.w=o?{e:o,b:o.b,t:o.t,m:o.m}:{b:id||D.b||"",t:D.t||"",m:D.m||""};
-  bdPanel("bw",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><input class="bdi fr" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi fr" id="bwm" rows="8" maxlength="2000" placeholder="무슨 이야기를 나눌까요?" aria-label="내용">\n'+esc(w.m)+'</textarea><div id="bwp"></div><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh">별명</div><input class="bdi" id="bwn" type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div></div>');
+  bdPanel("bw",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><input class="bdi fr" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi fr" id="bwm" rows="8" maxlength="2000" placeholder="무슨 이야기를 나눌까요?" aria-label="내용">\n'+esc(w.m)+'</textarea><div id="bwp"></div><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh">별명</div><input class="bdi" id="bwn"'+(ACCT.on?' hidden':'')+' type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div></div>');
   bdWbox();bdWpic();bdProbe();
 }
 function bdWbox(){
@@ -1960,8 +1969,8 @@ function themeOn(){
 }
 if(DKQ.addEventListener)DKQ.addEventListener("change",themeOn);else if(DKQ.addListener)DKQ.addListener(themeOn);
 function renderSet(){
-  var tm=themeOf(),h='<div class="h2">화면 밝기</div><div class="opt o3">'+[["light","밝게"],["dark","어둡게"],["auto","휴대폰 따라"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(tm===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
-  h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
+  var tm=themeOf(),h=meRow()+'<div class="h2">화면 밝기</div><div class="opt o3">'+[["light","밝게"],["dark","어둡게"],["auto","휴대폰 따라"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(tm===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
+  h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">'+(ACCT.on?'기록은 내 계정에 저절로 저장돼요. 따로 보관하고 싶으면 복사해 두세요.':'기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.')+'</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
   if(fbOn)h+='<div class="h2">맛집 나눔 · 주절주절</div><div class="cardw"><button class="act" data-sp="admin"><span><b>맛집·주절주절 관리</b><small>'+(admDot()?'<i class="nw">새 글이나 신고가 있어요</i>':'관리자만 들어갈 수 있어요')+'</small></span></button></div><div class="cardp" style="margin-top:12px">'+spPriv()+bdPriv()+'</div>';
   h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
@@ -1972,6 +1981,83 @@ function renderSet(){
   document.getElementById("sbody").innerHTML=h;
 }
 function mineSheet(){renderSet();}
+/* ---------- 회원: 설정 맨 위의 내 정보, 관리 창의 회원 목록. 로그인과 저장은 acct.js ---------- */
+function meBox(a){return a.b&&boxById(a.b)||null;}
+function meMk(a,z){var b=meBox(a);return b&&LOGO[b.id]?'<img src="logos/'+LOGO[b.id].replace(/^logos\/|\.webp$/g,"")+'-c.webp" alt="" style="width:'+z+'px;height:'+z+'px">':'<i style="width:'+z+'px;height:'+z+'px;font-size:'+Math.round(z*.42)+'px" aria-hidden="true">'+esc((Array.from(a.nk)[0]||"나").toUpperCase())+'</i>';}
+function meRow(){var a=ACCT.on&&ACCT.acc();return a&&a.nk?'<button class="mec" data-me="open">'+meMk(a,52)+'<span><b>'+esc(a.nk)+'</b><small>'+esc(meBox(a)?meBox(a).n:"내 정보 보기")+'</small></span><em aria-hidden="true">›</em></button>':"";}
+function meSt(){var s=ACCT.state,t=ACCT.last(),m=Math.floor((Date.now()-t)/6e4);return s==="busy"?"저장하는 중":s==="off"?"인터넷이 되면 저장해요":s==="err"?"저장하지 못했어요. 눌러서 다시":!t?"곧 저장해요":m<2?"방금 저장됨":m<60?m+"분 전 확인":m<1440?Math.floor(m/60)+"시간 전 확인":Math.floor(m/1440)+"일 전 확인";}
+function meOpen(){bdPanel("me","");meDraw();}
+function meDraw(f){
+  var a=ACCT.acc();if(!a||pbox!=="me")return;var d=a.at?new Date(a.at):null,b=meBox(a),h;
+  function row(k,l,v){return '<button class="mer" data-me="'+k+'"><b>'+l+'</b><span'+(k==="sync"?' id="mest"':'')+'>'+esc(v)+'</span></button>';}
+  h='<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>내 정보</b></div><div class="bdp"><div class="mec big">'+meMk(a,64)+'<span><b>'+esc(a.nk)+'</b><small>'+(d?d.getFullYear()+"년 "+(d.getMonth()+1)+"월부터 함께":"")+'</small></span></div>';
+  if(f==="nk")h+='<form class="mef" data-f="nk"><label class="fld">새 닉네임<input class="bdi fr" id="menk" type="text" maxlength="12" value="'+esc(a.nk)+'"></label><p class="small">이미 쓴 글의 이름은 바뀌지 않아요.</p><div class="row"><button type="button" class="btn" data-me="draw">취소</button><button class="btn go">저장</button></div></form>';
+  else h+=row("nk","닉네임",a.nk+" ›");
+  if(f==="b")h+='<form class="mef" data-f="b"><label class="fld">내 박스 찾기<input class="bdi fr" id="meb" type="search" autocomplete="off" placeholder="박스 이름"></label><div id="mebl"></div><div class="row"><button type="button" class="btn" data-me="draw">취소</button>'+(a.b?'<button type="button" class="btn" data-me="bset" data-v="">내 박스 빼기</button>':'')+'</div></form>';
+  else h+=row("b","내 박스",(b?b.n:"고르지 않음")+" ›");
+  h+='<div class="mer"><b>로그인 방법</b><span>'+(a.pv==="google"?"구글":"이메일")+'<br>'+esc(a.em)+'</span></div>'+row("sync","기록 저장",meSt());
+  if(ACCT.kept())h+=row("take","따로 둔 기록","내 계정으로 옮기기 ›");
+  h+='<a class="mer" href="terms.html"><b>이용약관</b><span>›</span></a><a class="mer" href="privacy.html"><b>개인정보처리방침</b><span>›</span></a>';
+  if(f==="bye")h+='<form class="mef bye" data-f="bye"><p><b>정말 탈퇴할까요?</b></p><p>계정에 저장한 기록과 캘린더, 뱃지, 내 장소, 내가 쓴 글과 맛집 추천이 모두 지워지고 되돌릴 수 없어요.</p><p>다른 사람 글에 남긴 댓글은 저절로 지워지지 않아요. 지우고 싶으면 탈퇴하기 전에 직접 지워 주세요.</p>'+(a.pv==="google"?(ACCT.recent()?'':'<p>본인 확인을 위해 구글 로그인을 한 번 더 해요.</p>'):'<label class="fld">비밀번호<input class="bdi fr" id="mepw" type="password" autocomplete="current-password"></label>')+'<div class="row"><button type="button" class="btn" data-me="draw">그만두기</button><button class="btn red">탈퇴하기</button></div></form>';
+  else h+='<button class="bt ghost" data-me="out" style="width:100%;margin-top:28px;color:var(--ink);font-size:17px">로그아웃</button><button class="mel" data-me="bye">회원 탈퇴</button>';
+  document.getElementById("pbody").innerHTML=h+'</div></div>';var i=document.querySelector(".mef input");if(i)i.focus({preventScroll:true});i=document.querySelector(".mef");if(i)i.scrollIntoView({block:f==="bye"?"end":"nearest"});
+}
+function meEdit(nk,b,t){return ACCT.edit(nk,b).then(function(){meDraw();if(tab==="set")renderSet();toast(t);},function(x){meDraw();toast(ACCT.say(x));});}
+function meBye(k){   /* 내가 쓴 글과 맛집을 먼저 지우고, 계정은 맨 마지막에 지움 */
+  k.disabled=true;k.textContent="지우는 중…";
+  fbMe().then(function(u){return Promise.all([fbQuery("posts","uid",u.uid,u.tok,500),fbQuery("spots","uid",u.uid,u.tok,100)]).then(function(R){
+    return R[0].reduce(function(p,o){return p.then(function(){return bdDel(o,u.tok);});},R[1].length?fbSave(R[1].map(function(o){return {"delete":FBD+"/spots/"+o.d};}),u.tok):Promise.resolve());
+  });}).then(function(){return ACCT.leave();}).then(function(){try{sessionStorage.setItem("app:why","bye");}catch(_){}location.replace("login.html");},function(x){meDraw("bye");toast(ACCT.say(x));});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-me]");if(!t)return;var k=t.getAttribute("data-me"),v=t.getAttribute("data-v"),a=ACCT.acc(),o;
+  if(k==="mban"||k==="munban"){if(!confirm(k==="mban"?"이 회원이 글과 댓글을 못 쓰게 막을까요?":"다시 글을 쓸 수 있게 할까요?"))return;t.disabled=true;(k==="mban"?bdBan(v):fbDel("bans/"+v,ADM.tok)).then(function(){toast(k==="mban"?"막았어요":"풀었어요");admLoad();},function(x){t.disabled=false;fbErr(x);});return;}
+  if(!a)return;
+  if(k==="open")meOpen();else if(k==="nk"||k==="b"||k==="bye")meDraw(k);else if(k==="draw")meDraw();
+  else if(k==="bset"){t.disabled=true;meEdit(a.nk,v,v?"내 박스를 바꿨어요":"내 박스를 뺐어요");}
+  else if(k==="sync")ACCT.sync(true).then(function(){toast("계정에 저장했어요");},function(x){toast(ACCT.say(x));});
+  else if(k==="take"){ACCT.take();acApply();meDraw();ACCT.touch(1);toast("내 기록에 더했어요");}
+  else if(k==="out"){
+    if(!confirm("로그아웃할까요? 기록은 계정에 남아 있어요."))return;t.disabled=true;o=ACCT.out();
+    o.safe().catch(function(){t.disabled=false;if(confirm("아직 계정에 저장하지 못한 기록이 있어요. 이 휴대폰에 따로 두고 로그아웃할까요? 같은 계정으로 다시 로그인하면 돌아와요."))try{o.keep();}catch(_){toast("저장 공간이 부족해요");}});
+  }
+});
+document.addEventListener("submit",function(e){
+  var f=e.target.closest(".mef");if(!f)return;e.preventDefault();var a=ACCT.acc(),k=f.getAttribute("data-f"),v,m,b=f.querySelector(".btn.go,.btn.red");
+  if(k==="nk"){v=document.getElementById("menk").value.trim();m=ACCT.nick(v);if(m){toast(m);return;}b.disabled=true;meEdit(v,a.b,"닉네임을 바꿨어요");}
+  if(k==="bye"){
+    if(a.pv==="google"){if(ACCT.recent())meBye(b);else ACCT.google("del").catch(function(x){toast(ACCT.say(x));});return;}
+    v=document.getElementById("mepw").value;if(!v){toast("비밀번호를 적어 주세요");return;}
+    b.disabled=true;ACCT.reauth(v).then(function(){meBye(b);},function(x){b.disabled=false;toast(ACCT.say(x));});
+  }
+});
+document.addEventListener("input",function(e){
+  if(e.target.id!=="meb")return;var q=finder(e.target.value),l=q?boxes.filter(q).slice(0,6):[];
+  document.getElementById("mebl").innerHTML=l.map(function(b){return '<button type="button" class="rr" data-me="bset" data-v="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+'</span></span></button>';}).join("")||(q?'<p class="small">찾는 박스가 없어요.</p>':"");
+});
+/* 다른 기기에서 바뀐 기록을 받았을 때 화면에 넣기 */
+function acApply(){
+  var r=ld("cfdi2:rec",{})||{};Object.keys(rec).forEach(function(k){delete rec[k];});Object.keys(r).forEach(function(k){rec[k]=r[k];});
+  custom.length=0;(ld("cfdi3:custom",[])||[]).forEach(function(c){custom.push(c);});
+  my.list=(ld("cfdi3:places",[])||[]).map(my.clean).filter(Boolean);cal.list=(ld("cfdi3:log",[])||[]).map(cal.clean).filter(Boolean);
+  cal.paint=cal.cleanPaint(ld("cfdi3:paint",{}));cal.mark=cal.cleanMark(ld("cfdi3:mark",{}));var g=+ld("cfdi3:goal",3);if(g>=1&&g<=7)cal.goal=Math.floor(g);
+  stats();paint();drawMap();uiRefresh();
+}
+if(ACCT.on&&!ACCT.gated()){
+  ACCT.hook.apply=acApply;ACCT.hook.state=function(){var e=document.getElementById("mest");if(e)e.textContent=meSt();};
+  ACCT.hook.busy=function(){var a=document.activeElement;return !!(pbox&&pbox!=="me"||RP||PK||bjzOn()||!document.getElementById("memo").hidden||document.querySelector("#sheet.show [data-form]")||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));};
+  setTimeout(function(){ACCT.sync(true).catch(function(){});},1500);
+  document.addEventListener("visibilitychange",function(){ACCT.sync().catch(function(){});});
+  window.addEventListener("online",function(){ACCT.sync().catch(function(){});});
+  try{if(sessionStorage.getItem("app:del")){sessionStorage.removeItem("app:del");setTimeout(function(){setTab("set");meOpen();meDraw("bye");},0);}}catch(_){}
+}
+/* 관리 창의 회원 목록 */
+var MB=null;
+function mbLoad(){if(!ACCT.on)return Promise.resolve();return Promise.all([fbQuery("users",null,null,ADM.tok,1000),fbQuery("bans",null,null,ADM.tok,500)]).then(function(R){var x={};R[1].forEach(function(o){x[o.d]=1;});MB=R[0].map(function(o){o.ban=x[o.d];return o;}).sort(function(p,q){return String(q.at).localeCompare(String(p.at));});},function(){MB=null;});}
+function mbHtml(){
+  if(!ACCT.on)return "";if(!MB)return '<div class="eam">회원</div><p class="ean">불러오지 못했어요</p>';
+  return '<details class="mb"><summary class="eam">회원 '+MB.length+'명</summary>'+(MB.map(function(o){var b=o.b&&boxById(String(o.b));return '<div class="eat sp"><div><b>'+esc(o.nk)+(o.ban?' <em>글쓰기 막힘</em>':'')+'</b><small>'+esc(b?b.n+" · ":"")+esc(String(o.at).slice(0,10))+' 가입</small><p class="eb"><button data-me="'+(o.ban?"munban":"mban")+'" data-v="'+esc(o.d)+'">'+(o.ban?"글쓰기 풀기":"글쓰기 막기")+'</button></p></div></div>';}).join("")||'<p class="ean">아직 회원이 없어요</p>')+'</details>';
+}
 function uiRefresh(){
   if(tab==="list")renderList();else if(tab==="rec")renderRec();else if(tab==="cal")renderCal();else if(tab==="map")renderNear();
 }
@@ -2182,7 +2268,7 @@ var my=(function(){
   var list=(ld("cfdi3:places",[])||[]).map(clean).filter(Boolean);
   return {clean:clean,list:list};
 })();
-function saveMy(){try{localStorage.setItem("cfdi3:places",JSON.stringify(my.list));return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
+function saveMy(){try{localStorage.setItem("cfdi3:places",JSON.stringify(my.list));ACCT.touch();return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
 function myById(id){return my.list.filter(function(p){return p.id===id;})[0];}
 function myPin(p){var q=PX.proj(p.lo,p.la);return {id:p.id,n:p.n,x:q[0],y2:q[1],p:p,my:1,cu:1};}
 function myVisible(){
@@ -2456,7 +2542,7 @@ var cal=(function(){
   function mark(o){var r={};if(o&&typeof o==="object")Object.keys(o).forEach(function(d){if(isDay(d)&&(o[d]===2||o[d]===3))r[d]=o[d];});return r;}
   return {cleanMark:mark,mark:mark(ld("cfdi3:mark",{})),cleanPaint:paint,paint:paint(ld("cfdi3:paint",{})),clean:clean,list:(ld("cfdi3:log",[])||[]).map(clean).filter(Boolean),goal:g>=1&&g<=7?Math.floor(g):3,day:today()};
 })();
-function saveCal(){try{localStorage.setItem("cfdi3:log",JSON.stringify(cal.list));localStorage.setItem("cfdi3:goal",String(cal.goal));localStorage.setItem("cfdi3:paint",JSON.stringify(cal.paint));localStorage.setItem("cfdi3:mark",JSON.stringify(cal.mark));return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
+function saveCal(){try{localStorage.setItem("cfdi3:log",JSON.stringify(cal.list));localStorage.setItem("cfdi3:goal",String(cal.goal));localStorage.setItem("cfdi3:paint",JSON.stringify(cal.paint));localStorage.setItem("cfdi3:mark",JSON.stringify(cal.mark));ACCT.touch();return true;}catch(e){toast("저장 공간이 부족해 저장하지 못했어요");return false;}}
 function entById(id){return cal.list.filter(function(e){return e.id===id;})[0];}
 function entName(e){var b=e.b&&boxById(e.b);return e.t||(b?b.n:e.bn)||(e.m||"").split("\n")[0].slice(0,40)||EK[e.c][1];}
 /* 날짜 → 그날 있었던 일 */

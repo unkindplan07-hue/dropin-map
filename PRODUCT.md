@@ -20,7 +20,8 @@ web
 - 시작 화면: 앱을 열면 이름이 나왔다가 사라지고 찾기 탭이 나온다. 공유된 글 주소로 들어오면 건너뛴다.
 - 빌드 과정이 없는 HTML, CSS, JavaScript. GitHub Pages로 배포한다.
 - 앱 파일을 바꾸면 `sw.js`의 버전도 올려야 휴대폰에 새 화면이 나온다.
-- 기록은 휴대폰 안에 저장된다. 모두의 맛집과 주절주절은 Firebase를 쓴다.
+- 회원제(`acct.js`, `login.html`): `fb.js`의 `login`이 `"test"`면 `?login=1`로 연 휴대폰만, `"on"`이면 모두 로그인해야 쓴다. 켤 때 `firestore.rules`의 `guest()`도 `false`로 바꾼다.
+- 기록은 휴대폰 안에 저장되고, 로그인하면 계정(`users/{uid}/data`)에도 저장된다. 모두의 맛집과 주절주절은 Firebase를 쓴다.
 
 ## Brand Commitments
 - 앱 이름: **DROP IN THE BOX** (주인이 정함). 설치 이름과 페이지 제목도 같다.

@@ -11,6 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fb.js"></script>
+<script src="acct.js"></script>
 <script>/* 새 버전으로 바뀌며 다시 열릴 때는 시작 화면을 건너뜀 */
 var SKIP=0;try{SKIP=sessionStorage.getItem("app:nointro");}catch(_){}
 if(SKIP)location.replace("box.html");
@@ -38,12 +40,12 @@ noscript a{position:absolute;left:0;right:0;bottom:60px;text-align:center;font:7
 <script>
 (function(){
   var gone=0;if(SKIP)return;
-  function go(){if(gone)return;gone=1;try{sessionStorage.setItem("app:intro","1");}catch(_){}location.replace("box.html");}
+  function go(){if(gone)return;gone=1;try{sessionStorage.setItem("app:intro","1");}catch(_){}if(ACCT.gated()){try{sessionStorage.removeItem("app:intro");sessionStorage.setItem("app:lg","1");}catch(_){}location.replace("login.html");return;}location.replace("box.html");}
   document.addEventListener("pointerdown",function(){go();});document.addEventListener("keydown",go);
   requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,1600);});});   /* 화면에 실제로 그려진 때부터 셈 */
   setTimeout(go,4000);
   /* 보는 동안 지도 파일을 미리 받아 둠 */
-  ["box.html","fonts/fonts.css","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","dropin.js","insta.js"].forEach(function(u){try{fetch(u).catch(function(){});}catch(_){}});
+  ["box.html","fonts/fonts.css","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","acct.js","login.html","dropin.js","insta.js"].forEach(function(u){try{fetch(u).catch(function(){});}catch(_){}});
   try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener("controllerchange",function(){try{sessionStorage.setItem("app:nointro","1");}catch(_){}});}catch(_){}
 })();
 </script>

@@ -3,12 +3,17 @@ service cloud.firestore {
   match /databases/{db}/documents {
     // 아래 따옴표 안에 관리자 계정의 "사용자 UID"를 붙여넣으세요
     function admin() { return request.auth != null && request.auth.uid == '여기에_관리자_UID'; }
-    function me() { return request.auth != null; }
+    // 모두에게 로그인을 열 때 아래 true를 false로 바꾸기. false면 회원만 읽고 쓸 수 있음
+    function guest() { return true; }
+    // 회원: 구글로 들어왔거나 메일을 확인한 이메일 계정
+    function member() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous' && request.auth.token.email_verified == true; }
+    function me() { return request.auth != null && (guest() || member()); }
+    function seen() { return guest() || member(); }
     function txt(v, a, b) { return v is string && v.size() >= a && v.size() <= b; }
 
     match /spots/{id} {
       // 승인된 글은 누구나, 기다리는 글은 관리자와 쓴 사람만
-      allow read: if resource.data.ok == true || admin() || (me() && resource.data.uid == request.auth.uid);
+      allow read: if (seen() && resource.data.ok == true) || admin() || (me() && resource.data.uid == request.auth.uid);
       // 새 글은 항상 "확인 전"으로만, 한 사람이 최대 30곳
       allow create: if me()
         && id.matches('^[A-Za-z0-9]+_([0-9]|[12][0-9])$') && id.split('_')[0] == request.auth.uid
@@ -64,7 +69,7 @@ service cloud.firestore {
 
     // ---------- 게시판 ----------
     // s: 목록 순서이자 보임 표시. 신고가 3번 쌓이면 1970년으로 바뀌어 아무에게도 안 보임
-    function shown() { return resource.data.s > timestamp.date(2020, 1, 1); }
+    function shown() { return seen() && resource.data.s > timestamp.date(2020, 1, 1); }
     function mine() { return me() && resource.data.uid == request.auth.uid; }
     function nick(v) { return txt(v, 1, 12) && !v.matches('.*(운영자|관리자).*'); }
     // 막힌 사람이 아니고, 글이나 댓글을 쓴 지 8초가 지났을 때만. 한 번에 하나씩
@@ -145,8 +150,8 @@ service cloud.firestore {
     }
     // 글에 붙은 사진(줄인 JPEG). 글과 같이만 올리고, 글이 가려지면 사진도 안 보임
     match /pics/{id} {
-      allow get: if resource == null || admin() || mine()
-        || get(/databases/$(db)/documents/posts/$(id)).data.s > timestamp.date(2020, 1, 1);
+      allow get: if admin() || mine() || (seen() && resource == null)
+        || seen() && get(/databases/$(db)/documents/posts/$(id)).data.s > timestamp.date(2020, 1, 1);
       allow create: if me() && request.resource.data.keys().hasOnly(['uid','d']) && request.resource.data.uid == request.auth.uid
         && request.resource.data.d is bytes && request.resource.data.d.size() > 100 && request.resource.data.d.size() <= 300000
         && !exists(/databases/$(db)/documents/posts/$(id))
@@ -167,6 +172,24 @@ service cloud.firestore {
           : (txt(request.resource.data.c, 20, 20) && rid == request.resource.data.p + '_' + request.resource.data.c + '-' + request.auth.uid
             && getAfter(/databases/$(db)/documents/posts/$(request.resource.data.p)/cm/$(request.resource.data.c)).data.r == get(/databases/$(db)/documents/posts/$(request.resource.data.p)/cm/$(request.resource.data.c)).data.r + 1));
       allow read, delete: if admin();
+    }
+    // ---------- 회원 ----------
+    // 회원 정보는 본인과 관리자만, 기록은 본인만 볼 수 있음
+    function own(uid) { return member() && request.auth.uid == uid; }
+    match /users/{uid} {
+      function who(d) { return nick(d.nk) && d.b is string && d.b.matches('^(b[0-9]{1,5})?$'); }
+      allow get: if own(uid) || admin();
+      allow list: if admin();
+      allow create: if own(uid) && request.resource.data.keys().hasOnly(['nk','b','v','at']) && request.resource.data.keys().hasAll(['nk','b','v','at'])
+        && who(request.resource.data) && request.resource.data.v is int && request.resource.data.at == request.time;
+      allow update: if own(uid) && only(['nk','b','v']) && who(request.resource.data) && request.resource.data.v is int;
+      allow delete: if own(uid);
+      match /data/{p} {
+        allow read, delete: if own(uid);
+        allow create, update: if own(uid) && p.matches('^(rec|place|day|etc|log-[0-9]{4})$')
+          && request.resource.data.keys().hasOnly(['j','at']) && request.resource.data.j is string
+          && request.resource.data.j.size() <= 1000000 && request.resource.data.at == request.time;
+      }
     }
     // 글쓰기를 막은 사람 목록
     match /bans/{uid} { allow read, write: if admin(); }

@@ -1,7 +1,9 @@
 <!doctype html><html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta charset="utf-8">
 <title>DROP IN THE BOX</title>
-<meta name="theme-color" content="#FFFFFF">
+<script>/* 화면이 그려지기 전에 밝기를 정함: auto 휴대폰 설정, light, dark. 아이폰은 맨 처음 정한 시계 줄 색을 안 바꿔서, 흰색을 미리 적어 두지 않고 처음부터 맞는 색으로 넣음 */
+(function(){var t="auto",d,m=document.createElement("meta");try{t=localStorage.getItem("app:theme")||t;}catch(_){}d=t==="dark"||t==="auto"&&!!window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.setAttribute("data-dk","");m.name="theme-color";m.content=d?"#121212":"#FFFFFF";document.head.appendChild(m);})();
+</script>
 <meta name="apple-mobile-web-app-title" content="DROP IN THE BOX">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,9 +28,6 @@ var INTRO="skip";
   }catch(_){INTRO="open";}
 })();
 </script>
-<script>/* 화면이 그려지기 전에 밝기를 정함: auto 휴대폰 설정, light, dark */
-(function(){var t="auto";try{t=localStorage.getItem("app:theme")||t;}catch(_){}if(t==="dark"||t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches){document.documentElement.setAttribute("data-dk","");document.querySelector('meta[name="theme-color"]').content="#121212";}})();
-</script>
 <style>
 :root{--bg:#FFFFFF;--ink:#121212;--mut:#666666;--line:#EDEDED;--acc:#FF7A3D;--acct:#C93E00;--accs:#FFF0E8;--grn:#121212;--grns:#EBEBEB;--wish:#A34A06;--wishs:#FFF0E8;--star:#FF4F00;--sea:#FFFFFF;--card:#fff;--sh:0 8px 28px rgba(18,18,18,.14);--sh2:0 3px 12px rgba(18,18,18,.10);--nb:max(16px,calc(env(safe-area-inset-bottom,0px) - 6px));--nav:calc(var(--nb) + 74px);--inv:#fff;--adb:#121212;--fill:#F4F4F4;--fill2:#F9F9F9;--seg:#F1F1F1;--segon:#fff;--plan:#DADADA;--bd:#D6D6D6;--red:#B3261E;--reds:#FDECEA;--grnt:#121212;--blu:#1F4FA8;--blus:#E7F0FE;--mut2:#444444;--vio:#121212;--vios:#F4F4F4;--halo:#fff;--glass:rgba(255,255,255,.82);--here:rgba(18,18,18,.82);color-scheme:light}
 /* 다크모드 */
@@ -37,7 +36,7 @@ html[data-dk] #czp .l1,html[data-dk] #czp .ev,html[data-dk] #czp .hr{color:#1212
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);letter-spacing:-.01em;font:14px/1.45 "Pretendard","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -575,7 +574,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="105";
+var hayC={},APPV="106";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1966,6 +1965,8 @@ var DKQ=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):{matches:fal
 function themeOn(){
   var t=themeOf(),d=t==="dark"||t==="auto"&&DKQ.matches;if(d===isDk())return;
   document.documentElement.toggleAttribute("data-dk",d);document.querySelector('meta[name="theme-color"]').content=d?"#121212":"#FFFFFF";mapTone();drawMap();
+  /* 홈 화면에 설치한 아이폰 앱은 화면을 새로 열어야 시계 줄 색이 바뀜. 글을 쓰는 중이면 그대로 둠 */
+  if(navigator.standalone===true&&!(ACCT.hook.busy&&ACCT.hook.busy())&&!document.querySelector(".mef")&&!document.body.classList.contains("placeon")&&!(document.getElementById("imp")||{}).value){try{sessionStorage.setItem("app:nointro","1");sessionStorage.setItem("app:tab",JSON.stringify([tab,document.getElementById("v-set").scrollTop]));}catch(_){}location.replace("box.html");return;}
   if(tab==="set"){var L=document.querySelectorAll("#sbody .lg i");if(L.length>1){L[0].style.background=MC.main;L[1].style.background=MC.road;}}
 }
 if(DKQ.addEventListener)DKQ.addEventListener("change",themeOn);else if(DKQ.addListener)DKQ.addListener(themeOn);
@@ -2069,6 +2070,7 @@ if(ACCT.on&&!ACCT.gated()){
   setTimeout(function(){ACCT.sync(true).catch(function(){});},1500);
   document.addEventListener("visibilitychange",function(){ACCT.sync().catch(function(){});});
   window.addEventListener("online",function(){ACCT.sync().catch(function(){});});
+  try{var TB=JSON.parse(sessionStorage.getItem("app:tab")||"null");sessionStorage.removeItem("app:tab");if(TB)setTimeout(function(){setTab(TB[0]);if(TB[0]==="set")document.getElementById("v-set").scrollTop=TB[1];},0);}catch(_){}
   try{if(sessionStorage.getItem("app:del")){sessionStorage.removeItem("app:del");BYE=1;setTimeout(function(){setTab("set");meDraw("bye");},0);}}catch(_){}
 }
 /* 관리 창의 회원 목록 */

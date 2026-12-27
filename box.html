@@ -500,7 +500,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="85";
+var hayC={},APPV="86";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1648,7 +1648,8 @@ function renderSet(){
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
   h+='<div class="h2">도움말</div><details class="cardp pv"><summary>손가락으로 지도 움직이는 법</summary><p class="small" style="margin-top:0"><b>길게 누르기</b> 그 자리를 내 장소로 저장<br><b>두 번 톡톡</b> 확대<br><b>두 번째에 누른 채 위아래로 밀기</b> 한 손으로 확대·축소<br><b>두 손가락으로 톡</b> 축소<br><b>박스를 길게 누르기</b> 바로 상세 기록 열기</p></details>';
   h+='<details class="cardp pv" style="margin-top:10px"><summary>박스 목록 안내</summary>'+CFG.guide+'</details>';
-  h+='<p class="small">앱 버전 '+APPV+'</p>';
+  h+='<details class="cardp pv" style="margin-top:10px"><summary>저작권 · 자료 출처</summary><p>이 앱의 코드, 디자인, 로고와 직접 쓴 글은 허락 없이 복제하거나 배포할 수 없어요.</p><p>지도 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자. 박스 위치 Overture Maps, OpenStreetMap. 행정구역 경계 통계청. 글꼴 Pretendard(SIL OFL).</p><p>박스 이름과 상표는 각 주인의 것이에요. CrossFit은 CrossFit, LLC의 상표이고, 이 앱은 CrossFit 공식 앱이 아니에요. 이용자가 올린 글과 사진의 권리는 올린 사람에게 있어요.</p></details>';
+  h+='<p class="small">© 2026 DROP IN THE BOX. All rights reserved.<br>앱 버전 '+APPV+'</p>';
   document.getElementById("sbody").innerHTML=h;
 }
 function mineSheet(){renderSet();}

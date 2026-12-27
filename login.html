@@ -35,7 +35,8 @@ p{margin:8px 0 0;color:var(--mut);font-size:15px}
 .intro #home{animation:hbg .5s both}.intro #art svg{animation:hart .6s cubic-bezier(.3,.9,.3,1) both}.intro .sh{animation:hsh .55s .05s cubic-bezier(.2,.9,.3,1) both}
 @keyframes hbg{from{background:#FF4F00}}@keyframes hart{from{transform:translateY(17vh) scale(1.12)}}@keyframes hsh{from{transform:translateY(100%)}}
 .b{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:10px;padding:8px 20px;border:0;border-radius:28px;background:var(--acc);color:#121212;font-size:17px;font-weight:700;transition:transform .15s,opacity .15s}
-.b:active{transform:scale(.98)}.b:disabled{opacity:.5;cursor:default}.b.k{background:var(--ink);color:var(--inv)}.b.w{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b svg{width:20px;height:20px}
+.b:active{transform:scale(.98)}.b:disabled{opacity:.5;cursor:default}.b.k{background:var(--ink);color:var(--inv)}.b.w{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b svg{width:20px;height:20px}.w-kakao{background:#FEE500;color:#191919}.w-naver{background:#03C75A;color:#fff}.w-google{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1.5px #D6D6D6}.w-apple{background:#000;color:#fff}.w-mail{background:var(--ink);color:var(--inv)}html[data-dk] .w-apple{background:#fff;color:#000}.b em,.rd em{position:absolute;padding:2px 8px;border-radius:10px;background:var(--accs);color:var(--acct);font-style:normal;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}.b em{right:14px;top:-9px}
+.rd{display:flex;justify-content:center;gap:22px;margin-top:16px}.rd button{position:relative;display:grid;justify-items:center;gap:4px;min-width:60px;padding:0;border:0;background:none;color:var(--mut);font-size:13px}.rd i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%}.rd svg{width:22px;height:22px}.rd em{top:-10px}.rd button:active i{transform:scale(.95)}.rd button:disabled{opacity:.5}
 .fine{margin-top:12px;text-align:center;font-size:13px}.fine a,.ck a{display:inline-block;padding:4px 2px;color:inherit;text-underline-offset:3px}
 /* 나머지 화면 */
 .pg{display:flex;flex-direction:column;width:100%;max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -66,7 +67,7 @@ html[data-dk] .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg 
 <section id="home" hidden>
   <div id="art" role="img" aria-label="DROP IN THE BOX"><svg viewBox="-24 28 400 356" aria-hidden="true"><use href="#bxb"/><path class="d1" d="M80 92V83.4H86.8V48.6H80V40H101.4Q111.9 40 117.3 45.3Q122.8 50.6 122.8 61.1V70.9Q122.8 81.4 117.3 86.7Q111.9 92 101.4 92ZM96.6 83.1H101.5Q107.5 83.1 110.2 80Q113 76.8 113 71.2V60.8Q113 55.1 110.2 52Q107.5 48.9 101.5 48.9H96.6ZM129.5 92V40H152.1Q157 40 160.6 41.7Q164.2 43.4 166.2 46.5Q168.3 49.7 168.3 53.9V54.8Q168.3 59.5 166 62.4Q163.8 65.3 160.5 66.6V67.9Q163.5 68.1 165.1 70Q166.8 71.9 166.8 75V92H157V76.4Q157 74.6 156 73.5Q155.1 72.4 152.9 72.4H139.3V92ZM139.3 63.5H151Q154.5 63.5 156.5 61.6Q158.4 59.7 158.4 56.6V55.8Q158.4 52.7 156.5 50.8Q154.6 48.9 151 48.9H139.3ZM195.1 93Q185.3 93 179.5 87.7Q173.7 82.3 173.7 72.2V59.8Q173.7 49.7 179.5 44.3Q185.3 39 195.1 39Q204.9 39 210.7 44.3Q216.5 49.7 216.5 59.8V72.2Q216.5 82.3 210.7 87.7Q204.9 93 195.1 93ZM195.1 84.3Q200.6 84.3 203.7 81.1Q206.7 77.9 206.7 72.5V59.5Q206.7 54.1 203.7 50.9Q200.6 47.7 195.1 47.7Q189.7 47.7 186.6 50.9Q183.6 54.1 183.6 59.5V72.5Q183.6 77.9 186.6 81.1Q189.7 84.3 195.1 84.3ZM223.7 92V40H245.1Q250 40 253.7 42Q257.5 43.9 259.6 47.5Q261.7 51.1 261.7 56V57Q261.7 61.8 259.5 65.4Q257.3 69 253.6 71Q249.8 73 245.1 73H233.5V92ZM233.5 64.1H244.1Q247.6 64.1 249.7 62.1Q251.9 60.2 251.9 56.9V56.1Q251.9 52.8 249.7 50.8Q247.6 48.9 244.1 48.9H233.5Z"/><path class="d2" d="M80 152V100H89.8V152ZM98.1 152V100H116.8L127.1 145.3H128.4V100H138.1V152H119.4L109.1 106.7H107.8V152Z"/><use href="#bxf"/></svg></div>
   <div class="sh"><h1 tabindex="-1">박스 찾고, 다녀온 곳을<br>모아 보세요</h1><p class="er" role="alert" id="eh"></p><div style="height:10px"></div>
-    <button class="b w" id="goo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>구글로 시작하기</button><button class="b k" data-go="up">이메일로 시작하기</button>
+    <div id="ways"></div>
     <p class="fine"><a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a></p><div class="ln" id="tst" hidden><button type="button">시험 끝내고 로그인 없이 열기</button></div></div>
 </section>
 <form class="pg" id="up" hidden novalidate><button type="button" class="bk" data-go="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">이메일로 가입할게요</h1>
@@ -132,7 +133,7 @@ html[data-dk] .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg 
   function words(){var c=A.count(),t=[];if(c.v)t.push("다녀온 박스 "+c.v+"곳");if(c.l)t.push("캘린더 기록 "+c.l+"개");if(c.p)t.push("내 장소 "+c.p+"곳");return t.join(", ")||"저장한 기록";}
   function prof(){
     var own="";try{own=localStorage.getItem("cfdi3:own")||"";$("nk").value=$("nk").value||JSON.parse(localStorage.getItem("cfdi3:nick")||'""')||"";}catch(_){}
-    var has=!own&&A.count().n>0;$("mg").hidden=!has;$("mt").textContent=words()+" 옮기기";$("ag").hidden=A.acc().pv!=="google";boxes();show("prof");
+    var has=!own&&A.count().n>0;$("mg").hidden=!has;$("mt").textContent=words()+" 옮기기";$("ag").hidden=A.acc().pv==="password";boxes();show("prof");
   }
   $("up").onsubmit=function(e){e.preventDefault();var f=this,v=$("ue").value.trim(),p=$("up1").value,m=!/^\S+@\S+\.\S+$/.test(v)?"이메일 주소를 다시 확인해 주세요":p.length<8?"비밀번호는 8자 이상이어야 해요":agree(f);
     f.querySelector(".er").textContent=m;if(m)return;run(f,function(){return A.signUp(v,p).then(next,function(x){if(A.acc())return next().then(function(){$("vf").querySelector(".er").textContent="메일을 보내지 못했어요. 아래에서 다시 받아 주세요";});if(/EMAIL_EXISTS/.test(x.why||"")){go("in");$("in").querySelector(".er").textContent=A.say(x);return;}throw x;});});};
@@ -153,13 +154,27 @@ html[data-dk] .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg 
     if(b.dataset.eye){i=$(b.dataset.eye);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"보기":"숨기기";return;}
     if(k==="back"){if(history.state&&history.state.k)history.back();else show("home");}else go(k);});
 
-  /* 구글은 카카오톡 같은 앱 안의 화면에서 로그인을 막음 */
-  var UA=navigator.userAgent,inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB| Line\/|DaumApps/i.test(UA);
-  $("goo").hidden=!A.gid;
-  $("goo").onclick=function(){
-    if(inapp){if(/KAKAOTALK/i.test(UA)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href.split("#")[0]);}$("eh").textContent="이 화면에서는 구글 로그인이 안 돼요. 크롬이나 사파리로 열거나 이메일로 시작해 주세요";return;}
-    var b=this;b.disabled=true;setTimeout(function(){b.disabled=false;},4000);A.google().catch(function(x){b.disabled=false;$("eh").textContent=A.say(x);});};
-  window.addEventListener("pageshow",function(e){if(e.persisted)$("goo").disabled=false;});
+  /* 로그인 단추: 켜 둔 방법만 나옴. 많으면 앞의 둘은 크게, 나머지는 동그랗게. 로고와 색은 각 회사가 정한 대로 */
+  var UA=navigator.userAgent,inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB| Line\/|DaumApps/i.test(UA),
+    WAY={kakao:["카카오",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5C6.75 3.5 2.5 6.85 2.5 11c0 2.7 1.8 5.06 4.5 6.38l-.92 3.4c-.08.3.26.54.52.37l4.03-2.68c.45.05.9.07 1.37.07 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg>'],
+      naver:["네이버",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.3 12.7L8.5 3H3v18h5.7v-9.7L15.5 21H21V3h-5.7z"/></svg>'],
+      google:["구글",'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>'],
+      apple:["Apple",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.76 2.25-4.08 2.35-4.15-1.28-1.87-3.27-2.13-3.98-2.16-1.7-.17-3.31 1-4.17 1-.86 0-2.19-.97-3.6-.95-1.85.03-3.56 1.08-4.51 2.73-1.92 3.34-.49 8.28 1.38 10.99.92 1.33 2.01 2.82 3.45 2.76 1.38-.05 1.9-.89 3.57-.89 1.67 0 2.14.89 3.6.87 1.49-.03 2.43-1.35 3.34-2.69 1.05-1.54 1.49-3.03 1.51-3.11-.03-.01-2.9-1.11-2.94-4.4zM14.3 4.42c.76-.92 1.28-2.2 1.14-3.48-1.1.04-2.43.73-3.22 1.65-.71.82-1.33 2.13-1.16 3.38 1.23.1 2.48-.62 3.24-1.55z"/></svg>'],
+      mail:["이메일",'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>']};
+  (function(){
+    var l=A.ways.concat("mail"),n=l.length>3?2:l.length,u=A.used()==="password"?"mail":A.used();
+    function at(k){return k==="mail"?'data-go="up"':'data-way="'+k+'"';}
+    var last=function(k){return k===u?'<em>최근 로그인</em>':"";};
+    $("ways").innerHTML=l.slice(0,n).map(function(k){return '<button class="b w-'+k+'" '+at(k)+'>'+WAY[k][1]+WAY[k][0]+'로 시작하기'+last(k)+'</button>';}).join("")
+      +(l.length>n?'<div class="rd">'+l.slice(n).map(function(k){return '<button '+at(k)+' aria-label="'+WAY[k][0]+'로 시작하기"><i class="w-'+k+'">'+WAY[k][1]+'</i><span>'+WAY[k][0]+'</span>'+last(k)+'</button>';}).join("")+'</div>':"");
+  })();
+  $("ways").addEventListener("click",function(e){
+    var b=e.target.closest("[data-way]"),k;if(!b)return;k=b.dataset.way;
+    /* 구글은 카카오톡 같은 앱 안의 화면에서 로그인을 막음 */
+    if(k==="google"&&inapp){if(/KAKAOTALK/i.test(UA))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href.split("#")[0]);$("eh").textContent="이 화면에서는 구글 로그인이 안 돼요. 크롬이나 사파리로 열거나 다른 방법으로 시작해 주세요";return;}
+    b.disabled=true;setTimeout(function(){b.disabled=false;},4000);A.ext(k).catch(function(x){b.disabled=false;$("eh").textContent=A.say(x);});
+  });
+  window.addEventListener("pageshow",function(e){if(e.persisted)document.querySelectorAll("[data-way]").forEach(function(b){b.disabled=false;});});
 
   /* 내 박스 고르기 */
   var BX=null;
@@ -177,8 +192,8 @@ html[data-dk] .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg 
   /* 시작 */
   if(!A.on){app();return;}
   if(/[?&]post=([A-Za-z0-9]+)/.test(location.search))try{localStorage.setItem("app:next","box.html?post="+RegExp.$1);}catch(_){}
-  var g=A.googleBack();
-  if(g){g.then(function(r){if(r.why==="del"){try{sessionStorage.setItem("app:del","1");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace("box.html");return;}return next();}).catch(function(x){if(!A.gated()){app();return;}fail("home",x);});return;}
+  var g=A.extBack();
+  if(g){show("wait");g.then(function(r){if(r.why==="del"){try{sessionStorage.setItem("app:del","1");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace("box.html");return;}return next();}).catch(function(x){if(!A.gated()){app();return;}fail("home",x);});return;}
   if(!A.gated()){app();return;}
   if(A.acc()){next().catch(function(x){show("home",A.say(x));});return;}
   var w="",it=0;try{w=sessionStorage.getItem("app:why")||"";sessionStorage.removeItem("app:why");it=sessionStorage.getItem("app:lg");sessionStorage.removeItem("app:lg");}catch(_){}

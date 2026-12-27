@@ -3,5 +3,7 @@
    두 값은 원래 공개되는 값이고 비밀번호가 아님. 실제 보호는 firestore.rules가 함. 비밀번호나 서비스 계정 키는 여기에 절대 적지 않기 */
 var FB={key:"AIzaSyC1rBNAyUyFs5cWYpz1twkGIIDOm5q571Q",project:"dropinthebox-3eadc",
   /* 회원제. login: "" 꺼짐, "test" 주소 뒤에 ?login=1을 붙여 연 휴대폰만, "on" 모두에게
-     gid: 구글 로그인 웹 클라이언트 ID (비어 있으면 구글 단추가 안 나옴. 이것도 공개되는 값) */
-  login:"test",gid:""};
+     아래 값이 비어 있으면 그 단추가 안 나옴. 모두 공개되는 값이고, 비밀 값(Client Secret)은 절대 적지 않기
+     gid: 구글 웹 클라이언트 ID   aid: 애플 Services ID   kid: 카카오 REST API 키   nid: 네이버 Client ID
+     api: 카카오·네이버를 확인해 주는 서버 주소 (server/login-worker.js) */
+  login:"test",gid:"",aid:"",kid:"",nid:"",api:""};

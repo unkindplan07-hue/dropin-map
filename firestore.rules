@@ -5,8 +5,9 @@ service cloud.firestore {
     function admin() { return request.auth != null && request.auth.uid == '여기에_관리자_UID'; }
     // 모두에게 로그인을 열 때 아래 true를 false로 바꾸기. false면 회원만 읽고 쓸 수 있음
     function guest() { return true; }
-    // 회원: 구글로 들어왔거나 메일을 확인한 이메일 계정
-    function member() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous' && request.auth.token.email_verified == true; }
+    // 회원: 카카오·네이버(custom), 구글, 애플로 들어왔거나 메일을 확인한 이메일 계정
+    function member() { return request.auth != null && (request.auth.token.firebase.sign_in_provider in ['custom','google.com','apple.com']
+      || (request.auth.token.firebase.sign_in_provider == 'password' && request.auth.token.email_verified == true)); }
     function me() { return request.auth != null && (guest() || member()); }
     function seen() { return guest() || member(); }
     function txt(v, a, b) { return v is string && v.size() >= a && v.size() <= b; }

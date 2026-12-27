@@ -46,7 +46,7 @@ var ACCT=(function(){
   function anon(){return !acc()&&obj("cfdi3:fbuser",null)?me().then(function(k){return k.tok;},function(){return null;}):Promise.resolve(null);}
   function took(j,pv){
     var k=keep(j.idToken,j.refreshToken,j.localId,j.expiresIn),c=claims(j.idToken);
-    set("cfdi3:acc",{uid:k.uid,em:j.email||c.email||"",pv:pv,vf:pv==="google"||c.email_verified===true?1:0});return acc();
+    set("cfdi3:acc",{uid:k.uid,em:j.email||c.email||"",pv:pv,vf:pv!=="password"||c.email_verified===true?1:0});set("app:pv",pv);return acc();
   }
 
   /* ---------- 이메일 ---------- */
@@ -59,31 +59,44 @@ var ACCT=(function(){
   function verified(){return me(true).then(function(k){var a=acc();if(claims(k.tok).email_verified!==true)return false;a.vf=1;set("cfdi3:acc",a);return true;});}
   function reset(em){return au("sendOobCode",{requestType:"PASSWORD_RESET",email:em},true).catch(function(x){if(!/EMAIL_NOT_FOUND/.test(x.why))throw x;});}
 
-  /* ---------- 구글: 구글 화면으로 갔다가 login.html로 돌아옴 ---------- */
+  /* ---------- 카카오, 네이버, 구글, 애플: 그 회사 화면으로 갔다가 login.html로 돌아옴 ----------
+     구글과 애플은 Firebase가 바로 알아봄. 카카오와 네이버는 server/login-worker.js가 확인해 줌 */
+  var EXT={
+    kakao:{id:C.api&&C.kid,u:C.kao||"https://kauth.kakao.com/oauth/authorize"},
+    naver:{id:C.api&&C.nid,u:C.nao||"https://nid.naver.com/oauth2.0/authorize"},
+    google:{id:C.gid,u:C.goo||"https://accounts.google.com/o/oauth2/v2/auth",f:"google.com",x:{response_type:"id_token",scope:"openid email",prompt:"select_account"}},
+    apple:{id:C.aid,u:C.apo||"https://appleid.apple.com/auth/authorize",f:"apple.com",x:{response_type:"code id_token",response_mode:"fragment"}}
+  };
+  function err(w){return Object.assign(new Error("acct"),{code:400,why:w});}
   function rnd(){return Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}
-  function google(why){
-    var n=rnd(),s=rnd();
+  function ext(p,why){
+    var n=rnd(),s=rnd(),E=EXT[p];
     return crypto.subtle.digest("SHA-256",new TextEncoder().encode(n)).then(function(h){
       h=Array.from(new Uint8Array(h)).map(function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
-      put("app:goo",JSON.stringify({n:n,s:s,t:Date.now(),w:why||""}));
-      location.assign((C.goo||"https://accounts.google.com/o/oauth2/v2/auth")+"?"+new URLSearchParams({client_id:C.gid,redirect_uri:new URL("login.html",location.href.split(/[?#]/)[0]).href,response_type:"id_token",scope:"openid email",nonce:h,state:s,prompt:"select_account"}));
+      put("app:goo",JSON.stringify({p:p,n:n,s:s,t:Date.now(),w:why||""}));
+      var q=Object.assign({client_id:E.id,redirect_uri:new URL("login.html",location.href.split(/[?#]/)[0]).href,response_type:"code",state:s},E.x);if(E.f)q.nonce=h;
+      location.assign(E.u+"?"+new URLSearchParams(q).toString().replace(/\+/g,"%20"));
     });
   }
-  /* 돌아왔으면 {ok,why}, 아니면 null */
-  function googleBack(){
-    var h=new URLSearchParams(location.hash.slice(1)),t=h.get("id_token"),e=h.get("error");if(!t&&!e)return null;
+  /* 돌아왔으면 약속, 아니면 null */
+  function extBack(){
+    var h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),t=h.get("id_token"),c=q.get("code"),e=h.get("error")||q.get("error"),st=h.get("state")||q.get("state");
+    if(!t&&!e&&!(c&&st))return null;
     var o=obj("app:goo",null);del("app:goo");history.replaceState(null,"",location.pathname);
-    if(e||!o||o.s!==h.get("state")||Date.now()-o.t>9e5)return Promise.reject(Object.assign(new Error("acct"),{code:400,why:e==="access_denied"?"CANCEL":"STATE"}));
-    function go(link){
-      var b={postBody:"id_token="+encodeURIComponent(t)+"&providerId=google.com&nonce="+o.n,requestUri:location.origin+location.pathname,returnSecureToken:true,returnIdpCredential:true};if(link)b.idToken=link;
+    if(!o||o.s!==st||Date.now()-o.t>9e5||!EXT[o.p])return Promise.reject(err("STATE"));
+    if(e)return Promise.reject(err(/denied|cancel/.test(e)?"CANCEL":"PROVIDER"));
+    var E=EXT[o.p],a0=acc(),was=o.w==="del"&&a0?a0.uid:"";
+    if(E.f?!t:!c)return Promise.reject(err("STATE"));
+    function idp(link){
+      var b={postBody:"id_token="+encodeURIComponent(t)+"&providerId="+E.f+"&nonce="+o.n,requestUri:location.origin+location.pathname,returnSecureToken:true,returnIdpCredential:true};if(link)b.idToken=link;
       return au("signInWithIdp",b).then(function(j){
-        if(j.errorMessage||j.needConfirmation||!j.idToken){if(link&&!j.needConfirmation)return go(null);throw Object.assign(new Error("acct"),{code:400,why:j.needConfirmation?"EMAIL_EXISTS":j.errorMessage||"IDP"});}return j;
-      },function(x){if(link&&x.code)return go(null);throw x;});
+        if(j.errorMessage||j.needConfirmation||!j.idToken){if(link&&!j.needConfirmation)return idp(null);throw err(j.needConfirmation?"EMAIL_EXISTS":j.errorMessage||"IDP");}return j;
+      },function(x){if(link&&x.code)return idp(null);throw x;});
     }
-    var was=o.w==="del"&&(acc()||{}).uid;
-    return anon().then(go).then(function(j){
-      if(was&&j.localId!==was)throw Object.assign(new Error("acct"),{code:400,why:"OTHER_USER"});
-      var p=acc(),a=took(j,"google");if(was){a.nk=p.nk;a.b=p.b;a.at=p.at;set("cfdi3:acc",a);}return {why:o.w};
+    function own(){return post(C.api,{p:o.p,code:c,state:st,bye:!!was}).then(function(j){return au("signInWithCustomToken",{token:j.token,returnSecureToken:true});}).then(function(j){j.localId=claims(j.idToken).user_id;return j;});}
+    return (E.f?anon().then(idp):own()).then(function(j){
+      if(was&&j.localId!==was)throw err("OTHER_USER");
+      var a=took(j,o.p);if(was){a.nk=a0.nk;a.b=a0.b;a.at=a0.at;set("cfdi3:acc",a);}return {why:was?"del":""};
     });
   }
 
@@ -218,19 +231,19 @@ var ACCT=(function(){
   function say(x){
     var w=x&&x.why||"";
     if(!x||!x.code)return "인터넷 연결을 확인해 주세요";
-    if(/EMAIL_EXISTS/.test(w))return "이미 가입한 이메일이에요. 로그인해 주세요";
+    if(/EMAIL_EXISTS/.test(w))return "이미 가입한 이메일이에요. 처음 가입한 방법으로 로그인해 주세요";
     if(/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(w))return "이메일이나 비밀번호가 맞지 않아요";
     if(/INVALID_EMAIL|MISSING_EMAIL/.test(w))return "이메일 주소를 다시 확인해 주세요";
     if(/WEAK_PASSWORD|PASSWORD_DOES_NOT/.test(w))return "비밀번호를 더 길고 어렵게 정해 주세요";
     if(/TOO_MANY/.test(w)||x.code===429)return "너무 여러 번 했어요. 잠시 뒤 다시 해주세요";
     if(/USER_DISABLED/.test(w))return "이용이 막힌 계정이에요";
     if(/OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND|PASSWORD_LOGIN_DISABLED/.test(w))return "아직 준비 중인 로그인 방법이에요";
-    if(/CANCEL/.test(w))return "구글 로그인을 그만뒀어요";
+    if(/CANCEL/.test(w))return "로그인을 그만뒀어요";
     if(/OTHER_USER/.test(w))return "지금 로그인한 계정과 다른 계정이에요";
     if(x.code===403)return "허락되지 않은 작업이에요";
     return "문제가 생겼어요. 잠시 뒤 다시 해주세요";
   }
-  return {on:on,test:C.login==="test"&&!!(C.key&&C.project),flip:function(v){if(v)put("app:login","1");else del("app:login");},gid:C.gid||"",gated:function(){return on&&!full();},acc:acc,me:me,signUp:signUp,signIn:signIn,sendVerify:sendVerify,verified:verified,reset:reset,google:google,googleBack:googleBack,
+  return {on:on,test:C.login==="test"&&!!(C.key&&C.project),flip:function(v){if(v)put("app:login","1");else del("app:login");},ways:Object.keys(EXT).filter(function(k){return EXT[k].id;}),used:function(){return obj("app:pv","");},gated:function(){return on&&!full();},acc:acc,me:me,signUp:signUp,signIn:signIn,sendVerify:sendVerify,verified:verified,reset:reset,ext:ext,extBack:extBack,
     profile:profile,join:join,edit:edit,sync:sync,touch:touch,settle:settle,claim:claim,count:count,out:out,recent:recent,reauth:signInKeep,leave:leave,say:say,forget:forget,hook:H,
     kept:function(){return get("cfdi3:stash:anon")!==null;},take:function(){var r=unstash("anon");return r;},last:function(){return base().t;},get state(){return ST;},
     rk:RK,nick:function(v){v=v.trim();return !v?"닉네임을 적어 주세요":Array.from(v).length>12||v.length>12?"12자까지 쓸 수 있어요":/운영자|관리자/.test(v)?"이 닉네임은 쓸 수 없어요":"";}};

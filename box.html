@@ -574,7 +574,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="101";
+var hayC={},APPV="102";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1982,6 +1982,9 @@ function renderSet(){
 }
 function mineSheet(){renderSet();}
 /* ---------- 회원: 설정 맨 위의 내 정보, 관리 창의 회원 목록. 로그인과 저장은 acct.js ---------- */
+var ACWAY={kakao:"카카오",naver:"네이버",google:"구글",apple:"애플",password:"이메일"},BYE=0;
+/* 소셜 로그인은 탈퇴하기 전에 한 번 더 로그인해서 본인인지 확인. 카카오와 네이버는 이때 앱과의 연결도 끊음 */
+function byeOk(a){return ACCT.recent()&&(BYE||a.pv==="google"||a.pv==="apple");}
 /* 회원제를 시험하는 동안: 설정의 앱 버전을 다섯 번 누르면 이 휴대폰에서만 로그인이 켜짐. 홈 화면에 설치한 앱에서도 됨 */
 var APN=0,APT=0;
 document.addEventListener("click",function(e){
@@ -2003,10 +2006,10 @@ function meDraw(f){
   else h+=row("nk","닉네임",a.nk+" ›");
   if(f==="b")h+='<form class="mef" data-f="b"><label class="fld">내 박스 찾기<input class="bdi fr" id="meb" type="search" autocomplete="off" placeholder="박스 이름"></label><div id="mebl"></div><div class="row"><button type="button" class="btn" data-me="draw">취소</button>'+(a.b?'<button type="button" class="btn" data-me="bset" data-v="">내 박스 빼기</button>':'')+'</div></form>';
   else h+=row("b","내 박스",(b?b.n:"고르지 않음")+" ›");
-  h+='<div class="mer"><b>로그인 방법</b><span>'+(a.pv==="google"?"구글":"이메일")+'<br>'+esc(a.em)+'</span></div>'+row("sync","기록 저장",meSt());
+  h+='<div class="mer"><b>로그인 방법</b><span>'+ACWAY[a.pv]+(a.em?'<br>'+esc(a.em):'')+'</span></div>'+row("sync","기록 저장",meSt());
   if(ACCT.kept())h+=row("take","따로 둔 기록","내 계정으로 옮기기 ›");
   h+='<a class="mer" href="terms.html"><b>이용약관</b><span>›</span></a><a class="mer" href="privacy.html"><b>개인정보처리방침</b><span>›</span></a>';
-  if(f==="bye")h+='<form class="mef bye" data-f="bye"><p><b>정말 탈퇴할까요?</b></p><p>계정에 저장한 기록과 캘린더, 뱃지, 내 장소, 내가 쓴 글과 맛집 추천이 모두 지워지고 되돌릴 수 없어요.</p><p>다른 사람 글에 남긴 댓글은 저절로 지워지지 않아요. 지우고 싶으면 탈퇴하기 전에 직접 지워 주세요.</p>'+(a.pv==="google"?(ACCT.recent()?'':'<p>본인 확인을 위해 구글 로그인을 한 번 더 해요.</p>'):'<label class="fld">비밀번호<input class="bdi fr" id="mepw" type="password" autocomplete="current-password"></label>')+'<div class="row"><button type="button" class="btn" data-me="draw">그만두기</button><button class="btn red">탈퇴하기</button></div></form>';
+  if(f==="bye")h+='<form class="mef bye" data-f="bye"><p><b>정말 탈퇴할까요?</b></p><p>계정에 저장한 기록과 캘린더, 뱃지, 내 장소, 내가 쓴 글과 맛집 추천이 모두 지워지고 되돌릴 수 없어요.</p><p>다른 사람 글에 남긴 댓글은 저절로 지워지지 않아요. 지우고 싶으면 탈퇴하기 전에 직접 지워 주세요.</p>'+(a.pv!=="password"?(byeOk(a)?'':'<p>본인 확인을 위해 '+ACWAY[a.pv]+' 로그인을 한 번 더 해요.</p>'):'<label class="fld">비밀번호<input class="bdi fr" id="mepw" type="password" autocomplete="current-password"></label>')+'<div class="row"><button type="button" class="btn" data-me="draw">그만두기</button><button class="btn red">탈퇴하기</button></div></form>';
   else h+='<button class="bt ghost" data-me="out" style="width:100%;margin-top:28px;color:var(--ink);font-size:17px">로그아웃</button><button class="mel" data-me="bye">회원 탈퇴</button>';
   document.getElementById("pbody").innerHTML=h+'</div></div>';var i=document.querySelector(".mef input");if(i)i.focus({preventScroll:true});i=document.querySelector(".mef");if(i)i.scrollIntoView({block:f==="bye"?"end":"nearest"});
 }
@@ -2034,7 +2037,7 @@ document.addEventListener("submit",function(e){
   var f=e.target.closest(".mef");if(!f)return;e.preventDefault();var a=ACCT.acc(),k=f.getAttribute("data-f"),v,m,b=f.querySelector(".btn.go,.btn.red");
   if(k==="nk"){v=document.getElementById("menk").value.trim();m=ACCT.nick(v);if(m){toast(m);return;}b.disabled=true;meEdit(v,a.b,"닉네임을 바꿨어요");}
   if(k==="bye"){
-    if(a.pv==="google"){if(ACCT.recent())meBye(b);else ACCT.google("del").catch(function(x){toast(ACCT.say(x));});return;}
+    if(a.pv!=="password"){if(byeOk(a))meBye(b);else ACCT.ext(a.pv,"del").catch(function(x){toast(ACCT.say(x));});return;}
     v=document.getElementById("mepw").value;if(!v){toast("비밀번호를 적어 주세요");return;}
     b.disabled=true;ACCT.reauth(v).then(function(){meBye(b);},function(x){b.disabled=false;toast(ACCT.say(x));});
   }
@@ -2057,7 +2060,7 @@ if(ACCT.on&&!ACCT.gated()){
   setTimeout(function(){ACCT.sync(true).catch(function(){});},1500);
   document.addEventListener("visibilitychange",function(){ACCT.sync().catch(function(){});});
   window.addEventListener("online",function(){ACCT.sync().catch(function(){});});
-  try{if(sessionStorage.getItem("app:del")){sessionStorage.removeItem("app:del");setTimeout(function(){setTab("set");meOpen();meDraw("bye");},0);}}catch(_){}
+  try{if(sessionStorage.getItem("app:del")){sessionStorage.removeItem("app:del");BYE=1;setTimeout(function(){setTab("set");meOpen();meDraw("bye");},0);}}catch(_){}
 }
 /* 관리 창의 회원 목록 */
 var MB=null;

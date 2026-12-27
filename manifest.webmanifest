@@ -1,6 +1,6 @@
 {
-  "name": "드랍인 정복 지도",
-  "short_name": "드랍인 지도",
+  "name": "DROP IN THE BOX",
+  "short_name": "DROP IN THE BOX",
   "description": "크로스핏 박스(드랍인)를 지도에서 찾고, 다녀온 곳을 기록해요.",
   "lang": "ko",
   "start_url": "./index.html",

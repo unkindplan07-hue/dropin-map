@@ -1,4 +1,4 @@
-# 드랍인 정복 지도
+# DROP IN THE BOX
 
 ## 👉 [지도 열기](https://unkindplan07-hue.github.io/dropin-map/)
 

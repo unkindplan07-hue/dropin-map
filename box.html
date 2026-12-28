@@ -632,7 +632,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="113";
+var hayC={},APPV="114";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1180,11 +1180,13 @@ function navPop(){
   }finally{NVR=false;}
   if(x.k!=="bj")$i("place").scrollTop=x.y;navq();
 }
+/* 아이폰은 옆으로 밀기가 뒤로 가기라서, 밀다가 탭이 바뀌지 않게 탭은 세지 않음 */
+var NVI=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 function navTops(){return [
   [!$i("bdmn").hidden,bdmOff],[!$i("pmn").hidden,pmOff],[!$i("fpan").hidden,function(){openRegs(false);}],
   [bjzOn(),function(){$i("bjz").hidden=true;}],[!!RP&&!RP.w,rpEnd],[!!pbox,navPop],
   [tab==="bd"&&BD.so,function(){bdFindOn(false);}],[sheet.classList.contains("show"),closeSheet],
-  [tab==="map"&&NP==="max",function(){setNP("mid");}],[tab!=="map",function(){setTab("map");}]].filter(function(x){return x[0];});}
+  [tab==="map"&&NP==="max",function(){setNP("mid");}],[tab==="list"||tab!=="map"&&!NVI,function(){setTab("map");}]].filter(function(x){return x[0];});}
 function navD(){return navTops().length+(pbox?NVP.length:0);}
 function navOne(){var x=navTops()[0];if(x)x[1]();navq();}
 function navN(){return history.state&&history.state.n||0;}
@@ -1204,6 +1206,7 @@ window.addEventListener("popstate",function(e){
   navq();
 });
 ["click","pointerup","keyup","submit"].forEach(function(k){window.addEventListener(k,navq,true);});
+window.addEventListener("click",function(){if(!NVG&&navD()>navN())navFit();});   /* 새로 열린 화면은 기다리지 않고 바로 기록 */
 
 /* 탭 */
 var TBY={};   /* 탭마다 보던 자리 */

@@ -440,6 +440,37 @@ button:active,a.btn:active,a.bt:active,.gow a:active{scale:.96}
 #place.out:not(.on){display:block;pointer-events:none;animation:pin .24s cubic-bezier(.4,0,.7,.2) reverse both}
 @keyframes pin{from{transform:translateX(100%)}}@keyframes bin{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){#sheet,#sheet.show,#near,button,a.btn,a.bt,.gow a{transition:none}button:active,a.btn:active,a.bt:active,.gow a:active{scale:none;opacity:.7}#place.on,#pbar.on{animation:vin .16s}#place.out:not(.on){display:none}}
+/* ---------- 세부 다듬기: 배치와 기능은 그대로, 모서리·색·선·글씨만 ---------- */
+:root{--mut:#69655F;--line:#ECE9E4;--fill:#F6F4F1;--fill2:#FAF9F7;--seg:#F1EEEA;--grns:#ECE8E2;--bd:#D8D3CB;--sh:0 0 0 1px rgba(40,28,16,.06),0 10px 28px rgba(40,28,16,.11);--sh2:0 0 0 1px rgba(40,28,16,.06),0 3px 10px rgba(40,28,16,.08)}
+.num,.tile b,.bar,.cl,#czp u{font-variant-numeric:tabular-nums}
+/* 모서리: 카드 22, 단추 16, 작은 표시 10. 동그란 것은 핀과 아이콘 단추만 */
+.trow{border-radius:20px}#regb{border-radius:14px}#mode button{border-radius:14px}#mode button,.bdf button{letter-spacing:-.02em}.bdf button{border-radius:14px}
+.regs,#fpan{border-radius:20px}.regs button{border-radius:13px}#fpan .pills button{border-radius:14px}
+.btn,.more,#sbody [data-act="theme"],.tags button{border-radius:14px}.gob .gos,.gob button{border-radius:13px}.btn.go,.bt,#pbar .bt,#pbar .sb,#bdw{border-radius:18px}#nbt button,#near .plus{border-radius:17px}#nbt button{box-shadow:var(--sh)}
+.seg3,.ptabs{border-radius:16px}.seg3 button,.ptabs button{border-radius:12px}.seg3 button[aria-pressed="true"],.ptabs button[aria-selected="true"]{box-shadow:0 0 0 1px rgba(40,28,16,.05),0 2px 6px rgba(40,28,16,.1)}
+.hero,.mec,.dpc{border-radius:24px}.tile,.gob,#czc button{border-radius:20px}.qa button{border-radius:18px}.rb{border-radius:15px}.ch{border-radius:9px;padding:5px 10px}.irow .go{border-radius:13px}#here{border-radius:10px}.wzr,.nr.hot{border-radius:18px}
+/* 아래 메뉴 */
+#tabs{border-radius:26px;box-shadow:0 0 0 1px rgba(40,28,16,.06),0 14px 34px rgba(40,28,16,.16)}#tabs button{border-radius:20px}#tabs button svg{width:25px;height:25px;stroke-width:1.75}#tabs button[aria-selected="true"] svg{stroke:var(--acc);stroke-width:2}
+html[data-dk] #tabs button[aria-selected="true"] svg{stroke:#C93E00}
+/* 지도 핀 */
+.pin{box-shadow:0 0 0 1px rgba(40,28,16,.07),0 3px 9px rgba(40,28,16,.2)}.pin.p{border-radius:11px}.pin.p.sel{border-radius:14px}.cl{box-shadow:0 0 0 1px rgba(40,28,16,.07),0 4px 14px rgba(40,28,16,.14)}
+/* 드랍인 정보: 입장권처럼 */
+.dpc>b{letter-spacing:-.05em}.dpc>b+*{position:relative;border-top:2px dashed rgba(18,18,18,.28);padding-top:18px;margin-top:18px}.dpc>b+*::before,.dpc>b+*::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}.dpc>b+*::before{left:-34px}.dpc>b+*::after{right:-34px}
+.dpc.no>b+*{border-top:0;padding-top:0;margin-top:4px}.dpc.no>b+*::before,.dpc.no>b+*::after{content:none}
+/* 글씨와 줄 */
+.scr h1,.czb h1{letter-spacing:-.04em}.pb2 h1{letter-spacing:-.04em}.h2{margin-top:36px;letter-spacing:-.03em}.h2 span,.irow small{font-size:13px}.small,.eah small,.eat small{font-size:13.5px}.qa button{font-size:13px;font-weight:600}.tile b{letter-spacing:-.04em;white-space:nowrap}.tile b i{letter-spacing:-.02em}.tiles:not(.n2) .tile{padding:16px 14px}
+@media(max-width:359px){.qa button{font-size:11px}}
+/* 지역별 막대 */
+.bar{height:42px}.bar .tr{height:7px}.bar .nm{font-weight:600}
+/* 점검하며 고친 것: 입력칸이 칸처럼 보이게, 누르는 자리 44px, 외톨이 글자 줄이기 */
+.mef .bdi.fr{border-radius:14px;background:var(--fill);padding:13px 14px}.mef .bdi.fr:focus{box-shadow:0 0 0 2px var(--star)}.mef .fld,.fld{font-size:13px}
+.seg3 button,.ptabs button{position:relative}.seg3 button::after,.ptabs button::after{content:"";position:absolute;inset:-4px 0}.tags button{min-height:44px}
+.dpc p a{padding:12px 0;margin:-8px 0}
+.small,.dpc p,.gos small,.dpr{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.bjs .no{color:#FFE2B8}.bjs.nx .no{color:#121212}
+html:not([data-dk]) .lgx~*{--fill:rgba(246,244,241,.72)}
+html[data-dk]{--mut:#A8A39C;--line:#2C2A27;--fill:#242220;--fill2:#1B1A18;--seg:#242220;--segon:#47433E;--grns:#383430;--sh:0 0 0 1px #363330,0 8px 28px rgba(0,0,0,.5);--sh2:0 0 0 1px #363330,0 2px 10px rgba(0,0,0,.4)}
+html[data-dk] #tabs{box-shadow:0 0 0 1px #3B3834,0 14px 34px rgba(0,0,0,.6)}html[data-dk] .pin:not(.v):not(.p){box-shadow:0 0 0 1px #4A4641,0 3px 9px rgba(0,0,0,.4)}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -574,7 +605,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="106";
+var hayC={},APPV="107";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -640,8 +671,8 @@ function muniState(){
 }
 /* 이웃한 시·군·구가 구분되도록 아주 옅은 바탕을 번갈아 칠함 */
 /* 지도 색: 밝을 때 / 어두울 때 */
-var MC,TINT,MCS=[{bg:"#FFFFFF",tint:["#FFFFFF","#F4F6F7","#FAFAF7","#EFF2F4","#F7F5F2"],v:"#FFF2EB",dl:"#B4BBC2",gu:"#CBD1D5",si:"#8E989F",prov:"#2A3036",dash:"#A9B2BA",halo:"255,255,255",n:["42,48,54","70,78,85","58,68,78","84,94,104","122,130,137","95,104,111"],rail:"#B4BAC4",road:"#C9CED6",case:"#fff",main:"#CBC6BA"},
-  {bg:"#0E0F11",tint:["#1B1D20","#202327","#1E1F22","#23272B","#212024"],v:"#33241D",dl:"#43494F",gu:"#3A4046",si:"#5E676F",prov:"#A9B1B8",dash:"#59626A",halo:"16,17,19",n:["232,236,240","214,219,224","205,211,217","176,184,191","146,154,161","168,176,183"],rail:"#5B626B",road:"#3E444C",case:"#141517",main:"#6A655A"}];
+var MC,TINT,MCS=[{bg:"#FFFFFF",tint:["#FBFAF8","#F3F0EB","#F8F6F2","#EFEBE5","#F6F2EC"],v:"#FFF2EB",dl:"#B4BBC2",gu:"#DAD6CF",si:"#B3ADA4",prov:"#7D766C",dash:"#A9B2BA",halo:"255,255,255",n:["42,48,54","70,78,85","58,68,78","84,94,104","122,130,137","95,104,111"],rail:"#B4BAC4",road:"#C9CED6",case:"#fff",main:"#CBC6BA"},
+  {bg:"#0E0F11",tint:["#1B1D20","#202327","#1E1F22","#23272B","#212024"],v:"#33241D",dl:"#43494F",gu:"#34383C",si:"#50565B",prov:"#7B8288",dash:"#59626A",halo:"16,17,19",n:["232,236,240","214,219,224","205,211,217","176,184,191","146,154,161","168,176,183"],rail:"#5B626B",road:"#3E444C",case:"#141517",main:"#6A655A"}];
 function isDk(){return document.documentElement.hasAttribute("data-dk");}
 function mapTone(){MC=MCS[isDk()?1:0];TINT=MC.tint;STREET.dark(isDk());}
 mapTone();
@@ -1725,7 +1756,7 @@ function bdCdraw(){
 /* 글쓰기: 닫아도 쓰던 글은 남음 */
 function bdWrite(id,o){
   var D=!o&&ld("cfdi3:draft",null)||{},w=BD.w=o?{e:o,b:o.b,t:o.t,m:o.m}:{b:id||D.b||"",t:D.t||"",m:D.m||""};
-  bdPanel("bw",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><input class="bdi fr" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi fr" id="bwm" rows="8" maxlength="2000" placeholder="무슨 이야기를 나눌까요?" aria-label="내용">\n'+esc(w.m)+'</textarea><div id="bwp"></div><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh">별명</div><input class="bdi" id="bwn"'+(ACCT.on?' hidden':'')+' type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div></div>');
+  bdPanel("bw",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><input class="bdi fr" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi fr" id="bwm" rows="8" maxlength="2000" placeholder="무슨 이야기를 나눌까요?" aria-label="내용">\n'+esc(w.m)+'</textarea><div id="bwp"></div><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh"'+(ACCT.on?' hidden':'')+'>별명</div><input class="bdi" id="bwn"'+(ACCT.on?' hidden':'')+' type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div></div>');
   bdWbox();bdWpic();bdProbe();
 }
 function bdWbox(){

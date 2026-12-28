@@ -504,20 +504,22 @@ html[data-dk]{--c-rev:#FF9A6B;--c-ask:#F2C45A;--c-tog:#FF9C92;--c-free:#7FD6BB;-
 @media(prefers-reduced-motion:reduce){#tbl,#tabs button svg{transition:none}#tabs button:active svg{scale:1;opacity:.6}#tabs .go svg>*{animation:none}}
 
 #tabs .dot::after{top:4px;left:calc(50% + 6px)}
-/* ---------- 찾기 첫 화면: 전국 숫자 지도와 검은 서랍 ---------- */
-#hdr{--dh:calc(var(--nav) + 18px);position:absolute;left:0;right:0;bottom:0;z-index:5;max-width:600px;margin:0 auto;padding:24px 24px calc(var(--dh) + 138px);border-radius:32px 32px 0 0;background:#1D1A17;color:#F7F1E8;visibility:hidden;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s .32s}
-#hdr h1{margin:0;font:400 31px/1.12 "Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.01em}
+/* ---------- 찾기 첫 화면: 전국 숫자 지도와 아래 판(검색 한 줄 + 박스 로고 줄) ---------- */
+body.hm{--dh:calc(var(--nav) + 120px);--sx:max(16px,calc(50% - 284px))}
+#hdr{position:absolute;left:0;right:0;bottom:0;z-index:5;max-width:600px;margin:0 auto;padding:84px 0 calc(var(--nav) + 4px);border-radius:28px 28px 0 0;background:var(--card);box-shadow:0 0 0 1px rgba(40,28,16,.05),0 -8px 30px rgba(40,28,16,.1);visibility:hidden;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s .32s}
+#hdr h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 html[data-dk] #hdr{box-shadow:0 0 0 1px #363330}
 body.hm #hdr{visibility:visible;transform:none;transition-delay:0s}
-body.hm{--dh:calc(var(--nav) + 18px)}
-body.hm .trow{position:fixed;left:20px;right:20px;bottom:calc(var(--dh) + 68px);max-width:560px;margin:0 auto;background:#F7F1E8;box-shadow:none;border-radius:18px;color:#121212;animation:hmin .32s cubic-bezier(.32,.72,0,1)}
+body.hm .trow{position:fixed;left:var(--sx);right:calc(var(--sx) + 64px);bottom:var(--dh);background:var(--fill);box-shadow:none;border-radius:18px;animation:hmin .32s cubic-bezier(.32,.72,0,1)}
 @keyframes hmin{from{transform:translateY(60px);opacity:0}}
-body.hm .search svg{stroke:#121212}body.hm .q{color:#121212}body.hm .q::placeholder{color:#69655F}body.hm #regb:not(.on){background:#E8DFD2;color:#121212}
-body.hm #fpan{position:fixed;left:20px;right:20px;bottom:calc(var(--dh) + 132px);max-width:560px;margin:0 auto;max-height:min(56vh,calc(100vh - var(--dh) - 160px))}
-#loc{display:flex;align-items:center;justify-content:center;gap:9px}#loc svg,#loc .l2{display:none}
-body.hm #near{z-index:6}
-body.hm #nbt{left:20px;right:88px;bottom:18px}body.hm #loc{flex:1;height:58px;border-radius:18px;background:var(--acc);color:#121212;box-shadow:none;font-size:17px;font-weight:800;white-space:nowrap}body.hm #loc .l1{display:none}body.hm #loc .l2{display:inline}body.hm #loc svg{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
-body.hm #near #nbt,body.hm #near .plus{bottom:var(--dh)}body.hm #near .plus{width:58px;height:58px;border-radius:18px;background:#3A342E;color:#F7F1E8;box-shadow:none}body.hm #pmn{bottom:calc(var(--dh) + 68px)}
+#regb .fi{display:none;width:24px;height:24px;stroke-width:1.9}body.hm #regb{width:48px;height:48px;padding:0;justify-content:center;background:none}body.hm #regb svg{display:none}body.hm #regb .fi{display:block;transform:none}body.hm #regt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.hm #fpan{position:fixed;left:var(--sx);right:var(--sx);bottom:calc(var(--dh) + 66px);max-height:min(56vh,calc(100vh - var(--dh) - 94px))}
+@media(max-width:350px){body.hm .q::placeholder{font-size:13px}body.hm #regb{width:42px}body.hm #hdl button{width:68px}}
+body.hm #near{z-index:6}body.hm #nbt{display:none}
+body.hm #near .plus{right:16px;bottom:var(--dh);width:56px;height:56px;border-radius:18px;background:var(--fill);color:var(--ink);box-shadow:none}body.hm #pmn{bottom:calc(var(--dh) + 66px)}
+#hdl{display:flex;gap:2px;height:102px;padding:0 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}#hdl::-webkit-scrollbar{display:none}
+#hdl button{flex:none;width:74px;padding:0;border:0;background:none;color:var(--ink);font-size:13px;line-height:17px;font-weight:700;text-align:center;touch-action:pan-x}#hdl b,#hdl small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:inherit}#hdl small{font-size:12px;line-height:16px;font-weight:500;color:var(--mut)}
+#hdl .mk{display:grid;margin:1px auto 5px;box-shadow:inset 0 0 0 1.500px rgba(120,105,90,.28)}#hdl .mk.lg.on{box-shadow:inset 0 0 0 2.500px var(--acc)}#hdl .mk.lg>.lgi{inset:14%;width:72%;height:72%}#hdl .mk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#hdl .hme{background:var(--acc);color:#121212;box-shadow:none}#hdl .hal{background:var(--fill);box-shadow:none}
 body.hm #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64px)}
 #ov.far .cl{z-index:2;background:none!important;box-shadow:none}#ov.far .cl::before{display:none}#ov.far .cl b{font-size:var(--f);font-weight:400;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo),0 0 4px var(--halo),0 0 5px var(--halo),0 0 6px var(--halo)}#ov.far .cl.big b{color:var(--star)}
 #ov.far .cl small{top:50%;margin-top:calc(var(--f)*.46 + 1px);font:700 11.5px/1 Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.02em;color:var(--mut2)}.cl small i{font-style:normal;color:var(--ink);font-weight:800}
@@ -525,16 +527,15 @@ body.hm #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64px)}
 .nr{min-height:72px;gap:14px}.nr em.dk{font:400 24px/1 "Black Han Sans",Pretendard,sans-serif;letter-spacing:-.01em}.nr em.dk i{font-style:normal;font-size:15px;margin-left:1px}.nr small u{text-decoration:none;font-weight:800;color:var(--acct)}#nti{font-size:26px}
 /* 서랍 안 검색 */
 #dsh,#dsl{display:none}
-body.hs #hdr{--ink:#F7F1E8;--mut:#BDB3A6;--mut2:#D8CFC2;--line:rgba(247,241,232,.14);--acct:#FF9A6B;--grn:#F7F1E8;--wish:#FF9F70;--card:#1D1A17;top:calc(env(safe-area-inset-top,0px) + 62px + var(--vt,0px));padding:16px 20px calc(var(--dh) + 134px);display:flex;flex-direction:column;animation:hsup .3s cubic-bezier(.32,.72,0,1)}
+body.hs #hdr{top:calc(env(safe-area-inset-top,0px) + 62px + var(--vt,0px));padding:16px 0 calc(var(--nav) + 4px);display:flex;flex-direction:column;animation:hsup .3s cubic-bezier(.32,.72,0,1)}
 @keyframes hsup{from{clip-path:inset(45% 0 0 0 round 32px 32px 0 0)}to{clip-path:inset(0 round 32px 32px 0 0)}}
-body.hs #hdr h1,body.hs #regb{display:none}
-body.hs #dsh{display:flex;align-items:center;justify-content:space-between;flex:none;margin:0 0 4px 4px}#dst{margin:0;font:400 26px/1.2 "Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.01em}#dsx{width:44px;height:44px;border:0;border-radius:15px;background:#3A342E;color:#F7F1E8;font-size:16px}
-body.hs #dsl{display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 8px;color:#F7F1E8}#dsl .nr{color:inherit}#dsl .nr:last-child{border-bottom:0}
-.dsp{margin:10px 0;font-size:15px;color:#BDB3A6}.dsw{display:flex;flex-wrap:wrap;gap:8px}.dsw button{height:46px;padding:0 18px;border:0;border-radius:15px;background:#3A342E;color:#F7F1E8;font-size:15px;font-weight:700}
-body.hs .trow{animation:none;box-shadow:0 0 0 2px var(--acc)}body.hs .q::-webkit-search-cancel-button{display:none}body.hs .trow{padding-right:16px}
-body.hs.hk #tabs,body.hs.hk #nbt,body.hs.hk #near .plus{display:none}
-body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 76px)}body.hs.hk .trow{bottom:calc(var(--kb,0px) + 10px)}
-@media(max-height:640px){body:not(.hs) #hdr{padding-top:18px;padding-bottom:calc(var(--dh) + 134px)}#hdr h1{font-size:23px}#hdr h1 br{display:none}}
+body.hs #regb,body.hs.hk #hdl,body.hs.hk #near .plus{display:none}body.hs #hdl{order:3;flex:none;margin-top:84px}body.hs #dsh{margin:0 20px 4px 24px!important}body.hs #dsl{margin:0 16px!important}
+body.hs #dsh{display:flex;align-items:center;justify-content:space-between;flex:none;margin:0 0 4px 4px}#dst{margin:0;font:400 26px/1.2 "Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.01em}#dsx{width:44px;height:44px;border:0;border-radius:15px;background:var(--fill);color:var(--ink);font-size:16px}
+body.hs #dsl{display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 8px}#dsl .nr{color:inherit}#dsl .nr:last-child{border-bottom:0}
+.dsp{margin:10px 0;font-size:15px;color:var(--mut)}.dsw{display:flex;flex-wrap:wrap;gap:8px}.dsw button{height:46px;padding:0 18px;border:0;border-radius:15px;background:var(--fill);color:var(--ink);font-size:15px;font-weight:700}
+body.hs.hk .trow{right:var(--sx)}body.hs .trow{animation:none;box-shadow:0 0 0 2px var(--acc)}body.hs .q::-webkit-search-cancel-button{display:none}body.hs .trow{padding-right:16px}
+body.hs.hk #tabs{display:none}
+body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{bottom:calc(var(--kb,0px) + 10px)}
 @media(prefers-reduced-motion:reduce){#hdr{transition:none;animation:none!important}body.hm .trow{animation:none}}
 /* 캘린더 월: 큰 종이 칸, 도장, 하루 스케치북, 도장 서랍 */
 #czs{margin:0;width:112px}.mon .czb{padding-bottom:0;padding-left:0;padding-right:0}.mon .czh{margin:0 16px 8px}.mon .czh h1{line-height:1.05}.mon .czh p{font-size:14px;margin-top:3px}.mon #czw{height:24px;font-size:13px;padding:0 10px;gap:0}.mon .czg{display:none}.mon .czar{gap:0}.mon .czar button{width:36px;background:none}.mon .czh .now{padding:0 12px}.czh{gap:4px}
@@ -601,13 +602,13 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 76px)}body.hs.hk .trow{botto
     </div>
     <div id="v-list" role="region" aria-label="박스 목록"><div id="lscr"><div class="lin"><p class="sub" id="lsub"></p><div id="lad"></div><div id="lbody"></div></div></div></div>
     <div class="topbar">
-      <div class="trow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스 이름이나 동네" autocomplete="off" enterkeyhint="search" aria-label="검색"></label><button id="regb" aria-expanded="false" aria-controls="fpan"><span id="regt">필터</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="trow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스 이름이나 동네" autocomplete="off" enterkeyhint="search" aria-label="검색"></label><button id="regb" aria-expanded="false" aria-controls="fpan"><span id="regt">필터</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17.500 8H20M4 16h2.500M11 16h9"/><circle cx="15.200" cy="8" r="2.200"/><circle cx="8.800" cy="16" r="2.200"/></svg></button></div>
       <div id="mode" role="group" aria-label="무엇을 찾을까요"><button data-m="box" aria-pressed="true">박스</button><button data-m="food" aria-pressed="false">맛집</button><button data-near="d" aria-pressed="false">드랍인 정보 있는 곳</button></div>
       <div id="fpan" hidden><b>보기</b><div class="pills" id="seg" role="group" aria-label="보기"><button data-f="all" data-g="box" aria-pressed="true">전체</button><button data-f="d" data-g="box" aria-pressed="false">드랍인 정보</button><button data-f="v" data-g="box" aria-pressed="false">다녀옴</button><button data-f="w" data-g="box" aria-pressed="false">가고싶어요</button><button data-f="n" data-g="box" aria-pressed="false">아직</button><button data-f="p" data-g="food" aria-pressed="false">내 장소</button></div><b>지역</b>
       <div class="regs" id="chips" role="group" aria-label="지역 고르기"></div></div>
     </div>
-    <div id="hdr"><h1>오늘은 어디서 <br>운동할까요?</h1><div id="dsh"><h2 id="dst" role="status"></h2><button id="dsx" aria-label="검색 닫기">✕</button></div><div id="dsl"></div></div>
-    <section id="near" aria-label="가까운 곳"><div id="pmn" role="menu" aria-label="기록·올리기" hidden></div><button class="plus" data-add="open" aria-label="기록·올리기" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="nbt"><button id="zf">전국 지도</button><button id="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.500l7.500 3L13.500 21z"/></svg><span class="l1">내 위치</span><span class="l2">내 주변 박스 찾기</span></button></div><div id="nhd"><button id="ngr" aria-label="목록 펼치기"><i></i></button><div><h2 id="nti"></h2><span id="nac"></span></div></div><div id="nls"></div></section>
+    <div id="hdr"><h1>박스 찾기</h1><div id="hdl" role="group" aria-label="박스 바로 가기"></div><div id="dsh"><h2 id="dst" role="status"></h2><button id="dsx" aria-label="검색 닫기">✕</button></div><div id="dsl"></div></div>
+    <section id="near" aria-label="가까운 곳"><div id="pmn" role="menu" aria-label="기록·올리기" hidden></div><button class="plus" data-add="open" aria-label="기록·올리기" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="nbt"><button id="zf">전국 지도</button><button id="loc">내 위치</button></div><div id="nhd"><button id="ngr" aria-label="목록 펼치기"><i></i></button><div><h2 id="nti"></h2><span id="nac"></span></div></div><div id="nls"></div></section>
     <button id="lvb" aria-pressed="false"></button>
   </section>
 
@@ -703,7 +704,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="122";
+var hayC={},APPV="123";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -3479,10 +3480,19 @@ function regText(){
 }
 /* 내 근처 목록은 내 위치를 눌렀을 때만. 검색·지역·맛집·다녀옴처럼 직접 고른 목록은 그대로 나옴 */
 function nearOn(){return LOC||MD==="food"||activeSd!==null||!DS&&!!qs.trim()||flt!=="all"&&flt!=="d";}
-/* 첫 화면: 전국 지도와 아래 검은 서랍. 확대하거나 찾거나 목록이 나오면 서랍은 내려가고 검색칸이 위로 감 */
+/* 첫 화면: 전국 지도와 아래 판. 확대하거나 찾거나 목록이 나오면 서랍은 내려가고 검색칸이 위로 감 */
 var HMH=480,QF=false;
 function homeOn(){return tab==="map"&&(DS||vh>=HMH&&!QF&&z<zmin*1.5)&&!nearOn()&&!PK&&!addMode&&!sheet.classList.contains("show");}
-function homeSync(){var c=document.body.classList,h=homeOn();if(c.contains("hm")!==h){c.toggle("hm",h);$i("hdr").inert=!h;}if(DS&&!h)dsOff();}
+function homeSync(){var c=document.body.classList,h=homeOn();if(c.contains("hm")!==h){c.toggle("hm",h);$i("hdr").inert=!h;}if(h)hdlDraw();if(DS&&!h)dsOff();}
+/* 로고 줄: 맨 앞은 내 주변, 그다음은 가까운 차례(위치를 모르면 지역 차례), 맨 끝은 전체 목록 */
+var HDK="",HDB=false,HDR={"서울":0,"인천":1,"경기":2};
+function hdlDraw(){
+  var w=meIn(),B=w&&{la:ME.la,lo:ME.lo},L=boxes.filter(function(b){return flt!=="d"||drop(b);}).map(function(b,i){var k=HDR[b.sd];return [B?kmOf(b,B):(k===undefined?9:k)*1e4+i,b];}).sort(function(x,y){return x[0]-y[0];}),h;
+  h='<button data-near="loc" aria-label="내 주변 박스 찾기"><span class="mk hme" style="width:62px;height:62px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.500l7.500 3L13.500 21z"/></svg></span><b>내 주변</b><small>가까운 순</small></button>'+
+   L.slice(0,20).map(function(x){var b=x[1],n=b.n.replace(/^crossfit\s+/i,"").replace(/크로스핏/," ").trim()||b.n;return '<button data-act="place" data-id="'+b.id+'" aria-label="'+esc(b.n)+(st(b.id)==="v"?", 다녀옴":"")+'">'+mono(b,62)+'<b>'+esc(n)+'</b><small>'+esc(B?kmT(x[0]):(b.d||b.sd).split(" ").pop())+'</small></button>';}).join("")+
+   '<button data-near="list" aria-label="전체 목록 보기"><span class="mk hal" style="width:62px;height:62px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg></span><b>전체</b><small>'+L.length+'곳</small></button>';
+  if(h!==HDK){HDK=h;$i("hdl").innerHTML=h;if(HDB!==!!B)$i("hdl").scrollLeft=0;HDB=!!B;}
+}
 /* 서랍 안에서 검색: 검색칸은 누른 자리에 두고 서랍이 위로 커지며 결과가 나옴. 글자판이 올라오면 그 바로 위에 붙음 */
 var DS=false,DSM=false,DSW=["강남","마곡","인천","김포"];
 function dsOpen(){if(DS)return;DS=true;openRegs(false);document.body.classList.add("hs");dsDraw();dsKb();navq();}
@@ -3568,7 +3578,7 @@ function flyMe(){
 document.getElementById("loc").onclick=function(){if(DS)dsEnd();getMe(flyMe);};
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-near]");if(!t)return;var k=t.getAttribute("data-near"),o;
-  if(k==="loc")getMe(flyMe);
+  if(k==="loc"){if(DS)dsEnd();getMe(flyMe);}
   else if(k==="d"){document.querySelector('#seg [data-f="'+(flt==="d"?"all":"d")+'"]').click();if(NP==="min")setNP("mid");}
   else if(k==="list"){qi.blur();setTab("list");}
   /* 검색 결과를 누르면 지도가 그곳으로 가고 카드가 뜸. 카드를 닫아도 지도가 보이게 목록은 접어 둠 */

@@ -14,14 +14,14 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="fb.js"></script>
 <script src="acct.js"></script>
-<script>/* 회원만 쓰게 켜져 있는데 로그인하지 않았으면 로그인 화면으로. 공유된 글 주소는 로그인 뒤에 열림 */
-if(ACCT.gated()){(function(){var m=/[?&]post=([A-Za-z0-9]+)/.exec(location.search);try{if(sessionStorage.getItem("app:intro"))sessionStorage.setItem("app:lg","1");sessionStorage.removeItem("app:intro");}catch(_){}location.replace("login.html"+(m?"?post="+m[1]:""));})();}
+<script>/* 회원만 쓰게 켜져 있는데 로그인하지 않았으면 로그인 화면으로. 공유된 글·박스 주소는 로그인 뒤에 열림 */
+if(ACCT.gated()){(function(){var m=/[?&]((?:post|box)=[A-Za-z0-9]+)/.exec(location.search);try{if(sessionStorage.getItem("app:intro"))sessionStorage.setItem("app:lg","1");sessionStorage.removeItem("app:intro");}catch(_){}location.replace("login.html"+(m?"?"+m[1]:""));})();}
 </script>
-<script>/* 시작 화면(index.html)을 거치지 않고 열렸으면 그리로 보냄. 글 주소(?post=)나 새 버전으로 바뀌며 다시 열릴 때는 바로 지도 */
+<script>/* 시작 화면(index.html)을 거치지 않고 열렸으면 그리로 보냄. 글·박스 주소(?post=, ?box=)나 새 버전으로 바뀌며 다시 열릴 때는 바로 지도 */
 var INTRO="skip";
 (function(){
   if(ACCT.gated())return;
-  if(/[?&]post=/.test(location.search))return;
+  if(/[?&](post|box)=/.test(location.search))return;
   try{
     var s=sessionStorage;if(s.getItem("app:nointro")){s.removeItem("app:nointro");s.removeItem("app:intro");return;}
     INTRO="open";if(s.getItem("app:intro")){s.removeItem("app:intro");return;}
@@ -494,6 +494,10 @@ html[data-dk]{--c-rev:#FF9A6B;--c-ask:#F2C45A;--c-tog:#FF9C92;--c-free:#7FD6BB;-
 /* 큰 제목과 숫자는 블랙한산스. 쉼표와 없는 글자는 Pretendard로 보임 */
 .scr h1,.czb h1,.bjt h1,.bjt>b,.pb2 h1,#nti,#bjz h2,.bjf .bk b,.h2,.hero>b,.dpc>b,.tile b,.mec b,.eah b,.cl,.bdg h2,.bdg em,.bdg strong{font-family:"Black Han Sans",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em}
 .dpc.no>b,.tile b i,.dpc>b i,.h2 small,.h2 button,.h2 a,.bdg h2 small,.bdg strong small{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif}
+/* 아래 메뉴: 그림 아래에 이름을 늘 보임 */
+#tabs button,#tabs button[aria-selected="true"]{flex:1 1 0;flex-direction:column;gap:3px;padding:0;font-size:11.5px;line-height:14px;letter-spacing:-.03em;border-radius:20px}
+#tabs button svg{width:23px;height:23px}#tabs button[aria-selected="false"] span{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-weight:600}
+#tabs .dot::after{top:4px;left:calc(50% + 6px)}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -628,7 +632,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="112";
+var hayC={},APPV="113";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -926,8 +930,8 @@ var LOGO={b235:"logos/b235.webp",b475:"logos/b235.webp"};   /* CrossFit Shut Up 
 /* 상세 배경은 logos/이름-l.webp, 지도 핀은 -p, 캘린더 칸은 -c(빈 둘레 없이 자름) */
 function logoI(id,k){return LOGO[id]?'<img class="lgi" src="'+(k?LOGO[id].replace(".webp",k+".webp"):LOGO[id])+'" alt="" draggable="false">':"";}
 function mono(b,sz){if(LOGO[b.id])return '<span class="mk lg'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+logoI(b.id)+'</span>';var m=pmark(b.n);return '<span class="mk'+(st(b.id)==="v"?' on':'')+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.4)+'px">'+m+'</span>';}
-function openSheet(html,keep){var y=sheet.scrollTop;sheet.innerHTML='<div class="grip"></div>'+html;sheet.classList.add("show");document.body.classList.add("sheeton");sheet.scrollTop=keep?y:0;}
-function closeSheet(){sheet.classList.remove("show");document.body.classList.remove("sheeton");sel=null;DRAFT=null;if(PK)endPick();PST=false;paint();renderNear();}
+function openSheet(html,keep){var y=sheet.scrollTop;sheet.innerHTML='<div class="grip"></div>'+html;sheet.classList.add("show");document.body.classList.add("sheeton");navq();sheet.scrollTop=keep?y:0;}
+function closeSheet(){navq();sheet.classList.remove("show");document.body.classList.remove("sheeton");sel=null;DRAFT=null;if(PK)endPick();PST=false;paint();renderNear();}
 function boxById(id){return all().filter(function(b){return b.id===id;})[0];}
 function today(){var d=new Date(),p=function(n){return(n<10?"0":"")+n;};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
 function ic(path){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';}
@@ -1129,10 +1133,10 @@ var ptab="pi";   /* 박스 상세에서 보고 있는 칸: pi 정보, pm 내 기
 function openPlace(b,keep){
   if(!keep){ptab="pi";feelOn=false;feelTxt="";goAuto();}
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
-  pbox=b.id;pl.setAttribute("aria-label","박스 상세");document.getElementById("pbody").innerHTML=placeHtml(b);document.getElementById("pbar").innerHTML=placeBar(b);
+  if(!keep){NVP=navSnap("b:"+b.id);if(NVP.length&&NVP[NVP.length-1].dw)NVP[NVP.length-1].nx=b.id;BD.p=null;}
+  pbox=b.id;navq();pl.setAttribute("aria-label","박스 상세");document.getElementById("pbody").innerHTML=placeHtml(b);document.getElementById("pbar").innerHTML=placeBar(b);
   pl.classList.add("on");document.getElementById("pbar").classList.add("on");document.body.classList.add("placeon");
   growWod(document.querySelector("#pm:not([hidden]) .wod"));pl.scrollTop=keep?y:0;
-  if(!was&&!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(e){}}
 }
 function toPm(){var e=document.querySelector(".ptabs");if(e)e.scrollIntoView({block:"start"});}
 /* 와드 칸은 적은 만큼 저절로 길어짐 */
@@ -1145,18 +1149,68 @@ function hidePlace(){
   if(MM)memoEnd();if(RP){RP.w=0;rpEnd();}
   if(pbox==="evs"){var em=document.getElementById("memo");em.hidden=true;em.textContent="";}
   if(ED)edEnd();
-  var bq=BD.p||pbox==="bw";BD.p=null;
+  BD.p=null;
   var pe=document.getElementById("place");if(pbox&&!noOut){pe.classList.add("out");clearTimeout(outT);outT=setTimeout(function(){pe.classList.remove("out");},240);}
-  pbox=null;pe.classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");if(bq&&tab==="bd"){bdDraw();if(Date.now()-BD.at>60000&&document.getElementById("v-bd").scrollTop<40)bdLoad();}
+  pbox=null;NVP=[];navq();pe.classList.remove("on");document.getElementById("pbar").classList.remove("on");document.body.classList.remove("placeon");if(tab==="bd"&&!NVR){bdDraw();if(Date.now()-BD.at>60000&&document.getElementById("v-bd").scrollTop<40)bdLoad();}
 }
-function closePlace(){var was=pbox;hidePlace();if(was&&history.state&&history.state.p){try{history.back();}catch(e){}}}
-window.addEventListener("popstate",function(e){var b0;noOut=!!e.hasUAVisualTransition;setTimeout(function(){noOut=false;},0);if(RP&&!RP.w){rpEnd();try{history.pushState({p:1},"");}catch(e){}return;}if(bjzOn()){document.getElementById("bjz").hidden=true;return;}if(BJ.ret&&tab==="rec"){BJ.ret=0;if(pbox)hidePlace();bjOpen(true);if(DW.back){b0=DW.back;DW.back=null;if(st(b0.id)!=="v")dwOpen(b0);}return;}if(pbox)hidePlace();});
+function closePlace(){navPop();}
+/* ---------- 뒤로 가기 ----------
+   겹쳐 있는 화면 수(navD)만큼 브라우저 기록을 쌓아 두고, 뒤로 가면 맨 위 하나만 닫음(navOne).
+   차례: 메뉴·필터 → 창 → 화면(먼저 보던 화면으로) → 검색·미리보기 → 목록·다른 탭 → 찾기 → 나가기 */
+var NVP=[],NVR=false,NVG=0,NVT=0;   /* 아래 깔린 화면, 되돌아가는 중, 기록을 되감는 중 */
+function $i(k){return document.getElementById(k);}
+function navKey(){return pbox==="bd"?(BD.p?"bd:"+BD.p.d:""):pbox==="bj"?"bj":pbox&&(boxById(pbox)||myById(pbox))&&!ED?"b:"+pbox:"";}
+/* 새 화면(key)을 열기 전에 부름: 지금 화면을 돌아올 곳으로 담은 목록 */
+function navSnap(key){
+  if(NVR)return NVP;if(!pbox)return [];
+  var k=navKey(),l=NVP.slice(),i;if(k===key)return l;
+  if(k)l.push({k:k,o:pbox==="bd"?BD.p:null,t:ptab,dw:pbox==="bj"&&dwLive(),y:$i("place").scrollTop});
+  for(i=0;i<l.length;i++)if(l[i].k===key)return l.slice(0,i);   /* 이미 지나온 화면이면 거기로 되돌아간 셈 */
+  return l;
+}
+/* 맨 위 화면을 닫고, 아래 깔린 화면이 있으면 다시 보여줌 */
+function navPop(){
+  var l=NVP.slice(),x=l.pop(),b,no=noOut;if(!x){hidePlace();return;}
+  noOut=true;hidePlace();noOut=no;NVP=l;NVR=true;
+  try{
+    if(x.k==="bj"){BJ.y=x.y;bjOpen(true);if(x.dw&&x.nx&&st(x.nx)!=="v"&&(b=boxById(x.nx)))dwOpen(b);}
+    else if(x.o)bdOpen(x.o);
+    else if((b=boxById(x.k.slice(2)))){openPlace(b);if(x.t!=="pi"){ptab=x.t;openPlace(b,true);}}
+    else if((b=myById(x.k.slice(2))))openMy(b);
+  }finally{NVR=false;}
+  if(x.k!=="bj")$i("place").scrollTop=x.y;navq();
+}
+function navTops(){return [
+  [!$i("bdmn").hidden,bdmOff],[!$i("pmn").hidden,pmOff],[!$i("fpan").hidden,function(){openRegs(false);}],
+  [bjzOn(),function(){$i("bjz").hidden=true;}],[!!RP&&!RP.w,rpEnd],[!!pbox,navPop],
+  [tab==="bd"&&BD.so,function(){bdFindOn(false);}],[sheet.classList.contains("show"),closeSheet],
+  [tab==="map"&&NP==="max",function(){setNP("mid");}],[tab!=="map",function(){setTab("map");}]].filter(function(x){return x[0];});}
+function navD(){return navTops().length+(pbox?NVP.length:0);}
+function navOne(){var x=navTops()[0];if(x)x[1]();navq();}
+function navN(){return history.state&&history.state.n||0;}
+/* 화면이 바뀐 뒤 기록 수를 맞춤. 여러 번 불러도 한 번만 */
+function navq(){clearTimeout(NVT);NVT=setTimeout(navFit,0);}
+function navFit(){
+  if(NVG)return;var d=navD(),n=navN();
+  try{
+    if(d>n)while(n<d)history.pushState({n:++n},"");
+    else if(d<n){NVG=setTimeout(function(){NVG=0;navq();},900);history.go(d-n);}
+  }catch(_){}
+}
+window.addEventListener("popstate",function(e){
+  if(NVG){clearTimeout(NVG);NVG=0;navq();return;}
+  noOut=!!e.hasUAVisualTransition;setTimeout(function(){noOut=false;},0);
+  for(var i=0,n=navN();i<12&&navD()>n;i++)navOne();
+  navq();
+});
+["click","pointerup","keyup","submit"].forEach(function(k){window.addEventListener(k,navq,true);});
 
 /* 탭 */
+var TBY={};   /* 탭마다 보던 자리 */
 var LVI=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg>'];
 document.getElementById("lvb").innerHTML=LVI[0]+"목록 보기";
 function setTab(t){
-  var was=tab;tab=t;BJ.ret=0;
+  var was=tab,tv=was!==t&&$i("v-"+was);if(tv)TBY[was]=tv.scrollTop;tab=t;navq();
   var lon=t==="list",lb=document.getElementById("lvb"),top=lon?"map":t;   /* 목록은 지도 탭 안의 다른 보기 */
   ["map","cal","bd","rec","set"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("on",k===top);});
   document.getElementById("v-list").classList.toggle("on",lon);vp.inert=lon;lb.setAttribute("aria-pressed",String(lon));lb.innerHTML=lon?LVI[1]+"지도로 보기":LVI[0]+"목록 보기";
@@ -1165,9 +1219,10 @@ function setTab(t){
   if(pbox)hidePlace();
   if(t==="list")renderList();else if(t==="cal")renderCal();else if(t==="rec"){renderRec();heroPlay();}else if(t==="set")renderSet();else if(t==="bd")bdShow();
   else{measure();renderNear();}
+  if(was!==t&&TBY[t]&&(t==="rec"||t==="set"||t==="bd"))$i("v-"+t).scrollTop=TBY[t];
 }
 /* ---------- 뱃지 상자: 다녀온 박스마다 뱃지 하나. 로고가 있으면 로고, 없으면 지역마다 모양이, 박스마다 색이 다른 뱃지 ---------- */
-var BJ={m:"n",ret:0,l:[],y:0},BJR=["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"],
+var BJ={m:"n",l:[],y:0},BJR=["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"],
   BJC=[["#FF7A3D","#121212"],["#1F4E8C","#fff"],["#1E7F5C","#fff"],["#F2B705","#121212"],["#7A3E9D","#fff"],["#C7362F","#fff"],["#2A8FA3","#fff"],["#33383D","#fff"]],
   BJS=["M50 4A46 46 0 1 1 49.9 4Z","M50 3L91 26V74L50 97L9 74V26Z","M50 4L88 16V50C88 74 70 89 50 97C30 89 12 74 12 50V16Z","M50 2L61 13L76 9L80 24L95 29L90 44L99 56L87 66L87 82L71 83L62 96L50 88L38 96L29 83L13 82L13 66L1 56L10 44L5 29L20 24L24 9L39 13Z","M50 2L98 50L50 98L2 50Z","M31 5H69L95 31V69L69 95H31L5 69V31Z"],
   BJL=[[0,"빈 상자"],[1,"드랍인 루키"],[4,"박스 여행자"],[8,"뱃지 헌터"],[16,"드랍인 원정대"],[32,"전국구 드랍퍼"],[64,"박스 레전드"]];
@@ -1247,10 +1302,10 @@ function bjFly(){
 }
 /* 뱃지 상자 위에 뜨는 창 하나를 크게 보기, 고르는 창, 랜덤 뽑기가 함께 씀 */
 function bjzShow(c,label,h){
-  var z=document.getElementById("bjz"),on=!z.hidden;z.className=c;z.style.backgroundColor="";z.setAttribute("aria-label",label);z.innerHTML=h;z.hidden=false;
-  if(!on)try{history.pushState({p:1,z:1},"");}catch(_){}
+  var z=document.getElementById("bjz");z.className=c;z.style.backgroundColor="";z.setAttribute("aria-label",label);z.innerHTML=h;z.hidden=false;
+  navq();
 }
-function bjLeave(){var n=history.state&&history.state.z?2:1;document.getElementById("bjz").hidden=true;hidePlace();try{history.go(-n);}catch(_){}setTab("map");}
+function bjLeave(){$i("bjz").hidden=true;setTab("map");}
 function pkOpen(){
   bjzShow("pk","다음 박스 찾기",'<div class="pkb"><h2>다음 박스, 어떻게 찾을까요?</h2><div class="pkg"><button class="pkm" data-bj="map"><svg viewBox="0 0 170 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-60" width="300" height="128" fill="#CFE3C8"/><path d="M-60 104C10 84 50 118 110 96S200 70 240 84V128H-60Z" fill="#A9D3E6"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-60 52L70 62L240 26" stroke-width="13"/><path d="M52 -10L66 62L44 96M128 -10L122 50L150 92" stroke-width="7"/></g><ellipse cx="96" cy="86" rx="15" ry="5" fill="#121212" opacity=".2"/><path d="M96 86C78 62 71 54 71 41A25 25 0 0 1 121 41C121 54 114 62 96 86Z" fill="#FF4F00"/><circle cx="96" cy="41" r="10" fill="#fff"/><circle cx="26" cy="30" r="7" fill="#121212"/><circle cx="148" cy="66" r="7" fill="#121212"/></svg><b>지도에서 고르기</b><small>둘러보고 직접 골라요</small></button><button class="pkr" data-bj="dw"><svg viewBox="-60 -34 440 330" aria-hidden="true"><use href="#bxb"/><g transform="translate(176 72) rotate(-9)"><circle r="66" fill="#fff"/><text y="33" text-anchor="middle" font-size="92" font-weight="800" fill="#121212">?</text></g><use href="#bxf"/></svg><b>랜덤 뽑기</b><small>상자가 하나 골라줘요</small></button></div><button class="cx" data-bj="x">닫기</button></div>');
 }
@@ -1370,14 +1425,14 @@ function bjZoom(id){
 }
 function bjzOn(){var z=document.getElementById("bjz");return pbox==="bj"&&z&&!z.hidden;}
 document.addEventListener("click",function(ev){
-  var t=ev.target.closest&&ev.target.closest("[data-bj]"),k,b;if(!t){if(ev.target.id==="bjz")history.back();return;}
+  var t=ev.target.closest&&ev.target.closest("[data-bj]"),k,b;if(!t){if(ev.target.id==="bjz")navOne();return;}
   k=t.getAttribute("data-bj");
   if(k==="m"){BJ.m=t.getAttribute("data-v");[].forEach.call(t.parentNode.children,function(x){x.setAttribute("aria-pressed",String(x===t));});document.getElementById("bjl").innerHTML=bjBody(null);}
   else if(k==="z")bjZoom(t.getAttribute("data-id"));
   else if(k==="f")t.classList.toggle("tn");
-  else if(k==="x")history.back();
+  else if(k==="x")navOne();
   else if(k==="t")toast(t.getAttribute("data-v"));
-  else if(k==="b"){b=boxById(t.getAttribute("data-id"));if(b){BJ.y=document.getElementById("place").scrollTop;DW.back=dwLive()?b:null;openPlace(b);BJ.ret=1;}}   /* 박스 정보에서 뒤로 가면 뱃지 상자로 돌아옴 */
+  else if(k==="b"){b=boxById(t.getAttribute("data-id"));if(b){openPlace(b);}}   /* 박스 정보에서 뒤로 가면 뱃지 상자로 돌아옴 */
   else if(k==="go")pkOpen();
   else if(k==="map")bjLeave();
   else if(k==="dw"){if(moCan&&moIos&&!MO.ok&&ld("cfdi3:shake",0))moAsk(true);dwOpen();}
@@ -1525,10 +1580,9 @@ function spKeep(o){
 }
 /* 관리자: 이메일과 비밀번호로 들어감. 열쇠는 저장하지 않아 앱을 닫으면 다시 로그인 */
 function admOpen(){
-  if(pbox)hidePlace();var m=document.getElementById("memo");pbox="evs";m.hidden=false;
+  if(pbox)hidePlace();var m=document.getElementById("memo");pbox="evs";m.hidden=false;navq();
   if(ADM&&ADM.exp>Date.now())admLoad();
   else m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="맛집·주절주절 관리"><div class="mmh"><b>맛집·주절주절 관리</b><button data-act="pclose" aria-label="닫기">✕</button></div><form id="admf"><input id="ae" type="email" autocomplete="username" placeholder="관리자 이메일" aria-label="관리자 이메일"><input id="ap" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><div class="mmf"><button class="btn go" type="submit">들어가기</button></div></form></div>';
-  if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
 }
 document.addEventListener("submit",function(e){
   if(e.target.id!=="admf")return;e.preventDefault();var B=e.target.querySelector("button");B.disabled=true;
@@ -1668,7 +1722,7 @@ function bdMark(t,w){   /* 찾은 낱말에 표시. 글자는 조각마다 따�
   return h+esc(t.slice(i));
 }
 function bdSnip(o,w){var x=o.m.toLowerCase(),p=-1;w.forEach(function(k){var i=x.indexOf(k);if(o.t.toLowerCase().indexOf(k)<0&&i>=0&&(p<0||i<p))p=i;});if(p<0)return "";var a=Math.max(0,p-12);return '<p class="bsn">'+(a?"…":"")+bdMark(o.m.slice(a,a+90).replace(/\s+/g," "),w)+'</p>';}
-function bdFindOn(on){var e=document.getElementById("bdq");BD.so=on;document.getElementById("bdsb").hidden=!on;document.getElementById("bds").setAttribute("aria-expanded",String(on));if(on)e.focus();else{e.value="";BD.q="";BD.au=0;bdDraw();}}
+function bdFindOn(on){navq();var e=document.getElementById("bdq");BD.so=on;document.getElementById("bdsb").hidden=!on;document.getElementById("bds").setAttribute("aria-expanded",String(on));if(on)e.focus();else{e.value="";BD.q="";BD.au=0;bdDraw();}}
 var bdqT;
 document.addEventListener("input",function(e){if(e.target.id!=="bdq")return;clearTimeout(bdqT);bdqT=setTimeout(function(){BD.q=e.target.value.trim().slice(0,40);BD.au=0;bdDraw();document.getElementById("v-bd").scrollTop=0;},250);});
 document.addEventListener("keydown",function(e){if(e.target.id==="bdq"&&e.key==="Enter"&&!e.isComposing)e.target.blur();});
@@ -1772,15 +1826,14 @@ function bdBox(b){
   return '<div class="eats" id="bdbx" data-id="'+b.id+'"><div class="eah"><b>이 박스 이야기</b><small>주절주절에 올라온 글이에요</small></div>'+(l.length?l.map(function(o){return '<button class="eat" data-bd="open" data-d="'+o.d+'"><div><b>'+esc(o.t)+'</b><small>'+esc(o.nk)+' · '+bdT(o.at)+' · 댓글 '+o.n+'</small></div></button>';}).join(""):'<p class="ean">최근에 올라온 글이 없어요.</p>')+'<button class="btn" data-bd="write" data-id="'+b.id+'">이 박스 이야기 쓰기</button></div>';
 }
 /* 글 보기 */
-function bdPanel(k,h){
-  if(pbox&&pbox!=="bd"&&pbox!=="bw")hidePlace();closeSheet();
+function bdPanel(k,h,key){
+  var up=navSnap(key||k);if(pbox&&pbox!=="bd"&&pbox!=="bw")hidePlace();NVP=up;closeSheet();
   var pl=document.getElementById("place"),pb=document.getElementById("pbar");pbox=k;document.getElementById("pbody").innerHTML=h;pb.classList.remove("on");pb.textContent="";
   pl.classList.add("on");document.body.classList.add("placeon");pl.scrollTop=0;
-  if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
 }
 function bdOpen(o){
   BD.cm=[];BD.cok=false;
-  bdPanel("bd",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>게시물</b></div><div class="bdp"><div id="bdh"></div><div class="bdy"><div><label class="vh" for="bct">댓글</label><textarea class="bdi" id="bct" rows="1" maxlength="500" placeholder="댓글 쓰기"></textarea>'+(ld("cfdi3:nick","")?'':'<input class="bdi" id="bcn" type="text" maxlength="12" placeholder="별명 (안 적으면 익명)" aria-label="별명">')+'</div><button class="btn go" data-bd="csend">댓글</button></div><div id="bdcl"><p class="empty">불러오는 중…</p></div></div></div>');
+  bdPanel("bd",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>게시물</b></div><div class="bdp"><div id="bdh"></div><div class="bdy"><div><label class="vh" for="bct">댓글</label><textarea class="bdi" id="bct" rows="1" maxlength="500" placeholder="댓글 쓰기"></textarea>'+(ld("cfdi3:nick","")?'':'<input class="bdi" id="bcn" type="text" maxlength="12" placeholder="별명 (안 적으면 익명)" aria-label="별명">')+'</div><button class="btn go" data-bd="csend">댓글</button></div><div id="bdcl"><p class="empty">불러오는 중…</p></div></div></div>',"bd:"+o.d);
   BD.p=o;bdHead();
   function gone(){if(BD.p!==o)return;closePlace();BD.l=BD.l.filter(function(x){return x.d!==o.d;});sv("cfdi3:board",{l:BD.l.slice(0,60)});bdDraw();toast("지워졌거나 가려진 글이에요");}
   /* 추천과 댓글 수가 바뀌었을 수 있어 글을 다시 받음. 내 글과 관리자는 가려진 글도 봄 */
@@ -1809,7 +1862,6 @@ function bdWhy(o,c){
   var m=document.getElementById("bdmn"),y;m.innerHTML='<p>무엇이 문제인가요?</p>'+BDY.map(function(v){return '<button role="menuitem" data-bd="why" data-d="'+o.d+'" data-c="'+c+'" data-v="'+v+'">'+v+'</button>';}).join("");
   y=m.getBoundingClientRect();if(y.bottom>innerHeight-10)m.style.top=Math.max(10,innerHeight-10-y.height)+"px";
 }
-window.addEventListener("popstate",bdmOff);
 /* 글 주소를 보냄. 받은 사람이 누르면 그 글이 바로 열림 */
 function bdShare(o){
   var u=location.origin+location.pathname+"?post="+o.d;
@@ -1952,7 +2004,7 @@ document.addEventListener("click",function(ev){
   else if(k==="ban"&&bdAdm()){if(!confirm("이 사람이 주절주절에 글을 못 쓰게 막을까요? 지금 있는 글은 따로 지워야 해요."))return;bdBan(v).then(function(){toast("막았어요");},bad);}
 });
 function rpKind(k){RP.k=k;document.querySelectorAll('#memo [data-rp="k"]').forEach(function(x,i){x.setAttribute("aria-pressed",String(i===k));});document.getElementById("rpt").placeholder=RPK[k][1];}
-function rpEnd(){var w=RP&&RP.w,nw=RP&&RP.nw;RP=null;
+function rpEnd(){var w=RP&&RP.w,nw=RP&&RP.nw;RP=null;navq();
   if(nw){my.list=my.list.filter(function(x){return x.id!==nw;});saveMy();stats();paint();}   /* 올리지 않고 닫으면 눌러 본 가게는 남기지 않음 */
   var m=document.getElementById("memo");m.hidden=true;m.textContent="";if(w&&pbox==="wz")closePlace();}
 function rpSend(){
@@ -2451,7 +2503,7 @@ function pkPos(){return [(vw/2-tx)/z,(vh/2-pkOy()-ty)/z];}
 function pickZoom(){return TL.live()?TL.zFor(16.6):TL.oldMax*.7;}
 /* d: 미리 채울 내용 {n,c,a,u,id(옮기기)}, at: 지도 좌표, nz: 배율 */
 function startPick(d,at,nz,note){
-  if(tab!=="map")setTab("map");if(pbox)closePlace();
+  if(tab!=="map")setTab("map");if(pbox)hidePlace();
   openRegs(false);qi.blur();addMode=false;document.body.classList.remove("adding");ban.hidden=true;sel=null;DRAFT=null;
   PK={d:d||{},note:note||""};document.body.classList.add("picking");
   var a=document.getElementById("aim");a.hidden=false;a.style.top=(vh/2-pkOy())+"px";
@@ -2542,9 +2594,8 @@ function myPlaceHtml(p){
 function openMy(p,keep){
   if(!keep){feelOn=false;feelTxt="";goAuto();}
   var pl=document.getElementById("place"),y=pl.scrollTop,was=pl.classList.contains("on");
-  pbox=p.id;document.getElementById("pbody").innerHTML=myPlaceHtml(p);document.getElementById("pbar").classList.remove("on");
+  if(!keep){NVP=navSnap("b:"+p.id);BD.p=null;}pbox=p.id;navq();document.getElementById("pbody").innerHTML=myPlaceHtml(p);document.getElementById("pbar").classList.remove("on");
   pl.classList.add("on");document.body.classList.add("placeon");pl.scrollTop=keep?y:0;
-  if(!was&&!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(e){}}
 }
 function myChanged(p){if(sel===p.id&&sheet.classList.contains("show"))showMy(p,false);stats();paint();}
 function mySheet(l){openSheet('<div class="sh"><h2>내 장소 · '+l.length+'곳</h2><button class="x" data-act="close" aria-label="닫기">✕</button></div><div>'+l.map(function(b){return myRow(b.p);}).join("")+'</div>');}
@@ -2637,7 +2688,7 @@ document.addEventListener("click",function(e){
   else if(act==="take"){takeShare();}
   else if(!p){return;}
   else if(act==="open"){openMy(p);}
-  else if(act==="onmap"){if(tab!=="map")setTab("map");closePlace();showMy(p,true);}
+  else if(act==="onmap"){if(tab!=="map")setTab("map");hidePlace();showMy(p,true);}
   else if(act==="move"){startPick({id:p.id,n:p.n},[myPin(p).x,myPin(p).y2]);}
   else if(act==="st"){p.s=v;if(v==="v"&&!p.vs.length)p.vs.unshift({d:today(),t:"",p:""});saveMy();openMy(p,true);myChanged(p);}
   else if(act==="star"){p.r=p.r===+v?0:+v;saveMy();openMy(p,true);myChanged(p);}
@@ -2882,10 +2933,9 @@ function isPlan(e){return e.c==="plan"||e.c==="race";}
 function dayNote(d,k){var l=cal.list.filter(function(x){return x.d===d&&!x.t&&!x.b;}),q=function(p){return l.filter(function(x){return isPlan(x)===p;})[0];};return k===undefined?q(false)||q(true):q(!!k);}
 function openMemo(d){
   if(pbox)hidePlace();var e=dayNote(d,0),g=dayNote(d,1),x=calDays()[d],n=x?x.a.filter(function(o){return !(o.e&&(o.e===e||o.e===g))&&!(o.k==="b"&&!o.r.w);}).length:0,m=document.getElementById("memo");
-  MM={d:d,k:g&&!(e&&e.m)?1:0,t:[e?e.m:"",g?g.m:""],o:[e?e.m:"",g?g.m:""],h:g?g.h:"",oh:g?g.h:"",g:!!g,del:-1};pbox="memo";
+  MM={d:d,k:g&&!(e&&e.m)?1:0,t:[e?e.m:"",g?g.m:""],o:[e?e.m:"",g?g.m:""],h:g?g.h:"",oh:g?g.h:"",g:!!g,del:-1};pbox="memo";navq();
   m.innerHTML='<div class="mmb" role="dialog" aria-modal="true" aria-label="'+dText(d)+' 메모"><div class="mmh"><b>'+dText(d)+'</b><button data-act="pclose" aria-label="닫기">✕</button></div>'+'<div class="seg3 n2" role="group" aria-label="종류"><button data-cal="mk" data-v="0">메모</button><button data-cal="mk" data-v="1">일정</button></div><label class="mmi" id="mmi">시간 (선택)<input type="time" id="mmh"></label><textarea id="mmt" maxlength="3000" rows="4"></textarea>'+(n?'<button class="mmo" data-cal="other">이날의 다른 기록 '+n+'개 보기 ›</button>':'')+'<div class="mmf">'+'<button class="btn red" id="mmd" data-cal="mdel">지우기</button>'+'<button class="btn go" data-cal="msave">저장</button></div></div>';
   m.hidden=false;var t=document.getElementById("mmt");document.getElementById("mmh").value=MM.h;memoKind();t.focus({preventScroll:true});
-  if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
 }
 function memoTabs(){document.querySelectorAll('#memo [data-cal="mk"]').forEach(function(b){var k=+b.getAttribute("data-v");b.setAttribute("aria-pressed",String(k===MM.k));b.classList.toggle("has",!!(MM.t[k].trim()||k&&(MM.h||MM.g)));});}
 function memoKind(){
@@ -2953,10 +3003,9 @@ function drawEd(keep){
   var pl=document.getElementById("place"),y=pl.scrollTop;document.getElementById("pbody").innerHTML=edDay?dayHtml():edHtml();growWod(pl.querySelector(".wod"));pl.scrollTop=keep?y:0;
 }
 function openEnt(e,day){
-  if(pbox)hidePlace();ED=e;edDay=!!day;pbox=e.id;edQ="";drawEd();
+  var up=navSnap("e:"+e.id);if(pbox)hidePlace();NVP=up;ED=e;edDay=!!day;pbox=e.id;navq();edQ="";drawEd();
   document.getElementById("pbar").innerHTML='<div><button class="bt pri" data-save="1" data-act="pclose">저장</button></div>';
   document.getElementById("place").classList.add("on");document.getElementById("pbar").classList.add("on");document.body.classList.add("placeon");
-  if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}
 }
 /* 휴대폰·구글 캘린더로 보내기 */
 function evTime(e){
@@ -3044,8 +3093,10 @@ function refreshAfter(id){
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-act]");if(!t)return;
   var act=t.getAttribute("data-act"),id=t.getAttribute("data-id"),b=id?boxById(id):null;
-  if(act==="tab"){var t1=t.getAttribute("data-t"),again=t1==="map"&&tab==="map"&&!pbox;setTab(t1);if(t1==="set"||t1==="rec")document.getElementById("v-"+t1).scrollTop=0;
-    if(again){openRegs(false);closeSheet();qi.blur();if(qs){qs=qi.value="";NPB="";}goHome();}}   /* 지도를 보다가 "찾기"를 또 누르면 전국 지도로 */
+  if(act==="tab"){var t1=t.getAttribute("data-t"),again=t1===tab&&!pbox;setTab(t1);
+    if(again&&t1==="cal")$i("czo").click();   /* 같은 탭을 또 누르면 맨 위로, 캘린더는 오늘로 */
+    else if(again&&t1!=="map")$i("v-"+t1).scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+    else if(again){openRegs(false);closeSheet();qi.blur();if(qs){qs=qi.value="";NPB="";}goHome();}}   /* 지도를 보다가 "찾기"를 또 누르면 전국 지도로 */
   else if(act==="close"){closeSheet();}
   else if(act==="open"){if(b){if(tab!=="map")setTab("map");hidePlace();select(b,true);}}
   else if(act==="place"){if(b)openPlace(b);}
@@ -3071,7 +3122,7 @@ document.addEventListener("click",function(e){
     try{navigator.clipboard.writeText(b.a).then(function(){toast("주소를 복사했어요");},function(){toast("주소: "+b.a);});}catch(_){toast("주소: "+b.a);}
   }
   else if(act==="share"){
-    if(!b)return;var txt=b.n+(b.a?"\n"+b.a:"")+"\n"+CFG.mapLink(b);
+    if(!b)return;var txt=b.n+(b.a?"\n"+b.a:"")+"\n"+(/^b\d+$/.test(b.id)?location.origin+location.pathname+"?box="+b.id:CFG.mapLink(b));   /* 받은 사람이 누르면 그 박스가 바로 열림 */
     if(navigator.share){navigator.share({title:b.n,text:txt}).catch(function(){});}
     else{try{navigator.clipboard.writeText(txt).then(function(){toast("박스 정보를 복사했어요");},function(){toast(b.n);});}catch(_){toast(b.n);}}
   }
@@ -3108,7 +3159,7 @@ function nearSize(){
   document.getElementById("v-map").style.setProperty("--nh",NH+"px");NE.className=on?NP:"off";
   document.getElementById("ngr").setAttribute("aria-label",NP==="min"?"목록 펼치기":NP==="mid"?"목록 크게 보기":"목록 줄이기");
 }
-function setNP(s){if(NP===s)return;NP=s;nearSize();clampT();}
+function setNP(s){if(NP===s)return;NP=s;navq();nearSize();clampT();}
 function nearSoon(){clearTimeout(nearT);nearT=setTimeout(renderNear,180);}
 /* 내 위치가 한국 안에 있으면 지도 좌표 */
 function meIn(){if(!ME)return null;var w=PX.proj(ME.lo,ME.la);return w[0]<0||w[1]<0||w[0]>WW||w[1]>WH?null:w;}
@@ -3177,7 +3228,7 @@ document.addEventListener("click",function(e){
   H.addEventListener("click",function(e){if(hush){hush=false;e.stopPropagation();return;}if(e.detail===0&&e.target.closest("#ngr"))setNP(NP==="mid"?"max":"mid");});
 })();
 /* ---------- + 버튼: 운동 기록, 맛집 올리기, 내 장소 ---------- */
-function wzIn(){pbox="wz";if(!(history.state&&history.state.p)){try{history.pushState({p:1},"");}catch(_){}}}
+function wzIn(){pbox="wz";navq();}
 function wzShow(ti,body){
   if(pbox&&pbox!=="wz")hidePlace();var m=document.getElementById("memo");RP={w:1};wzIn();
   m.innerHTML='<div class="mmb pst" role="dialog" aria-modal="true" aria-label="'+ti+'"><div class="mmh"><b>'+ti+'</b><button data-rp="close" aria-label="닫기">✕</button></div><div class="evl">'+body+'</div></div>';m.hidden=false;
@@ -3196,7 +3247,7 @@ function addOpen(){
 var PMT=0;
 document.addEventListener("pointerdown",function(e){PMT=0;if(document.getElementById("pmn").hidden&&document.getElementById("bdmn").hidden||e.target.closest&&e.target.closest("#pmn,.plus,#bdmn,[data-bd=menu]"))return;pmOff();bdmOff();PMT=Date.now();e.stopPropagation();},true);
 document.addEventListener("click",function(e){if(PMT&&Date.now()-PMT<700){e.stopPropagation();e.preventDefault();}PMT=0;},true);
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(bjzOn())history.back();pmOff();bdmOff();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){pmOff();bdmOff();}});
 function recList(){
   var q=finder(document.getElementById("wzq").value),a=all(),l,B=meIn()&&{la:ME.la,lo:ME.lo},ti;
   if(q)l=a.filter(q);
@@ -3235,8 +3286,8 @@ document.addEventListener("click",function(e){
   else if(k==="shop"){var s=WZS[+v],q=s&&PX.unproj(s.x,s.y),i=s&&muniAt(s.x,s.y);if(!s)return;
     p=my.clean({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:s.n,c:s.c,la:q[0],lo:q[1],a:i<0?"":muniName(i),s:"v",vs:[]});
     if(!p)return;my.list.push(p);if(!saveMy()){my.list.pop();return;}stats();paint();postOpen(p,1);RP.nw=p.id;}
-  else if(k==="pick"){closePlace();if(tab!=="map")setTab("map");PST=true;pickHere();}
-  else if(k==="find"){closePlace();if(tab!=="map")setTab("map");closeSheet();bringSheet();PST=true;}
+  else if(k==="pick"){hidePlace();if(tab!=="map")setTab("map");PST=true;pickHere();}
+  else if(k==="find"){hidePlace();if(tab!=="map")setTab("map");closeSheet();bringSheet();PST=true;}
 });
 document.addEventListener("input",function(e){if(e.target.id==="wzq")recList();});
 function nearStart(){modeDraw();regText();renderNear();}
@@ -3247,7 +3298,7 @@ function relist(){if(tab!=="list")return;lshow=120;renderList();document.getElem
 document.addEventListener("keydown",function(e){
   if(e.key!=="Escape")return;
   if(!document.getElementById("fpan").hidden){openRegs(false);document.getElementById("regb").focus();return;}
-  if(pbox)closePlace();else if(sheet.classList.contains("show"))closeSheet();
+  if(pbox||sheet.classList.contains("show"))navOne();
 });
 try{if("serviceWorker" in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener("controllerchange",function(){try{sessionStorage.setItem("app:nointro","1");}catch(_){}});}catch(_){}
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(function(g){
@@ -3426,7 +3477,13 @@ stats();
 if(window.ResizeObserver)new ResizeObserver(function(){measure();}).observe(vp);else window.addEventListener("resize",measure);
 measure();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawMap();});
-admPeek();bdPeek();nearStart();bdLinked();
+admPeek();bdPeek();nearStart();bdLinked();navq();
+/* 공유받은 박스 주소 */
+(function(){
+  var q=/[?&]box=(b\d+)(?:&|$)/.exec(location.search),b;if(!q)return;
+  try{history.replaceState(history.state,"",location.pathname);}catch(_){}
+  b=boxById(q[1]);if(b)openPlace(b);else toast("박스를 찾지 못했어요");
+})();
 document.addEventListener("touchstart",function(){},{passive:true});   /* 아이폰에서 누르는 순간 모양이 바뀌게 */
 introReady();
 window.__cfdi={draw:drawMap,fly:flyTo,get z(){return z;},boxes:boxes,rec:rec,parse:parseShare,addr:findAddr,get places(){return my.list;},cal:cal,ics:icsText,cz:cz};

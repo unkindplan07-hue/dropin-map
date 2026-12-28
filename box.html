@@ -471,20 +471,22 @@ html[data-dk] #tabs button[aria-selected="true"] svg{stroke:#C93E00}
 html:not([data-dk]) .lgx~*{--fill:rgba(246,244,241,.72)}
 html[data-dk]{--mut:#A8A39C;--line:#2C2A27;--fill:#242220;--fill2:#1B1A18;--seg:#242220;--segon:#47433E;--grns:#383430;--sh:0 0 0 1px #363330,0 8px 28px rgba(0,0,0,.5);--sh2:0 0 0 1px #363330,0 2px 10px rgba(0,0,0,.4)}
 html[data-dk] #tabs{box-shadow:0 0 0 1px #3B3834,0 14px 34px rgba(0,0,0,.6)}html[data-dk] .pin:not(.v):not(.p){box-shadow:0 0 0 1px #4A4641,0 3px 9px rgba(0,0,0,.4)}
-/* ---------- 주절주절 목록형 게시판 ---------- */
-:root{--c-rev:#C93E00;--c-ask:#1D4FB8;--c-tog:#A6237F;--c-free:#1B7340}html[data-dk]{--c-rev:#FF9A6B;--c-ask:#8FB6FF;--c-tog:#F59AD6;--c-free:#7FD69C}
-.c-rev{color:var(--c-rev)}.c-ask{color:var(--c-ask)}.c-tog{color:var(--c-tog)}.c-free{color:var(--c-free)}
-.bdf{display:block;margin:12px -24px 0;border:solid var(--line);border-width:1px 0;background:var(--fill2)}.bdf .bf1,.bdf .bf2{display:flex;align-items:center;padding:0 12px}.bf1{gap:2px}.bf2{gap:2px;overflow-x:auto;scrollbar-width:none}.bf2::-webkit-scrollbar{display:none}
-.bdf button{flex:none;height:46px;padding:0 12px;border-radius:0;background:none;font-size:16px;color:var(--mut)}.bdf .bf2 button{flex:1 0 auto;font-weight:700}.bdf button::after{content:"";position:absolute;inset:auto 10px 5px;height:3px;border-radius:2px;background:currentColor;opacity:0;transform:scaleX(.5);transition:opacity .16s,transform .2s cubic-bezier(.23,1,.32,1)}.bdf button[aria-pressed="true"]{background:none;color:var(--ink)}.bdf button[aria-pressed="true"]::after{opacity:1;transform:none}
-.bdf .c-rev,.bdf .c-rev[aria-pressed="true"]{color:var(--c-rev)}.bdf .c-ask,.bdf .c-ask[aria-pressed="true"]{color:var(--c-ask)}.bdf .c-tog,.bdf .c-tog[aria-pressed="true"]{color:var(--c-tog)}.bdf .c-free,.bdf .c-free[aria-pressed="true"]{color:var(--c-free)}
-.bvw{display:flex;margin-left:auto}.bdf .bvw button{width:44px;padding:0;display:grid;place-items:center}.bdf .bvw button::after{display:none}.bvw svg{width:34px;height:34px;padding:6px;border-radius:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.bvw [aria-pressed="true"] svg{background:var(--segon);box-shadow:0 0 0 1px var(--bd)}
-.bln{margin:0 -24px;padding:12px 24px 11px;border-bottom:1px solid var(--line);cursor:pointer}.bln:active{background:var(--fill2)}.bln.pop{background:var(--accs)}
-.blt{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:16.5px;line-height:1.42;font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}.blt .bn{color:var(--acct);font-size:15px;font-weight:600}.blt svg{width:17px;height:17px;vertical-align:-3px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linejoin:round}.blt i{font-style:normal;font-size:13px;font-weight:700;color:var(--acct)}
-.blt em,.bnt em{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:6px;background:#FF7A3D;color:#121212;font-size:13px;line-height:1.35;font-weight:700;font-style:normal;letter-spacing:-.02em;vertical-align:1px}.bnt em{background:var(--ink);color:var(--inv)}
-.blm{display:flex;align-items:center;margin-top:4px;font-size:13px;line-height:1.5;color:var(--mut);white-space:nowrap}.blm>span{flex:none}.blm>.nk{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.blm>span+span::before{content:"";display:inline-block;width:1px;height:11px;margin:0 8px;background:var(--bd);vertical-align:-1px}
-.bct{font-weight:700}.bdu .bct::before{color:var(--mut);font-weight:400}
-.pv.bnt{margin:0 -24px;padding:0 24px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--fill)}.bnt summary{display:block;min-height:50px;padding:13px 0;font-size:15.5px;line-height:1.5;font-weight:700;color:var(--ink);text-decoration:none;list-style:none;cursor:pointer}.bnt summary::-webkit-details-marker{display:none}
-.bwc{display:flex;gap:8px;margin:4px 0 8px}.bwc button{flex:1;min-height:44px;border:0;border-radius:14px;background:var(--fill);font-size:15px;font-weight:700}.bwc button[aria-pressed="true"]{background:var(--ink);color:var(--inv)}
+/* ---------- 주절주절: 말머리 타일, 인기 글, 목록 ---------- */
+:root{--c-rev:#C93E00;--c-ask:#8A5A00;--c-tog:#A6352F;--c-free:#1B6B57;--k-rev:#FFE3D4;--k-ask:#FBE9BE;--k-tog:#FADAD5;--k-free:#D3ECE2;--gb:#1D1A17}
+html[data-dk]{--c-rev:#FF9A6B;--c-ask:#F2C45A;--c-tog:#FF9C92;--c-free:#7FD6BB;--k-rev:#3F2618;--k-ask:#3A2F14;--k-tog:#402321;--k-free:#17342B;--gb:#26221E}
+.c-rev{color:var(--c-rev)}.c-ask{color:var(--c-ask)}.c-tog{color:var(--c-tog)}.c-free{color:var(--c-free)}.bct{font-weight:700}
+.k-all{--k:var(--fill);--c:var(--ink)}.k-rev{--k:var(--k-rev);--c:var(--c-rev)}.k-ask{--k:var(--k-ask);--c:var(--c-ask)}.k-tog{--k:var(--k-tog);--c:var(--c-tog)}.k-free{--k:var(--k-free);--c:var(--c-free)}
+.bdhr{display:flex;align-items:center;justify-content:space-between}#bdv{width:46px;height:46px;margin-right:-6px;padding:11px;border:0;border-radius:15px;background:var(--fill);color:var(--ink)}#bdv svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bdk{display:flex;gap:6px;margin:16px -6px 0}.bdk button{flex:1 1 0;min-width:0;padding:4px 0;border:0;background:none;color:var(--mut);font-size:13.5px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}.bdk i{display:grid;place-items:center;width:54px;max-width:100%;height:54px;margin:0 auto 6px;border-radius:19px;background:var(--k);color:var(--c);transition:background .18s,color .18s,transform .2s cubic-bezier(.23,1,.32,1)}.bdk svg,.blk svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bdk button:active i{transform:scale(.94)}
+.bdk [aria-pressed="true"]{color:var(--ink);font-weight:800}.bdk [aria-pressed="true"] i{background:var(--ink);color:var(--inv)}
+#bwc{margin:6px 0 10px}
+.bdf{margin:18px 0 6px}.bdf button{border-radius:14px}
+.bdg{margin:12px 0 10px;padding:18px 18px 8px;border-radius:24px;background:var(--gb);color:#F7F1E8}.bdg h2{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:18px;letter-spacing:-.02em}.bdg h2 small{font-size:13px;font-weight:500;letter-spacing:0;color:#BDB3A6}
+.bdg button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 0;border:0;border-top:1px dashed rgba(247,241,232,.2);background:none;color:inherit;text-align:left}.bdg h2+button{border-top:0}.bdg em{flex:none;width:26px;font-size:30px;line-height:1;font-weight:800;font-style:normal;letter-spacing:-.04em;color:#FF7A3D}.bdg span{flex:1;min-width:0}.bdg b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bdg span small{display:block;margin-top:1px;font-size:13px;color:#BDB3A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bdg strong{flex:none;min-width:34px;text-align:center;font-size:18px;line-height:1.15;font-weight:800}.bdg strong small{display:block;font-size:12px;font-weight:500;color:#BDB3A6}
+.bln{display:flex;align-items:flex-start;gap:13px;margin:0 -12px;padding:13px 12px;border-radius:20px;cursor:pointer}.bln:active{background:var(--fill2)}.blk{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--k);color:var(--c)}.blk svg{width:22px;height:22px}.blx{flex:1;min-width:0}
+.blt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:16.5px;line-height:1.4;font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere;word-break:keep-all}.blm{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bls{display:flex;align-items:center;gap:12px;margin:5px 0 0;font-size:13.5px;font-weight:600;color:var(--mut2)}.bls span{display:flex;align-items:center;gap:4px}.bls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.bls b{padding:1px 8px;border-radius:9px;background:var(--accs);color:var(--acct);font-size:13px}
+.bln .bpc{flex:none;width:68px;height:68px;margin:0;border-radius:16px;aspect-ratio:1!important;object-fit:cover;font-size:0}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -531,7 +533,7 @@ html[data-dk] #tabs{box-shadow:0 0 0 1px #3B3834,0 14px 34px rgba(0,0,0,.6)}html
   </section>
 
   <section class="view" id="v-cal" aria-label="캘린더"><div class="czb"><div class="czh"><div><h1 id="czt">캘린더</h1><p id="czn"></p></div><button class="now" data-cal="now" id="czo" hidden>오늘</button><div class="czar"><button data-cal="mon" data-v="-1" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-cal="mon" data-v="1" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="seg3 n3" id="czs" role="group" aria-label="보기"><button data-cal="view" data-v="m" aria-pressed="true">이어보기</button><button data-cal="view" data-v="p" aria-pressed="false">월별</button><button data-cal="view" data-v="y" aria-pressed="false">년</button></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div><div id="czm"></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>박스 다녀옴</span></div><div class="czg czl"><div class="czc" role="group" aria-label="칠할 색"><span>칠할 색</span><button data-cal="ink" data-v="1" aria-pressed="true" aria-label="주황, 운동"><em class="l1"></em></button><button data-cal="ink" data-v="2" aria-pressed="false" aria-label="분홍"><em class="ev"></em></button><button data-cal="ink" data-v="3" aria-pressed="false" aria-label="파랑"><em class="hr"></em></button></div><span class="hw">누르면 색칠, 꾹 누르면 메모</span></div><div id="czc"></div></div></section>
-  <section class="view" id="v-bd" aria-label="주절주절"><div class="scr"><div class="hrow"><h1>주절주절</h1></div><div class="bdf" id="bdf" role="group" aria-label="보기"></div><div id="bdl"></div></div><button id="bdn" data-bd="top" hidden></button><button id="bdw" data-bd="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>글쓰기</button></section>
+  <section class="view" id="v-bd" aria-label="주절주절"><div class="scr"><div class="hrow bdhr"><h1>주절주절</h1><button id="bdv" data-bd="view"></button></div><div class="bdk" id="bdk" role="group" aria-label="말머리"></div><div class="bdf" id="bdf" role="group" aria-label="보기"></div><div id="bdl"></div></div><button id="bdn" data-bd="top" hidden></button><button id="bdw" data-bd="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>글쓰기</button></section>
   <section class="view" id="v-rec" aria-label="내 기록"><div class="scr"><div class="hrow"><h1>내 기록</h1></div><div id="rbody"></div></div></section>
   <section class="view" id="v-set" aria-label="내 정보"><div class="scr"><div class="hrow"><h1>내 정보</h1></div><div id="sbody"></div></div></section>
 </div>
@@ -619,7 +621,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="108";
+var hayC={},APPV="109";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1675,15 +1677,18 @@ function bdPeek(){if(!fbOn)return;if(tab==="bd"){bdPoll();return;}bdQ("",{n:1}).
 document.addEventListener("visibilitychange",function(){if(!document.hidden)bdPeek();});
 function bdPill(){var e=document.getElementById("bdn");e.hidden=!BD.nw;e.textContent="새 글 "+BD.nw+"개 보기";}
 function bdShow(){bdProbe();bdDraw();if(Date.now()-BD.at>60000)bdLoad();else bdPoll();}
+var BCI={all:'<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>',rev:'<path d="M2.500 12h19M6 7v10M9 5v14M15 5v14M18 7v10"/>',ask:'<path d="M7.500 4h9v5.500a4.500 4.500 0 0 1-9 0zM7.500 5.500H4c0 3 1.300 4.800 3.800 5M16.500 5.500H20c0 3-1.300 4.800-3.800 5M12 14v3.500M8.500 20h7"/>',tog:'<path d="M7 4v16M4.500 4v4.500a2.500 2.500 0 0 0 5 0V4M17 20v-6h-2.500V8.500c0-2.500 1-4 2.500-4.500z"/>',free:'<path d="M12 4.500c4.700 0 8.500 3.200 8.500 7.300s-3.800 7.300-8.500 7.300c-1 0-2-.1-2.900-.4L4.500 20l1.200-3.600C4.300 15.200 3.500 13.600 3.500 11.800c0-4.100 3.800-7.300 8.500-7.300z"/>'};
+function bdIc(c){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+BCI[c]+'</svg>';}
+function bdTiles(k,now,l){return l.map(function(c){return '<button data-bd="'+k+'" data-v="'+c[0]+'" class="k-'+c[0]+'" aria-pressed="'+(now===c[0])+'"><i>'+bdIc(c[0])+'</i>'+c[1]+'</button>';}).join("");}
 function bdCat(c){return '<span class="bct c-'+c+'">'+BDC.filter(function(x){return x[0]===c;})[0][1]+'</span>';}
-/* 목록에서는 오늘 글은 "26분 전", 그 전은 12.28 */
-function bdTs(at){var d=new Date(at),y=d.getFullYear(),p=function(n){return ("0"+n).slice(-2);};return !(Date.now()-d>=864e5)?bdT(at):(y!==new Date().getFullYear()?String(y).slice(2)+".":"")+p(d.getMonth()+1)+"."+p(d.getDate());}
 /* 인기 글: 두 주 안에 추천 3개 넘게 받은 글 가운데 위에서 셋 */
 function bdTop(l){return l.filter(function(o){return o.k>=3&&Date.now()-Date.parse(o.at)<12096e5;}).sort(function(x,y){return y.k-x.k||y.n-x.n;}).slice(0,3);}
-function bdLine(o,pop){
+function bdLine(o){
   var b=o.b&&boxById(o.b),nw=bdMine(o)&&o.n>((ld("cfdi3:bdmy",{})||{})[o.d]||0),k=Math.max(0,o.k);
-  return '<div class="bln'+(pop?' pop':'')+'" data-bd="open" data-d="'+o.d+'"><button class="blt" data-bd="open" data-d="'+o.d+'">'+(pop?'<em>인기</em>':'')+esc(o.t)+(o.n?' <span class="bn" aria-label="댓글 '+o.n+'개">['+bdK(o.n)+']</span>':'')+(o.p?' <svg viewBox="0 0 24 24" role="img" aria-label="사진 있음"><rect x="3.500" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4.500 3.500 3 3-2.500 5 4"/></svg>':'')+(nw?' <i>새 댓글</i>':'')+'</button><div class="blm"><span>'+bdTs(o.at)+'</span>'+bdCat(o.c)+'<span class="nk">'+esc(o.nk)+'</span><span aria-label="추천 '+k+'">★ '+bdK(k)+'</span>'+(b?'<span class="nk">'+esc(b.n)+'</span>':'')+'</div></div>';
+  return '<div class="bln" data-bd="open" data-d="'+o.d+'"><i class="blk k-'+o.c+'" role="img" aria-label="'+BDC.filter(function(x){return x[0]===o.c;})[0][1]+'">'+bdIc(o.c)+'</i><div class="blx"><button class="blt" data-bd="open" data-d="'+o.d+'">'+esc(o.t)+'</button><p class="blm">'+esc(o.nk)+' · '+bdT(o.at)+(b?' · '+esc(b.n):'')+'</p>'+(k||o.n||nw?'<p class="bls">'+(k?'<span aria-label="추천 '+k+'">'+ic(BIC.up)+bdK(k)+'</span>':'')+(o.n?'<span aria-label="댓글 '+o.n+'개">'+ic(BIC.cm)+bdK(o.n)+'</span>':'')+(nw?'<b>새 댓글</b>':'')+'</p>':'')+'</div>'+(o.p?bdImg(o):'')+'</div>';
 }
+/* 인기 글 세 개를 순위로 */
+function bdBoard(l){return !l.length?'':'<section class="bdg"><h2>요즘 인기 글<small>추천 3개부터</small></h2>'+l.map(function(o,i){return '<button data-bd="open" data-d="'+o.d+'"><em>'+(i+1)+'</em><span><b>'+esc(o.t)+'</b><small>'+esc(o.nk)+(o.n?' · 댓글 '+bdK(o.n):'')+'</small></span><strong aria-label="추천 '+o.k+'">'+bdK(o.k)+'<small>추천</small></strong></button>';}).join("")+'</section>';}
 function bdRow(o){
   var b=o.b&&boxById(o.b),nw=bdMine(o)&&o.n>((ld("cfdi3:bdmy",{})||{})[o.d]||0);
   return '<div class="bdr" data-bd="open" data-d="'+o.d+'">'+bdHd(o,false,bdCat(o.c)+(nw?'<i>새 댓글</i>':''))+'<button class="bdb" data-bd="open" data-d="'+o.d+'"><b>'+esc(o.t)+'</b>'+(o.m?'<p>'+esc(o.m.slice(0,220))+'</p>':'')+bdImg(o)+'</button>'+(b?'<button class="bxc" data-act="place" data-id="'+b.id+'">'+esc(b.n)+'</button>':'')+bdPl(o)+'</div>';
@@ -1692,21 +1697,22 @@ function bdHot(o){return (o.k*2+o.n+.5)/Math.pow((Date.now()-Date.parse(o.at))/3
 function bdDraw(){
   document.querySelectorAll("#bdbx").forEach(function(e){var b=boxById(e.getAttribute("data-id"));if(b)e.outerHTML=bdBox(b);});
   if(tab!=="bd")return;bdPill();
-  var my=BD.f==="mine",now=my?"mine":BD.c||BD.o,card=BD.vw==="c",pop;
-  function tab1(c){return '<button data-bd="o" data-v="'+c[0]+'" class="c-'+c[0]+'" aria-pressed="'+(now===c[0])+'">'+c[1]+'</button>';}
-  document.getElementById("bdf").innerHTML='<div class="bf1">'+[["new","전체"],["hot","인기글"],["mine","내 글"]].map(tab1).join("")+'<span class="bvw">'+[["l","목록으로 보기",'<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>'],["c","크게 보기",'<rect x="4" y="4.500" width="16" height="6.500" rx="1.500"/><rect x="4" y="14" width="16" height="6.500" rx="1.500"/>']].map(function(x){return '<button data-bd="view" data-v="'+x[0]+'" aria-label="'+x[1]+'" aria-pressed="'+(BD.vw===x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg></button>';}).join("")+'</span></div><div class="bf2">'+BDC.map(tab1).join("")+'</div>';
-  var l=(my?BD.mine||[]:BD.l).filter(function(o){return !bdHid(o.d)&&(my||!BD.c||o.c===BD.c);}),wait=my?!BD.mine:BD.busy&&!l.length;
+  var my=BD.f==="mine",now=my?"mine":BD.o,card=BD.vw==="c",pop,v=document.getElementById("bdv");
+  v.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(card?'<rect x="4" y="5" width="4" height="4" rx="1.300"/><rect x="4" y="14.500" width="4" height="4" rx="1.300"/><path d="M12 7h8M12 16.500h8"/>':'<rect x="4" y="4.500" width="16" height="9" rx="2.500"/><path d="M4 17.500h16M4 20.500h9"/>')+'</svg>';v.setAttribute("aria-label",card?"작게 보기":"크게 보기");
+  document.getElementById("bdk").innerHTML=bdTiles("c",BD.c||"all",[["all","전체"]].concat(BDC));
+  document.getElementById("bdf").innerHTML=[["new","최신"],["hot","인기"],["mine","내 글"]].map(function(c){return '<button data-bd="o" data-v="'+c[0]+'" aria-pressed="'+(now===c[0])+'">'+c[1]+'</button>';}).join("");
+  var l=(my?BD.mine||[]:BD.l).filter(function(o){return !bdHid(o.d)&&(!BD.c||o.c===BD.c);}),wait=my?!BD.mine:BD.busy&&!l.length;
   if(!my&&BD.o==="hot")l=l.slice().sort(function(x,y){return bdHot(y)-bdHot(x);});
-  pop=my||BD.o==="hot"?[]:bdTop(l);
-  document.getElementById("bdl").innerHTML=bdPriv(1)
+  pop=my||BD.c||card||BD.o==="hot"?[]:bdTop(l);
+  document.getElementById("bdl").innerHTML=bdBoard(pop)
     +(BD.err&&!my?'<p class="empty">'+BD.err+'</p>'+(l.length?'':'<button class="more" data-bd="again">다시 불러오기</button>'):'')
-    +(card?l.map(bdRow):pop.map(function(o){return bdLine(o,1);}).concat(l.filter(function(o){return pop.indexOf(o)<0;}).map(function(o){return bdLine(o);}))).join("")+(!l.length&&!(BD.err&&!my)?'<p class="empty">'+(wait?'불러오는 중…':my?'아직 쓴 글이 없어요.':'아직 글이 없어요. 첫 글을 남겨보세요.')+'</p>':'')
-    +(!my&&BD.at&&!BD.end&&!BD.err?'<button class="more" data-bd="more">'+(BD.busy?'불러오는 중…':'지난 글 더 보기')+'</button>':'');
+    +l.filter(function(o){return pop.indexOf(o)<0;}).map(card?bdRow:bdLine).join("")+(!l.length&&!(BD.err&&!my)?'<p class="empty">'+(wait?'불러오는 중…':my&&!BD.c?'아직 쓴 글이 없어요.':'아직 글이 없어요. 첫 글을 남겨보세요.')+'</p>':'')
+    +(!my&&BD.at&&!BD.end&&!BD.err?'<button class="more" data-bd="more">'+(BD.busy?'불러오는 중…':'지난 글 더 보기')+'</button>':'')+bdPriv();
   /* 고른 말머리의 글이 적으면 지난 글을 세 번까지 알아서 더 찾음 */
   if(!my&&BD.c&&l.length<8&&BD.at&&!BD.end&&!BD.busy&&!BD.err&&BD.au<3){BD.au++;setTimeout(function(){bdLoad(true);},0);}
   bdPics();
 }
-function bdPriv(top){return '<details class="pv'+(top?' bnt"':'" style="margin-top:14px"')+'><summary>'+(top?'<em>공지</em>주절주절 규칙 · 개인정보 안내':'주절주절 규칙 · 개인정보 안내')+'</summary><p>욕설, 비방, 광고, 다른 사람의 이름·전화번호·얼굴이 드러나는 글과 사진은 지워질 수 있어요. 신고가 3번 쌓이면 자동으로 가려지고 관리자가 확인해요.</p><p>글과 댓글, 사진, 별명, 붙인 박스는 구글 Firebase에 저장되고 '+(ACCT.on?'회원이면 누구나':'누구나')+' 볼 수 있어요. 내 기록과 내 위치는 보내지 않아요.</p><p>'+(ACCT.on?'글쓴이는 회원 번호와 닉네임으로 구분해요.':'가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요.')+' 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>내 글과 댓글은 언제든 지울 수 있어요. '+(ACCT.on?'':'앱을 지우면 직접 지울 수 없으니 카카오톡 채팅방으로 알려주세요.')+'</p></details>';}
+function bdPriv(){return '<details class="pv" style="margin-top:14px"><summary>주절주절 규칙 · 개인정보 안내</summary><p>욕설, 비방, 광고, 다른 사람의 이름·전화번호·얼굴이 드러나는 글과 사진은 지워질 수 있어요. 신고가 3번 쌓이면 자동으로 가려지고 관리자가 확인해요.</p><p>글과 댓글, 사진, 별명, 붙인 박스는 구글 Firebase에 저장되고 '+(ACCT.on?'회원이면 누구나':'누구나')+' 볼 수 있어요. 내 기록과 내 위치는 보내지 않아요.</p><p>'+(ACCT.on?'글쓴이는 회원 번호와 닉네임으로 구분해요.':'가입은 없어요. 대신 글쓴이를 구분하는 이름 없는 번호를 만들어요.')+' 인터넷 주소(IP) 같은 접속 기록은 구글이 처리할 수 있어요.</p><p>내 글과 댓글은 언제든 지울 수 있어요. '+(ACCT.on?'':'앱을 지우면 직접 지울 수 없으니 카카오톡 채팅방으로 알려주세요.')+'</p></details>';}
 function bdMineLoad(){
   var u=ld("cfdi3:fbuser",null);if(!u){BD.mine=[];bdDraw();return;}BD.mine=null;bdDraw();
   fbMe().then(function(u){return fbQuery("posts","uid",u.uid,u.tok,100);}).then(function(a){BD.mine=a.map(bdClean).filter(Boolean).sort(function(x,y){return Date.parse(y.at)-Date.parse(x.at);});bdDraw();},function(x){BD.mine=[];bdDraw();fbErr(x);});
@@ -1784,10 +1790,10 @@ function bdCdraw(){
 /* 글쓰기: 닫아도 쓰던 글은 남음 */
 function bdWrite(id,o){
   var D=!o&&ld("cfdi3:draft",null)||{},w=BD.w=o?{e:o,c:o.c,b:o.b,t:o.t,m:o.m}:{c:id?"rev":D.c||(tab==="bd"&&BD.c)||"free",b:id||D.b||"",t:D.t||"",m:D.m||""};
-  bdPanel("bw",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><div class="bwc" id="bwc" role="group" aria-label="말머리"></div><input class="bdi fr" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi fr" id="bwm" rows="8" maxlength="2000" placeholder="무슨 이야기를 나눌까요?" aria-label="내용">\n'+esc(w.m)+'</textarea><div id="bwp"></div><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh"'+(ACCT.on?' hidden':'')+'>별명</div><input class="bdi" id="bwn"'+(ACCT.on?' hidden':'')+' type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div></div>');
+  bdPanel("bw",'<div class="bdw"><div class="bdt"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><b>'+(o?'글 고치기':'글쓰기')+'</b><button class="btn go" data-bd="send">'+(o?'저장':'올리기')+'</button></div><div class="bdp"><div class="bdk" id="bwc" role="group" aria-label="말머리"></div><input class="bdi fr" id="bwt" type="text" maxlength="60" placeholder="제목" aria-label="제목" value="'+esc(w.t)+'"><textarea class="bdi fr" id="bwm" rows="8" maxlength="2000" placeholder="무슨 이야기를 나눌까요?" aria-label="내용">\n'+esc(w.m)+'</textarea><div id="bwp"></div><div class="wzh">박스 붙이기 (안 해도 돼요)</div><div id="bwb"></div>'+(o?'':'<div class="wzh"'+(ACCT.on?' hidden':'')+'>별명</div><input class="bdi" id="bwn"'+(ACCT.on?' hidden':'')+' type="text" maxlength="12" placeholder="본명 말고 별명. 안 적으면 익명" aria-label="별명" value="'+esc(ld("cfdi3:nick","")||"")+'">')+bdPriv()+'</div></div>');
   bdWcat();bdWbox();bdWpic();bdProbe();
 }
-function bdWcat(){document.getElementById("bwc").innerHTML=BDC.map(function(c){return '<button data-bd="wc" data-v="'+c[0]+'" class="c-'+c[0]+'" aria-pressed="'+(BD.w.c===c[0])+'">'+c[1]+'</button>';}).join("");}
+function bdWcat(){document.getElementById("bwc").innerHTML=bdTiles("wc",BD.w.c,BDC);}
 function bdWbox(){
   var b=BD.w.b&&boxById(BD.w.b);
   document.getElementById("bwb").innerHTML=b?'<button class="bxc" data-bd="wx" aria-label="'+esc(b.n)+' 떼기" style="min-height:44px">'+esc(b.n)+' &nbsp;✕</button>':'<input class="bdi" id="bwq" type="text" maxlength="40" placeholder="박스 이름" aria-label="박스 이름" autocomplete="off"><div id="bwl" style="margin-top:8px"></div>';
@@ -1867,8 +1873,9 @@ document.addEventListener("click",function(ev){
   function bad(x){t.disabled=false;fbErr(x);}
   if(k==="open"){if(o)bdOpen(o);}
   else if(k==="write"){if(fbOn)bdWrite(id||"");}
-  else if(k==="o"){q=BDC.some(function(x){return x[0]===v;});BD.f=v==="mine"?v:"all";BD.c=q?v:"";BD.o=v==="hot"?v:"new";BD.au=0;if(v==="mine")bdMineLoad();else bdDraw();}
-  else if(k==="view"){BD.vw=v;sv("cfdi3:bdview",v);bdDraw();}
+  else if(k==="o"){BD.f=v==="mine"?v:"all";BD.o=v==="hot"?v:"new";if(v==="mine")bdMineLoad();else bdDraw();}
+  else if(k==="c"){BD.c=v==="all"?"":v;BD.au=0;bdDraw();}
+  else if(k==="view"){BD.vw=BD.vw==="c"?"l":"c";sv("cfdi3:bdview",BD.vw);bdDraw();}
   else if(k==="wc"&&BD.w){BD.w.c=v;bdWcat();bdKeep();}
   else if(k==="again")bdLoad();
   else if(k==="more"){bdLoad(true);bdDraw();}

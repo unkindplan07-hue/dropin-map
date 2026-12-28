@@ -55,8 +55,8 @@ a{color:inherit;text-decoration:none}
 #tabs button{position:relative;flex:1 1 0;min-width:44px;height:52px;border:0;border-radius:26px;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;padding:0}
 #tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #tabs .dot::after{content:"";position:absolute;top:10px;left:calc(50% + 5px);width:10px;height:10px;border-radius:50%;background:#E5392E;border:2px solid var(--card)}.nw{font-style:normal;font-weight:700;color:var(--red)}
-#tabs button[aria-selected="true"]{flex:none;padding:0 18px;white-space:nowrap;background:var(--ink);color:var(--inv)}#tabs button[aria-selected="false"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html[data-dk] #tabs{box-shadow:0 0 0 1px #3A3A3A,0 10px 30px rgba(0,0,0,.6)}
-@media(max-width:379px){#tabs button{gap:6px}#tabs button[aria-selected="true"]{padding:0 13px}}@media(max-width:359px){#tabs{left:10px;right:10px}#tabs button{gap:5px;font-size:14px}#tabs button[aria-selected="true"]{padding:0 10px}}
+html[data-dk] #tabs{box-shadow:0 0 0 1px #3A3A3A,0 10px 30px rgba(0,0,0,.6)}
+@media(max-width:359px){#tabs{left:10px;right:10px}}
 body.placeon #tabs{display:none}
 /* 지도 위 */
 #vp{position:absolute;inset:0;background:var(--sea);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -451,8 +451,7 @@ button:active,a.btn:active,a.bt:active,.gow a:active{scale:.96}
 .seg3,.ptabs{border-radius:16px}.seg3 button,.ptabs button{border-radius:12px}.seg3 button[aria-pressed="true"],.ptabs button[aria-selected="true"]{box-shadow:0 0 0 1px rgba(40,28,16,.05),0 2px 6px rgba(40,28,16,.1)}
 .hero,.mec,.dpc{border-radius:24px}.tile,.gob,#czc button{border-radius:20px}.qa button{border-radius:18px}.rb{border-radius:15px}.ch{border-radius:9px;padding:5px 10px}.irow .go{border-radius:13px}#here{border-radius:10px}.wzr,
 /* 아래 메뉴 */
-#tabs{border-radius:26px;box-shadow:0 0 0 1px rgba(40,28,16,.06),0 14px 34px rgba(40,28,16,.16)}#tabs button{border-radius:20px}#tabs button svg{width:25px;height:25px;stroke-width:1.75}#tabs button[aria-selected="true"] svg{stroke:var(--acc);stroke-width:2}
-html[data-dk] #tabs button[aria-selected="true"] svg{stroke:#C93E00}
+#tabs{border-radius:26px;box-shadow:0 0 0 1px rgba(40,28,16,.06),0 14px 34px rgba(40,28,16,.16)}#tabs button{border-radius:20px}#tabs button svg{width:25px;height:25px;stroke-width:1.75}
 /* 지도 핀 */
 .pin{box-shadow:0 0 0 1px rgba(40,28,16,.07),0 3px 9px rgba(40,28,16,.2)}.pin.p{border-radius:11px}.pin.p.sel{border-radius:14px}.cl{box-shadow:0 0 0 1px rgba(40,28,16,.07),0 4px 14px rgba(40,28,16,.14)}
 /* 드랍인 정보: 입장권처럼 */
@@ -495,8 +494,15 @@ html[data-dk]{--c-rev:#FF9A6B;--c-ask:#F2C45A;--c-tog:#FF9C92;--c-free:#7FD6BB;-
 .scr h1,.czb h1,.bjt h1,.bjt>b,.pb2 h1,#nti,#bjz h2,.bjf .bk b,.h2,.hero>b,.dpc>b,.tile b,.mec b,.eah b,.cl,.bdg h2,.bdg em,.bdg strong{font-family:"Black Han Sans",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em}
 .dpc.no>b,.tile b i,.dpc>b i,.h2 small,.h2 button,.h2 a,.bdg h2 small,.bdg strong small{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif}
 /* 아래 메뉴: 그림 아래에 이름을 늘 보임 */
-#tabs button,#tabs button[aria-selected="true"]{flex:1 1 0;flex-direction:column;gap:3px;padding:0;font-size:11.5px;line-height:14px;letter-spacing:-.03em;border-radius:20px}
-#tabs button svg{width:23px;height:23px}#tabs button[aria-selected="false"] span{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-weight:600}
+#tabs button{flex-direction:column;gap:3px;padding:0;font-size:11.5px;line-height:14px;letter-spacing:-.03em;border-radius:20px}
+#tabs button{font-weight:600;touch-action:manipulation;transition:color .2s}#tabs button svg{width:23px;height:23px;transition:scale .22s cubic-bezier(.2,.8,.3,1)}
+/* 고른 탭: 위쪽의 짧은 주황 선이 앞쪽 끝부터 늘어나며 옮겨 가고, 그림은 선으로 한 번 다시 그려짐 */
+@property --tl{syntax:"<percentage>";inherits:false;initial-value:0%}@property --tr{syntax:"<percentage>";inherits:false;initial-value:80%}
+#tbl{position:absolute;inset:0 6px auto;height:3px;background:var(--acc);pointer-events:none;clip-path:inset(0 calc(var(--tr) + 20px) 0 calc(var(--tl) + 20px) round 0 0 3px 3px);transition:--tl .4s cubic-bezier(.3,.9,.25,1),--tr .24s cubic-bezier(.3,.9,.25,1)}#tbl.bk{transition-duration:.24s,.4s}
+#tabs button:active svg{scale:.84;transition-duration:.08s}#tabs [aria-selected="true"]{color:var(--ink);font-weight:800}#tabs [aria-selected="true"] svg{stroke-width:2.1}#tabs .b{transition:fill .25s}#tabs [aria-selected="true"] .b{fill:rgba(255,122,61,.42)}
+#tabs .go svg>*{stroke-dasharray:1;animation:tbd .45s cubic-bezier(.4,0,.2,1) both}@keyframes tbd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#tbl,#tabs button svg{transition:none}#tabs button:active svg{scale:1;opacity:.6}#tabs .go svg>*{animation:none}}
+
 #tabs .dot::after{top:4px;left:calc(50% + 6px)}
 /* ---------- 찾기 첫 화면: 전국 숫자 지도와 검은 서랍 ---------- */
 #hdr{--dh:calc(var(--nav) + 18px);position:absolute;left:0;right:0;bottom:0;z-index:5;max-width:600px;margin:0 auto;padding:24px 24px calc(var(--dh) + 138px);border-radius:32px 32px 0 0;background:#1D1A17;color:#F7F1E8;visibility:hidden;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s .32s}
@@ -618,11 +624,12 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 76px)}body.hs.hk .trow{botto
 <div id="memo" hidden></div>
 <div id="bdmn" role="menu" hidden></div>
 <nav id="tabs" aria-label="화면 이동">
-  <button data-act="tab" data-t="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg><span>찾기</span></button>
-  <button data-act="tab" data-t="cal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>캘린더</span></button>
-  <button data-act="tab" data-t="bd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V16.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/></svg><span>주절주절</span></button>
-  <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.4 13.4L7 21l5-2.6 5 2.6-1.4-7.6"/></svg><span>내 기록</span></button>
-  <button data-act="tab" data-t="set" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg><span>내 정보</span></button>
+  <button data-act="tab" data-t="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" pathLength="1" d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path pathLength="1" d="M9 3.5v14M15 6.5v14"/></svg><span>찾기</span></button>
+  <button data-act="tab" data-t="cal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" pathLength="1" x="4" y="5" width="16" height="15" rx="3"/><path pathLength="1" d="M4 10h16M9 3v4M15 3v4"/></svg><span>캘린더</span></button>
+  <button data-act="tab" data-t="bd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" pathLength="1" d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V16.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path pathLength="1" d="M8 9h8M8 12.500h5"/></svg><span>주절주절</span></button>
+  <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="b" pathLength="1" cx="12" cy="9" r="5.5"/><path class="b" pathLength="1" d="M8.4 13.4L7 21l5-2.6 5 2.6-1.4-7.6"/></svg><span>내 기록</span></button>
+  <button data-act="tab" data-t="set" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="b" pathLength="1" cx="12" cy="8" r="4"/><path class="b" pathLength="1" d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg><span>내 정보</span></button>
+  <i id="tbl" aria-hidden="true"></i>
 </nav>
 
 <script src="street.js"></script>
@@ -696,7 +703,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="121";
+var hayC={},APPV="122";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1294,7 +1301,10 @@ function setTab(t){
   var lon=t==="list",lb=document.getElementById("lvb"),top=lon?"map":t;   /* 목록은 지도 탭 안의 다른 보기 */
   ["map","cal","bd","rec","set"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("on",k===top);});
   if(DS)dsEnd();homeSync();document.getElementById("v-list").classList.toggle("on",lon);vp.inert=lon;lb.setAttribute("aria-pressed",String(lon));lb.innerHTML=lon?LVI[1]+"지도로 보기":LVI[0]+"목록 보기";
-  [].forEach.call(document.querySelectorAll("#tabs [data-t]"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-t")===top?"true":"false");});
+  [].forEach.call(document.querySelectorAll("#tabs [data-t]"),function(b,i){
+    var on=b.getAttribute("data-t")===top,ch=on&&b.getAttribute("aria-selected")!=="true",l=$i("tbl");b.setAttribute("aria-selected",String(on));if(!on||ch)b.classList.remove("go");
+    if(ch){b.classList.add("go");l.classList.toggle("bk",i*20<parseFloat(l.style.getPropertyValue("--tl")||0));l.style.setProperty("--tl",i*20+"%");l.style.setProperty("--tr",80-i*20+"%");}
+  });
   if(t!=="map")closeSheet();
   if(pbox)hidePlace();if(SK)skShut();stOpt(false);stHold("");
   if(t==="list")renderList();else if(t==="cal")renderCal();else if(t==="rec"){renderRec();heroPlay();}else if(t==="set")renderSet();else if(t==="bd")bdShow();

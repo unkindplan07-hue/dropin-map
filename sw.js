@@ -1,5 +1,5 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v109";
+var V="dropin-v110";
 var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","acct.js","login.html","terms.html","privacy.html","dropin.js","insta.js","logos/b235.webp","logos/b235-l.webp","logos/b235-p.webp","logos/b235-c.webp","dong.js","kr-detail.js","manifest.webmanifest","fonts/fonts.css",
   "icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 self.addEventListener("install",function(e){

@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/k0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="fb.js"></script>
 <script src="acct.js"></script>
@@ -490,6 +491,9 @@ html[data-dk]{--c-rev:#FF9A6B;--c-ask:#F2C45A;--c-tog:#FF9C92;--c-free:#7FD6BB;-
 .blt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:16.5px;line-height:1.4;font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere;word-break:keep-all}.blm{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bls{display:flex;align-items:center;gap:12px;margin:5px 0 0;font-size:13.5px;font-weight:600;color:var(--mut2)}.bls span{display:flex;align-items:center;gap:4px}.bls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.bls b{padding:1px 8px;border-radius:9px;background:var(--accs);color:var(--acct);font-size:13px}
 .bln .bpc{flex:none;width:68px;height:68px;margin:0;border-radius:16px;aspect-ratio:1!important;object-fit:cover;font-size:0}
+/* 큰 제목과 숫자는 블랙한산스. 쉼표와 없는 글자는 Pretendard로 보임 */
+.scr h1,.czb h1,.bjt h1,.bjt>b,.pb2 h1,#nti,#bjz h2,.bjf .bk b,.h2,.hero>b,.dpc>b,.tile b,.mec b,.eah b,.cl,.bdg h2,.bdg em,.bdg strong{font-family:"Black Han Sans",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em}
+.dpc.no>b,.tile b i,.dpc>b i,.h2 small,.h2 button,.h2 a,.bdg h2 small,.bdg strong small{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -624,7 +628,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="111";
+var hayC={},APPV="112";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -2091,7 +2095,7 @@ function renderSet(){
   h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
   h+='<div class="h2">도움말</div><details class="cardp pv"><summary>손가락으로 지도 움직이는 법</summary><p class="small" style="margin-top:0"><b>길게 누르기</b> 그 자리를 내 장소로 저장<br><b>두 번 톡톡</b> 확대<br><b>두 번째에 누른 채 위아래로 밀기</b> 한 손으로 확대·축소<br><b>두 손가락으로 톡</b> 축소<br><b>박스를 길게 누르기</b> 바로 상세 기록 열기</p></details>';
   h+='<details class="cardp pv" style="margin-top:10px"><summary>박스 목록 안내</summary>'+CFG.guide+'</details>';
-  h+='<details class="cardp pv" style="margin-top:10px"><summary>저작권 · 자료 출처</summary><p>이 앱의 코드, 디자인, 로고와 직접 쓴 글은 허락 없이 복제하거나 배포할 수 없어요.</p><p>지도 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자. 박스 위치 Overture Maps, OpenStreetMap. 행정구역 경계 통계청. 글꼴 Pretendard(SIL OFL).</p><p>박스 이름과 상표는 각 주인의 것이에요. 박스 로고는 그 박스를 알아보기 위해 보여줘요. CrossFit은 CrossFit, LLC의 상표이고, 이 앱은 CrossFit 공식 앱이 아니에요. 이용자가 올린 글과 사진의 권리는 올린 사람에게 있어요.</p></details>';
+  h+='<details class="cardp pv" style="margin-top:10px"><summary>저작권 · 자료 출처</summary><p>이 앱의 코드, 디자인, 로고와 직접 쓴 글은 허락 없이 복제하거나 배포할 수 없어요.</p><p>지도 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자. 박스 위치 Overture Maps, OpenStreetMap. 행정구역 경계 통계청. 글꼴 Pretendard, Black Han Sans(SIL OFL).</p><p>박스 이름과 상표는 각 주인의 것이에요. 박스 로고는 그 박스를 알아보기 위해 보여줘요. CrossFit은 CrossFit, LLC의 상표이고, 이 앱은 CrossFit 공식 앱이 아니에요. 이용자가 올린 글과 사진의 권리는 올린 사람에게 있어요.</p></details>';
   h+='<div id="me2">'+meEnd()+'</div>';
   h+='<p class="small">© 2026 DROP IN THE BOX. All rights reserved.<br><span id="apv" style="display:inline-block;padding:12px 24px 12px 0">앱 버전 '+APPV+'</span></p>';
   document.getElementById("sbody").innerHTML=h;

@@ -1,5 +1,5 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v127";
+var V="dropin-v128";
 var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","acct.js","login.html","shutter.js","terms.html","privacy.html","dropin.js","insta.js","logos/b235.webp","logos/b235-l.webp","logos/b235-p.webp","logos/b235-c.webp",
   "logos/b2.webp","logos/b2-l.webp","logos/b2-p.webp","logos/b2-c.webp",
   "logos/b28.webp","logos/b28-l.webp","logos/b28-p.webp","logos/b28-c.webp",

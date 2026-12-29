@@ -554,6 +554,7 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{botto
 #skc{display:flex;gap:6px;margin-top:8px}#skc button{flex:1 1 auto;min-width:0;height:44px;padding:0 10px!important;border-radius:15px;background:var(--fill)!important;font-size:14px!important;font-weight:700!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#skc [aria-pressed=true]{background:var(--accs)!important;color:var(--acct)!important}
 @media(max-height:620px){#skl{height:58px}#skl button{width:52px;height:52px}.skh button{height:40px}}
 #stm{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}#stm form{width:100%;max-width:600px;display:grid;gap:12px;padding:20px 18px max(18px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--bg)}#stm h2{margin:0;font:400 23px/1.1 "Black Han Sans",Pretendard,sans-serif}#stm img{display:block;width:136px;height:136px;margin:0 auto;padding:10px;border-radius:24px;background:#FBF4E9}#stm label{display:grid;gap:6px;font-size:14px;font-weight:700}#stm input{width:100%;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:15px;background:var(--fill);color:var(--ink);font:700 18px/1 Pretendard,sans-serif}#stm div{display:flex;gap:8px}#stm button{flex:1;height:48px;border:0;border-radius:15px;background:var(--fill);color:var(--ink);font:700 15px/1 Pretendard,sans-serif}#stm [aria-pressed=true]{background:var(--ink);color:var(--inv)}#stm button[type=submit]{flex:2;background:var(--acc);color:#121212}@media(max-height:480px){#stm img{width:84px;height:84px}#stm h2{display:none}}
+#pbody .vds{margin-top:8px}.vda{display:flex;gap:8px;margin-top:8px}.vda input{flex:1;min-width:0;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--fill);color:var(--ink);font:600 16px/1 Pretendard,sans-serif}.vda .btn{flex:none;width:auto;height:48px;margin:0;padding:0 14px}
 .stms{display:grid!important;grid-template-columns:repeat(5,1fr)}#stm .stms button{height:42px;font-size:14px}
 /* 눕힌 휴대폰: 달력은 왼쪽, 창은 오른쪽 */
 @media(max-height:480px) and (min-width:560px){.pnl{left:20px;top:1px}#sk{left:calc(50% + 5px);max-width:none;border-radius:26px 0 0 0}.mon:has(#sk:not([hidden])) .czb{right:50%}#stm .stms{grid-template-columns:repeat(10,1fr)}}
@@ -696,7 +697,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="127";
+var hayC={},APPV="128";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1166,8 +1167,9 @@ function eatHtml(b){
 function placeHtml(b){
   var r=rec[b.id]||{},s=st(b.id),lnk=link(b),map=CFG.mapLink(b),all0=allR();
   var same=all0.filter(function(o){return CFG.regionOf(o)===CFG.regionOf(b);}),sameV=same.filter(function(o){return st(o.id)==="v";}).length;
+  var vd=vDays(b.id);
   var h=(LOGO[b.id]?'<img class="lgx'+(LOGOK[b.id]?" iv":"")+'" src="'+LOGO[b.id].replace(".webp","-l.webp")+'" alt="">':'')+'<div class="ph lo"><div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><div><button class="rb" data-act="share" data-id="'+b.id+'" aria-label="공유">'+ic(IC.share)+'</button><button class="rb'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">'+ic(IC.star)+'</button></div></div></div>';
-  h+='<div class="pb2">'+'<h1 style="margin:0">'+esc(b.n)+'</h1><p class="psb">'+esc([CFG.subOf(b),b.a].filter(Boolean).join(" · ")||"주소 정보 없음")+'</p><div class="pk-c">'+(s==="v"?'<i class="ch on">다녀왔어요'+(r.d?' · '+esc(r.d):'')+'</i>':s==="w"?'<i class="ch b">가고싶어요에 담았어요</i>':'')+kind(b,1)+'</div>';
+  h+='<div class="pb2">'+'<h1 style="margin:0">'+esc(b.n)+'</h1><p class="psb">'+esc([CFG.subOf(b),b.a].filter(Boolean).join(" · ")||"주소 정보 없음")+'</p><div class="pk-c">'+(s==="v"?'<i class="ch on">다녀왔어요'+(vd.length?(vd.length>1?' '+vd.length+'번':'')+' · '+vd[vd.length-1]:'')+'</i>':s==="w"?'<i class="ch b">가고싶어요에 담았어요</i>':'')+kind(b,1)+'</div>';
   if(HID[b.id])h+='<p class="small">지금은 지도에서 뺀 박스예요. 남겨 둔 기록은 그대로 볼 수 있어요.</p>';
   h+=dropHtml(b)+goHtml(b);
   h+='<div class="qa"><a href="'+esc(map)+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>네이버</a>';
@@ -1190,21 +1192,22 @@ function placeHtml(b){
     for(var i=1;i<=5;i++)h+='<button data-act="star" data-n="'+i+'" data-id="'+b.id+'" class="'+(r.r>=i?'on':'')+'" aria-label="'+i+'점">★</button>';
     h+='</div></div>';
     h+=feelHtml(b.id);
-    h+='<div class="two"><label class="fld">방문한 날<input type="date" data-f="d" data-id="'+b.id+'" value="'+esc(r.d||"")+'"></label><label class="fld">드랍인 비용 ('+CFG.unit+')<input type="number" inputmode="decimal" min="0" data-f="p" data-id="'+b.id+'" placeholder="'+esc(CFG.ph)+'" value="'+esc(r.p||"")+'"></label></div>';
+    h+='<span class="fld">다녀온 날</span><div class="tags vds">'+vd.slice().reverse().map(function(d){return '<button data-vd="out" data-d="'+d+'" data-id="'+b.id+'" aria-label="'+dText(d)+' 빼기">'+(d.slice(0,4)===today().slice(0,4)?"":d.slice(2,4)+"년 ")+dText(d).replace(/요일$/,"")+' ✕</button>';}).join("")+'</div><div class="vda"><input type="date" id="vdi" max="'+today()+'" value="'+(vd.indexOf(today())<0?today():"")+'" aria-label="더 넣을 날짜"><button class="btn" data-vd="add" data-id="'+b.id+'">캘린더에 넣기</button></div><label class="fld">드랍인 비용 ('+CFG.unit+')<input type="number" inputmode="decimal" min="0" data-f="p" data-id="'+b.id+'" placeholder="'+esc(CFG.ph)+'" value="'+esc(r.p||"")+'"></label>';
     h+='<label class="fld">그날 와드<textarea class="wod" rows="7" maxlength="3000" data-f="w" data-id="'+b.id+'" placeholder="예)&#10;Fran&#10;21-15-9&#10;스러스터 43kg&#10;풀업&#10;&#10;기록 5분 30초 · Rx">\n'+esc(r.w||"")+'</textarea></label>';
     h+='<label class="fld">메모<textarea rows="3" maxlength="400" data-f="m" data-id="'+b.id+'" placeholder="코치, 분위기, 시설, 다시 갈지 등">'+esc(r.m||"")+'</textarea></label>';
   }else if(s==="w"){
     h+='<label class="fld">가고 싶은 이유 · 메모<textarea rows="3" maxlength="400" data-f="m" data-id="'+b.id+'" placeholder="언제 갈지, 누구와 갈지">'+esc(r.m||"")+'</textarea></label>';
   }else{
-    h+='<p class="small" style="margin-top:14px">다녀온 뒤에 별점, 방문한 날, 메모를 남길 수 있어요. 별점과 메모는 이 휴대폰에만 저장되는 내 기록이에요.</p>';
+    h+='<p class="small" style="margin-top:14px">다녀온 뒤에 별점, 다녀온 날, 메모를 남길 수 있어요. 별점과 메모는 이 휴대폰에만 저장되는 내 기록이에요.</p>';
   }
   h+='</div>'+boxLog(b)+(b.cu?'<div class="row"><button class="btn red" data-act="del" data-id="'+b.id+'">이 박스 지우기</button></div>':'')+'</section>';
   h+='</div>';
   return h;
 }
 function placeBar(b){
-  var s=st(b.id);
-  return '<div class="b3"><button class="sb'+(s==="v"?' v':'')+'" data-act="st" data-v="'+(s==="v"?'n':'v')+'" data-id="'+b.id+'" aria-pressed="'+(s==="v")+'">'+(s==="v"?ic('<path d="M5 13l4 4L19 7"/>'):'')+'다녀왔어요</button><a class="bt pri" href="'+esc(navUrl(b))+'" target="_blank" rel="noopener">길찾기</a></div>';
+  /* 오늘 다녀왔는지로 켜지고 꺼짐. 전에 간 박스를 또 가도 오늘 칸에 새로 박힘 */
+  var l=vDays(b.id),on=l.indexOf(today())>=0;
+  return '<div class="b3"><button class="sb'+(on?' v':'')+'" data-vd="now" data-id="'+b.id+'" aria-pressed="'+on+'">'+(on?ic('<path d="M5 13l4 4L19 7"/>')+'오늘 다녀왔어요':st(b.id)==="v"?'오늘도 다녀왔어요':'다녀왔어요')+'</button><a class="bt pri" href="'+esc(navUrl(b))+'" target="_blank" rel="noopener">길찾기</a></div>';
 }
 var ptab="pi";   /* 박스 상세에서 보고 있는 칸: pi 정보, pm 내 기록 */
 function openPlace(b,keep){
@@ -2894,7 +2897,7 @@ function czRow(r){
 }
 function renderCal(){
   cz.D=calDays();czK="";czLast();czRange();document.getElementById("czp").textContent="";cz.rows={};document.getElementById("v-cal").classList.toggle("mon",czV==="p");
-  if(czV==="p"){document.getElementById("v-cal").classList.remove("czx0");czMon();if(SK)skDraw();return;}document.getElementById("czm").textContent="";
+  if(czV==="p"){document.getElementById("v-cal").classList.remove("czx0");czMon();if(SK)skDraw();ST.n="";return;}document.getElementById("czm").textContent="";
   if(!cz.s||!cz.w)czHome();else czSet(cz.s,cz.x,cz.y);
 }
 /* p 월: 한 달이 화면에 차게. y 년: 약 6개월이 한눈에, 아래쪽에 오늘과 앞으로 3주. czM은 월에서 보고 있는 달 */
@@ -3106,7 +3109,7 @@ function pinSee(l){var b,s,n;if(l.length<=PINM)return l;b=l.filter(function(o){r
 function pinImg(o){var q;if(o.b)return logoI(o.b,"-c");q=cal.st[o.s];return '<img class="sti" alt="" draggable="false" src="'+stImg(stOne(q),q.l,q.c,q.e)+'">';}
 function pinHtml(d,x){
   var l=pinAll(d,x),v=pinSee(l);if(!v.length)return "";
-  return (l.length>v.length?'<em class="pn">+'+(l.length-v.length)+'</em>':'')+'<span class="pnl"><span>'+v.map(function(o,i){var p=PINP[v.length-1][i];return '<b'+(ST.n===(o.b||o.s)&&d===SK?' class="new"':'')+' style="left:'+p[0]+'%;top:'+p[1]+'%;--z:'+p[2]+(o.s?';rotate:'+[-7,6,-5,7,-4][i]+'deg':'')+'">'+pinImg(o)+'</b>';}).join("")+'</span></span>';
+  return (l.length>v.length?'<em class="pn">+'+(l.length-v.length)+'</em>':'')+'<span class="pnl"><span>'+v.map(function(o,i){var p=PINP[v.length-1][i];return '<b'+(ST.n===(o.b||o.s)&&d===ST.d?' class="new"':'')+' style="left:'+p[0]+'%;top:'+p[1]+'%;--z:'+p[2]+(o.s?';rotate:'+[-7,6,-5,7,-4][i]+'deg':'')+'">'+pinImg(o)+'</b>';}).join("")+'</span></span>';
 }
 /* ---------- 날짜 창: 고르면 바로 그날에 들어감 ---------- */
 function stMy(){return Object.keys(cal.kit).sort().reverse().map(stKit);}
@@ -3150,12 +3153,12 @@ function skDraw(){
   var d=SK,x=cz.D[d],on=czOn(d,x),f=d>today(),l=pinAll(d,x),n=stOf(d).length,w=$i("skl"),y=w.scrollLeft,bx=x&&!f?x.a.map(function(o){return o.k==="b"?o.b.n:o.k==="e"&&o.e.b?o.e.bn||entName(o.e):"";}).filter(function(t,i,a){return t&&a.indexOf(t)===i;}):[],
     nt=x?x.a.filter(function(o){return !(o.k==="b"&&!o.r.w)&&!(o.k==="e"&&o.e.b&&!o.e.t&&!o.e.m);}).map(function(o){return o.k==="b"?o.r.w:czName(o).replace(/^\S+ /,"");}).join(" / ").replace(/\s*\n\s*/g," / "):"";
   $i("skd").textContent=dText(d);$i("sks").textContent=bx.concat(n?"도장 "+n+"개":[]).join(" · ")||(f?"아직 오지 않은 날":"아래에서 고르면 바로 들어가요");
-  w.hidden=!l.length;w.innerHTML=l.map(function(o){var b=o.b&&boxById(o.b),k=!b||bxPlain(d,o.b),t=b?b.n:stOne(cal.st[o.s]).n+" 도장";return '<button data-st="'+(b?"out":"del")+'" data-id="'+(o.b||o.s)+'" class="'+(k?"x":"")+(ST.n===(o.b||o.s)?" new":"")+'" aria-label="'+esc(t)+(k?" 빼기":" 기록 보기")+'">'+pinImg(o)+'</button>';}).join("");w.scrollLeft=ST.n?9999:y;
+  w.hidden=!l.length;w.innerHTML=l.map(function(o){var b=o.b&&boxById(o.b),k=!b||bxPlain(d,o.b),t=b?b.n:stOne(cal.st[o.s]).n+" 도장";return '<button data-st="'+(b?"out":"del")+'" data-id="'+(o.b||o.s)+'" class="'+(k?"x":"")+(ST.n===(o.b||o.s)&&d===ST.d?" new":"")+'" aria-label="'+esc(t)+(k?" 빼기":" 기록 보기")+'">'+pinImg(o)+'</button>';}).join("");w.scrollLeft=ST.n?9999:y;
   $i("skc").innerHTML=(f?'':'<button data-st="did" aria-pressed="'+on+'">'+(on?"✓ 운동했어요":"운동했어요")+'</button>')+'<button data-st="memo">'+(nt?esc(nt.slice(0,60)):"메모·일정")+'</button>'+(f?'':'<button data-st="opt" aria-expanded="'+ST.o+'">'+(ST.o?"도장 고르기":"도장 모양")+'</button>')+(cal.mark[d]?'<button data-st="mark">'+INKN[cal.mark[d]]+'색 지우기</button>':'');
   $i("str").hidden=ST.o||f;if(!f&&ST.k<0&&!ST.o)stTray();skFit();
 }
 /* 방금 넣은 것만 위에서 내려와 붙게 그림 */
-function skPut(id){ST.n=id;renderCal();ST.n="";}
+function skPut(id){ST.n=id;ST.d=SK;renderCal();}
 function stPut(k){
   var o=stKit(k),id="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),c;if(!o||!SK||SK>today())return;
   c={d:SK,k:k,l:ST.l,c:ST.c,x:.5,y:.6,r:0,z:.84,e:1+Math.floor(Math.random()*4),s:ST.s||o.s};if(o.cu||!STO[o.k])c.t=o.t;
@@ -3163,11 +3166,30 @@ function stPut(k){
 }
 /* 박스 넣기: 처음 간 곳이면 다녀온 박스로, 또 간 곳이면 그날의 운동 기록으로 */
 function bxPut(id){
-  var d=SK,b=boxById(id),s=st(id),e;if(!b||!d||d>today())return;
-  if(czLogos(d,cz.D[d]).indexOf(id)>=0){toast("이미 넣은 박스예요. 위에서 ✕를 누르면 빠져요");return;}
-  if(s!=="v"){ST.w[id]=s;setStatus(id,"v");rec[id].d=d;saveRec();}
-  else{e=newEnt({d:d,c:"wod",b:id,bn:b.n});cal.list.push(e);if(!saveCal()){cal.list.pop();return;}}
-  stats();paint();drawMap();skPut(id);
+  var d=SK;if(!boxById(id)||!d||d>today())return;
+  if(vDays(id).indexOf(d)>=0){toast("이미 넣은 박스예요. 위에서 ✕를 누르면 빠져요");return;}
+  if(vAdd(id,d)){stats();paint();drawMap();}
+}
+/* 다녀온 날: 박스 기록의 첫날과 캘린더의 운동·대회 기록을 합친 것. 상세 화면과 캘린더가 같이 씀 */
+function vIs(e,id){return e.b===id&&(e.c==="wod"||e.c==="race")&&e.d<=today();}
+function vDays(id){var o={},r=rec[id];if(r&&r.s==="v"&&isDay(r.d)&&r.d<=today())o[r.d]=1;cal.list.forEach(function(e){if(vIs(e,id))o[e.d]=1;});return Object.keys(o).sort();}
+function vAdd(id,d){
+  var b=boxById(id),s=st(id),e;if(!b||!isDay(d)||d>today()||vDays(id).indexOf(d)>=0)return false;
+  if(s!=="v"||!isDay(rec[id].d)){if(s!=="v")ST.w[id]=s;setStatus(id,"v");rec[id].d=d;saveRec();}
+  else{e=newEnt({d:d,c:"wod",b:id,bn:b.n});cal.list.push(e);if(!saveCal()){cal.list.pop();return false;}}
+  if(cal.paint[d]===0){delete cal.paint[d];saveCal();}
+  ST.n=id;ST.d=d;if(tab==="cal")renderCal();else czM=d.slice(0,7);   /* 캘린더를 열면 그 달에서 위에서 내려와 박힘 */
+  return true;
+}
+/* 하루를 뺌. 첫날이면 다른 날 가운데 가장 이른 날로 옮김 */
+function vOut(id,d){
+  var l=bxEnts(d,id),r=rec[id],n;cal.list=cal.list.filter(function(e){return l.indexOf(e)<0;});
+  if(r&&r.s==="v"&&r.d===d){
+    n=vDays(id).filter(function(k){return k!==d;})[0];
+    if(n)r.d=n;else{delete r.d;setStatus(id,ST.w[id]==="w"?"w":"n");}
+    saveRec();
+  }
+  saveCal();if(tab==="cal")renderCal();
 }
 function bxEnts(d,id){return cal.list.filter(function(e){return e.b===id&&e.d===d&&(e.c==="wod"||e.c==="race");});}
 /* 적은 것이 없는 기록만 바로 뺄 수 있음. 글이나 별점이 있으면 기록을 열어 보여줌 */
@@ -3176,16 +3198,18 @@ function bxPlain(d,id){
   return !(r&&r.s==="v"&&r.d===d)||!Object.keys(r).some(function(k){return k!=="s"&&k!=="d"&&(Array.isArray(r[k])?r[k].length:r[k]);});
 }
 function bxOut(id){
-  var d=SK,l=bxEnts(d,id),r=rec[id],b=boxById(id),n;
+  var d=SK,l=bxEnts(d,id),r=rec[id],b=boxById(id);
   if(!bxPlain(d,id)){if(l[0]&&!(r&&r.d===d))openEnt(l[0]);else{openPlace(b);ptab="pm";openPlace(b,true);}return;}
-  cal.list=cal.list.filter(function(e){return l.indexOf(e)<0;});
-  if(r&&r.s==="v"&&r.d===d){   /* 다른 날에도 갔으면 그 가운데 첫날로 옮김 */
-    n=cal.list.filter(function(e){return e.b===id&&(e.c==="wod"||e.c==="race")&&e.d<=today();}).map(function(e){return e.d;}).sort()[0];
-    if(n){r.d=n;saveRec();}else setStatus(id,ST.w[id]==="w"?"w":"n");
-    if(rec[id]&&rec[id].s==="w")delete rec[id].d;saveRec();
-  }
-  saveCal();stats();paint();drawMap();renderCal();toast(short(b.n)+" 기록을 뺐어요");
+  vOut(id,d);stats();paint();drawMap();toast(short(b.n)+" 기록을 뺐어요");
 }
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest&&ev.target.closest("[data-vd]"),a,id,b,d,l,r,on;if(!t)return;a=t.getAttribute("data-vd");id=t.getAttribute("data-id");b=boxById(id);if(!b)return;r=rec[id];
+  d=a==="out"?t.getAttribute("data-d"):a==="add"?$i("vdi").value:today();on=vDays(id).indexOf(d)>=0;
+  if(a==="add"){if(!isDay(d)){toast("날짜를 골라 주세요");return;}if(d>today()){toast("아직 오지 않은 날이에요");return;}if(on){toast("이미 캘린더에 있는 날이에요");return;}}
+  if(on){l=bxEnts(d,id);if(l.some(function(e){return e.t||e.m||+e.p||e.f||e.h;})&&!confirm(dText(d)+"에 적은 운동 기록도 지워져요. 뺄까요?"))return;vOut(id,d);toast(dText(d)+" 캘린더에서 뺐어요");}
+  else if(vAdd(id,d))toast(dText(d)+" 캘린더에 박았어요");else return;
+  if(a==="now"&&!on)ptab="pm";refreshAfter(id);if(a==="now"&&!on)toPm();
+});
 function stDel(id){delete cal.st[id];stIx();saveCal();renderCal();}
 document.addEventListener("click",function(ev){
   var t=ev.target.closest&&ev.target.closest("[data-st]"),a,v,id;if(!t)return;a=t.getAttribute("data-st");v=+t.getAttribute("data-v");id=t.getAttribute("data-id");
@@ -3403,7 +3427,9 @@ document.addEventListener("click",function(e){
   else if(act==="feel"){feelOn=!feelOn;if(b)openPlace(b,true);else if(myById(id))openMy(myById(id),true);if(!feelOn){var fb=document.querySelector(".feelb");if(fb)fb.scrollIntoView({block:"center"});}}
   else if(act==="feeladd"){feelAdd(id);}
   else if(act==="ptab"){ptab=t.getAttribute("data-t");if(pbox&&boxById(pbox))openPlace(boxById(pbox),true);}
-  else if(act==="st"){if(!b)return;var sv0=t.getAttribute("data-v");setStatus(id,sv0);if(sv0==="v"&&pbox===id)ptab="pm";refreshAfter(id);if(sv0==="v"&&pbox===id)toPm();}
+  else if(act==="st"){if(!b)return;var sv0=t.getAttribute("data-v"),ve;
+    if(sv0==="v"){if(st(id)!=="v")vAdd(id,today());}
+    else{if(sv0==="n"&&st(id)==="v"&&(ve=cal.list.filter(function(e){return vIs(e,id);})).length){if(!confirm("캘린더에서 다녀온 날 "+vDays(id).length+"일을 모두 뺄까요? 그날 적은 운동 기록도 지워져요."))return;cal.list=cal.list.filter(function(e){return ve.indexOf(e)<0;});saveCal();}setStatus(id,sv0);}if(sv0==="v"&&pbox===id)ptab="pm";refreshAfter(id);if(sv0==="v"&&pbox===id)toPm();}
   else if(act==="star"){var n=+t.getAttribute("data-n");if(!rec[id])return;rec[id].r=rec[id].r===n?0:n;saveRec();refreshAfter(id);}
   else if(act==="tag"){feelSet(id,t.getAttribute("data-t"));}
   else if(act==="del"){CFG.delCustom(id);hidePlace();closeSheet();stats();paint();drawMap();toast("지웠어요");}
@@ -3621,7 +3647,7 @@ document.addEventListener("click",function(e){
   else if(k==="loc")getMe(function(){if(pbox==="wz"&&document.getElementById("wzq"))recStart();});
   else if(k==="box"&&b){
     if(st(id)==="v"){hidePlace();openEnt(newEnt({c:"wod",b:id,bn:b.n,d:today()}));return;}
-    setStatus(id,"v");hidePlace();openPlace(b);ptab="pm";refreshAfter(id);toPm();
+    vAdd(id,today());hidePlace();openPlace(b);ptab="pm";refreshAfter(id);toPm();
   }
   else if(k==="mine"){p=myById(id);if(p)postOpen(p,1);}
   else if(k==="shop"){var s=WZS[+v],q=s&&PX.unproj(s.x,s.y),i=s&&muniAt(s.x,s.y);if(!s)return;

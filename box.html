@@ -723,7 +723,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="138";
+var hayC={},APPV="139";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1444,25 +1444,26 @@ function bmEnd(){
   $i("place").classList.remove("fx");if(m.back)$i("place").classList.remove("out");
 }
 function bjMove(back){
-  var he=document.querySelector("#rbody .hero"),pl=$i("place"),c=pl.querySelector(".bjt"),A=$i("v-rec"),m,h,t,hb,sb,s,n,q,nb,qb,kx,ky,D=620,E="cubic-bezier(.6,0,.2,1)",O="cubic-bezier(.22,.9,.28,1)";
+  var he=document.querySelector("#rbody .hero"),pl=$i("place"),c=pl.querySelector(".bjt"),A=$i("v-rec"),m,h,t,hb,sb,s,n,q,nb,qb,kx,ky,fr,hr,D=620,E="cubic-bezier(.6,0,.2,1)",O="cubic-bezier(.22,.9,.28,1)";
   bmEnd();if(calm()||!he||!c||tab!=="rec")return false;
   he.scrollTop=0;heroT.forEach(clearTimeout);heroT=[];$i("htk").textContent="";he.querySelector("b").textContent=BJ.l.length;
-  pl.classList.add("fx");if(back)pl.classList.add("out");
+  pl.classList.add("fx");if(back){clearTimeout(outT);pl.classList.add("out");}   /* hidePlace의 숨기기가 모션 중간에 카드를 지우지 않게. 끝나면 bmEnd가 숨김 */
   function R(e){return e.getBoundingClientRect();}
-  h=R(he);t=R(c);if(h.bottom<40||h.top>window.innerHeight-40||t.bottom<40){pl.classList.remove("fx");return false;}
+  function G(e,k){return parseFloat(getComputedStyle(e)[k])||0;}
+  h=R(he);t=R(c);if(h.bottom<40||h.top>window.innerHeight-40||t.bottom<40){pl.classList.remove("fx");if(back)outT=setTimeout(function(){pl.classList.remove("out");},240);return false;}
   m=BM={a:[],x:[],c:c,back:back,t:0};c.style.overflow="hidden";
   function an(e,f,d,at,ez,go,hold){if(!e||back&&go)return;var a=e.animate(f,{duration:d,delay:at||0,endDelay:back&&hold||0,easing:ez||"linear",fill:"both"});if(back){a.playbackRate=-1.5;a.play();}m.a.push(a);}
-  s=c.querySelector("svg");hb=R(he.querySelector("svg"));sb=R(s);n=c.querySelector("b");nb=R(n);q=he.querySelector("b");qb=R(q);kx=h.width/t.width;ky=h.height/t.height;
+  s=c.querySelector("svg");hb=R(he.querySelector("svg"));sb=R(s);n=c.querySelector("b");nb=R(n);q=he.querySelector("b");qb=R(q);kx=h.width/t.width;ky=h.height/t.height;fr=G(q,"fontSize")/G(n,"fontSize");hr=G(he,"borderTopLeftRadius");
   /* 카드에 붙은 작은 글은 카드가 움직이는 동안 따로 띄워서 흐리게 함 */
   [].forEach.call(he.querySelectorAll("small,span"),function(e){
     var r=R(e),g=document.createElement("span"),f=getComputedStyle(e);g.textContent=e.textContent;g.setAttribute("aria-hidden","true");
     g.style.cssText="position:fixed;z-index:3;white-space:nowrap;pointer-events:none;color:#121212;left:"+r.left+"px;top:"+r.top+"px";g.style.fontSize=f.fontSize;g.style.fontWeight=f.fontWeight;g.style.fontFamily=f.fontFamily;g.style.lineHeight=f.lineHeight;
     pl.appendChild(g);m.x.push(g);an(g,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY("+(t.top-h.top)+"px)"}],220,0,"ease-out",0,260);
   });
-  an(A,[{opacity:1},{opacity:0}],260,0,"ease-out",0,220);an(he,[{opacity:0},{opacity:0}],D);
-  an(c,[{transformOrigin:"0 0",transform:"translate("+(h.left-t.left)+"px,"+(h.top-t.top)+"px) scale("+kx+","+ky+")"},{transformOrigin:"0 0",transform:"none"}],D,0,E);
-  an(s,[{transformOrigin:"0 0",transform:"translate("+(hb.left-h.left-sb.left+t.left)+"px,"+(hb.top-h.top-sb.top+t.top)+"px) scale("+hb.width/sb.width/kx+","+hb.height/sb.height/ky+")"},{transformOrigin:"0 0",transform:"none"}],D,0,E);
-  an(n,[{transformOrigin:"0 50%",transform:"translate("+(qb.left-h.left-nb.left+t.left)+"px,"+(qb.top+qb.height/2-h.top-nb.top-nb.height/2+t.top)+"px) scale(1.16)"},{transformOrigin:"0 50%",transform:"none"}],D,0,E);
+  an(A,[{opacity:1},{opacity:0}],260,0,"ease-out",0,110);an(he,[{opacity:0},{opacity:0}],D);
+  an(c,[{transformOrigin:"0 0",transform:"translate("+(h.left-t.left)+"px,"+(h.top-t.top)+"px) scale("+kx+","+ky+")",borderRadius:hr/kx+"px / "+hr/ky+"px"},{transformOrigin:"0 0",transform:"none",borderRadius:getComputedStyle(c).borderTopLeftRadius}],D,0,E);   /* 안의 것은 카드와 함께 줄어드니 비율로 나눠 줌 */
+  an(s,[{transformOrigin:"0 0",transform:"translate("+((hb.left-h.left)/kx-sb.left+t.left)+"px,"+((hb.top-h.top)/ky-sb.top+t.top)+"px) scale("+hb.width/sb.width/kx+","+hb.height/sb.height/ky+")"},{transformOrigin:"0 0",transform:"none"}],D,0,E);
+  an(n,[{transformOrigin:"0 50%",transform:"translate("+((qb.left-h.left)/kx-nb.left+t.left)+"px,"+((qb.top+qb.height/2-h.top)/ky-nb.top-nb.height/2+t.top)+"px) scale("+fr/kx+","+fr/ky+")"},{transformOrigin:"0 50%",transform:"none"}],D,0,E);
   ["h1","p",".bjp"].forEach(function(k,i){an(c.querySelector(k),[{opacity:0},{opacity:1}],back?160:300,260+i*50);});
   [].filter.call(pl.querySelectorAll(".bj>*"),function(e){return e!==c&&e.id!=="bjz"&&R(e).top<window.innerHeight;}).forEach(function(e,i){an(e,[{opacity:0,transform:"translateY("+(i?56+i*14:0)+"px)"},{opacity:1,transform:"none"}],back?210:460,230+i*55,back?"ease-out":O);});
   [].forEach.call(pl.querySelectorAll(".bjs.in .bjx"),function(e,i){if(i>15||R(e).top>window.innerHeight)return;an(e,kf(520,function(u,t){return {transform:"scale("+(.5+.5*spr(t,18,.55))+")",opacity:Math.min(1,u*6)};}),520,420+i*32,"linear",1);});

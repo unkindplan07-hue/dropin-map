@@ -105,7 +105,7 @@ h1{font-family:"Black Han Sans",Pretendard,system-ui,sans-serif;letter-spacing:-
 (function(){
   function $(i){return document.getElementById(i);}
   var A=ACCT,cur="",box="",HOME=["home","up","in","pw"];
-  function app(){var n="box.html";try{n=localStorage.getItem("app:next")||n;localStorage.removeItem("app:next");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace(/^box\.html(\?(post|box)=[A-Za-z0-9]+)?$/.test(n)?n:"box.html");}
+  function app(){var n="box.html";try{n=localStorage.getItem("app:next")||n;localStorage.removeItem("app:next");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace(/^box\.html(\?(post|box|qr)=[A-Za-z0-9-]+)?$/.test(n)?n:"box.html");}
   function show(k,err){
     ["home","up","in","pw","vf","prof","mig","wait"].forEach(function(x){$(x).hidden=x!==k;});cur=k;
     document.querySelector('meta[name="theme-color"]').content=k==="home"?"#FF7A3D":getComputedStyle(document.body).backgroundColor;
@@ -193,7 +193,7 @@ h1{font-family:"Black Han Sans",Pretendard,system-ui,sans-serif;letter-spacing:-
 
   /* 시작 */
   if(!A.on){app();return;}
-  if(/[?&]((?:post|box)=[A-Za-z0-9]+)/.test(location.search))try{localStorage.setItem("app:next","box.html?"+RegExp.$1);}catch(_){}
+  if(/[?&]((?:post|box|qr)=[A-Za-z0-9-]+)/.test(location.search))try{localStorage.setItem("app:next","box.html?"+RegExp.$1);}catch(_){}
   var g=A.extBack();
   if(g){show("wait");g.then(function(r){if(r.why==="del"){try{sessionStorage.setItem("app:del","1");sessionStorage.setItem("app:nointro","1");}catch(_){}location.replace("box.html");return;}return next();}).catch(function(x){if(!A.gated()){app();return;}fail("home",x);});return;}
   if(!A.gated()){app();return;}

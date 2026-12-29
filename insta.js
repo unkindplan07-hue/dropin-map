@@ -41,6 +41,7 @@ var INSTA={
  b123:"crossfit.marvel", /* CrossFit Marvel */
  b127:"rocksteadycrossfit", /* CrossFit Rock Steady */
  b131:"crossfit_stepup", /* CrossFit Step Up */
+ b95:"kutagym_magok", /* CrossFit KTG */
  b144:"gimpo_yangchon_crossfitboom", /* CrossFit Boom */
  b145:"crossfit_misa", /* CrossFit Misa */
  b149:"crossfit_guts_yeowol", /* CrossFit Yeowol */

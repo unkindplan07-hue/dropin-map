@@ -18,6 +18,7 @@
 </script>
 <script src="fb.js"></script>
 <script src="acct.js"></script>
+<script src="shutter.js"></script>
 <style>
 :root{--bg:#fff;--ink:#121212;--mut:#666;--line:#D6D6D6;--acc:#FF7A3D;--acct:#C93E00;--accs:#FFF0E8;--fill:#F4F4F4;--inv:#fff;--red:#B3261E;color-scheme:light}
 html[data-dk]{--bg:#121212;--ink:#F2F2F2;--mut:#A6A6A6;--line:#4A4A4A;--acct:#FF8F5E;--accs:#3A2318;--fill:#262626;--inv:#121212;--red:#FF9189;color-scheme:dark}
@@ -28,13 +29,12 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:poi
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1{margin:0;font-size:27px;line-height:1.3;font-weight:800;letter-spacing:-.035em}h1:focus{outline:0}
 p{margin:8px 0 0;color:var(--mut);font-size:15px}
-/* 첫 화면: 시작 화면의 상자가 위로 올라가고 아래에서 단추가 올라옴 */
+/* 첫 화면: 시작 화면의 셔터가 올라가며 나옴 */
 #home{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#FF7A3D;overflow:hidden}
 #art{flex:1;display:grid;place-items:center;min-height:200px;padding:calc(20px + env(safe-area-inset-top,0px)) 0 20px;--bxs:#DD6228}
 #art svg{display:block;width:min(80vw,40vh,340px);aspect-ratio:400/356;overflow:visible}#art .d1,#art .d2{fill:#fff}
 .sh{width:100%;max-width:560px;margin:0 auto;padding:30px 24px calc(24px + env(safe-area-inset-bottom,0px));border-radius:32px 32px 0 0;background:var(--bg)}
-.intro #home{animation:hbg .5s both}.intro #art svg{animation:hart .6s cubic-bezier(.3,.9,.3,1) both}.intro .sh{animation:hsh .55s .05s cubic-bezier(.2,.9,.3,1) both}
-@keyframes hbg{from{background:#FF4F00}}@keyframes hart{from{transform:translateY(17vh) scale(1.12)}}@keyframes hsh{from{transform:translateY(100%)}}
+
 .b{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:10px;padding:8px 20px;border:0;border-radius:28px;background:var(--acc);color:#121212;font-size:17px;font-weight:700;transition:transform .15s,opacity .15s}
 .b:active{transform:scale(.98)}.b:disabled{opacity:.5;cursor:default}.b.k{background:var(--ink);color:var(--inv)}.b.w{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b svg{width:20px;height:20px}.w-kakao{background:#FEE500;color:#191919}.w-naver{background:#03C75A;color:#fff}.w-google{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1.5px #D6D6D6}.w-apple{background:#000;color:#fff}.w-mail{background:var(--ink);color:var(--inv)}html[data-dk] .w-apple{background:#fff;color:#000}.b em,.rd em{position:absolute;padding:2px 8px;border-radius:10px;background:var(--accs);color:var(--acct);font-style:normal;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}.b em{right:14px;top:-9px}
 .rd{display:flex;justify-content:center;gap:22px;margin-top:16px}.rd button{position:relative;display:grid;justify-items:center;gap:4px;min-width:60px;padding:0;border:0;background:none;color:var(--mut);font-size:13px}.rd i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%}.rd svg{width:22px;height:22px}.rd em{top:-10px}.rd button:active i{transform:scale(.95)}.rd button:disabled{opacity:.5}
@@ -55,7 +55,7 @@ html[data-dk] .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg 
 .z{margin-top:auto;padding-top:26px}.ln{display:flex;justify-content:center;flex-wrap:wrap}.ln button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .bx{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:8px;padding:8px 14px;border:0;border-radius:16px;background:var(--fill);text-align:left}.bx.on{background:var(--accs)}.bx b{display:block;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.bx small{display:block;color:var(--mut);font-size:13px}.bx i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#121212;font-style:normal;font-weight:800}.bx img{flex:none;width:42px;height:42px;object-fit:contain}.bx span{flex:1;min-width:0}.bx em{font-style:normal;font-size:14px;font-weight:700;color:var(--mut)}
 #wait{display:grid;place-content:center;justify-items:center;gap:16px;min-height:100vh;min-height:100dvh;text-align:center;font-weight:700}#wait::before{content:"";width:36px;height:36px;border:4px solid var(--fill);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){*,#home,#art svg,.sh{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 @media (min-width:900px){.sh{margin-bottom:auto;border-radius:32px}#art{flex:0 0 auto;margin-top:auto}}
 h1{font-family:"Black Han Sans",Pretendard,system-ui,sans-serif;letter-spacing:-.01em}
 </style>
@@ -199,7 +199,11 @@ h1{font-family:"Black Han Sans",Pretendard,system-ui,sans-serif;letter-spacing:-
   if(!A.gated()){app();return;}
   if(A.acc()){next().catch(function(x){show("home",A.say(x));});return;}
   var w="",it=0;try{w=sessionStorage.getItem("app:why")||"";sessionStorage.removeItem("app:why");it=sessionStorage.getItem("app:lg");sessionStorage.removeItem("app:lg");}catch(_){}
-  if(it)document.body.classList.add("intro");
+  if(it&&window.SHUT){   /* 시작 화면(index.html)의 셔터를 이어받아 올림 */
+    document.body.classList.add("intro");
+    var io=document.createElement("div");io.id="intro";io.setAttribute("aria-hidden","true");io.appendChild(document.querySelector("#art svg").cloneNode(true));SHUT.wrap(io);document.body.appendChild(io);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){SHUT.open(io,it==="2");});});
+  }
   show("home",w==="off"?"이용이 막힌 계정이에요. 카카오톡 채팅방으로 물어봐 주세요":w==="old"?"로그인한 지 오래됐거나 비밀번호가 바뀌었어요. 다시 로그인해 주세요":w==="bye"?"탈퇴했어요. 그동안 고마웠어요":"");
   if(w)$("eh").style.color="var(--ink)";
 })();

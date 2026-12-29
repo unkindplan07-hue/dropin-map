@@ -2,7 +2,8 @@
    움직임은 모두 transform·opacity라 지도를 그리느라 바쁠 때도 끊기지 않음. 세 화면이 이 파일을 같이 씀 */
 (function(){
   var s=document.createElement("style");
-  s.textContent='#intro{position:fixed;inset:0;z-index:200;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
+  /* fixed로 두면 아이폰이 맨 위에 고정된 주황을 시계 줄에 칠하고 셔터가 사라진 뒤에도 남김. 꼭 absolute로 */
+  s.textContent='#intro{position:absolute;inset:0;z-index:200;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
   +'#intro .shade{position:absolute;inset:0;background:rgba(20,14,8,.62)}'
   +'#intro .sht,#intro .shk{position:absolute;inset:0;display:grid;place-items:center}#intro .sht{will-change:transform}#intro .shk{background:#FF4F00}'
   /* 덜컹할 때 아래가 비지 않게 위아래로 조금 넉넉히 */
@@ -30,7 +31,11 @@
     /* 셔터를 올리고 지움. fast거나 셔터를 누르면 세 배 빠르게 */
     open:function(e,fast){
       function rate(){try{e.getAnimations({subtree:true}).forEach(function(a){a.playbackRate=3;});}catch(_){}}
-      function end(){if(e.parentNode)e.remove();}
+      function end(){
+        if(!e.parentNode)return;e.remove();
+        /* 시계 줄 색을 이 화면 색으로 다시 알려 줌 */
+        var m=document.querySelector('meta[name="theme-color"]');if(m){var n=m.cloneNode();m.remove();document.head.appendChild(n);}
+      }
       e.classList.remove("wait");e.classList.add("go");
       if(fast)rate();
       e.addEventListener("pointerdown",rate);

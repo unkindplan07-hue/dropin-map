@@ -713,7 +713,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="134";
+var hayC={},APPV="135";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -2249,8 +2249,7 @@ function heroPlay(){
 function renderRec(){
   var a=allR(),vis=a.filter(function(b){return st(b.id)==="v";}),wish=a.filter(function(b){return st(b.id)==="w";});
   var rated=vis.filter(function(b){return rec[b.id].r;});
-  var ate=my.list.filter(function(p){return p.s==="v"&&SPC[p.c];}).length;
-  var h='<div class="hero"><small>다녀온 박스</small><b>'+vis.length+'</b><span>전국 '+a.length.toLocaleString()+'곳 가운데</span><button class="hbx" data-act="hero" aria-label="뱃지 상자 열기">'+BOXSVG+'</button></div><div class="tiles n2"><div class="tile"><span>가고 싶은 곳</span><b class="num">'+wish.length+'<i>곳</i></b></div><div class="tile"><span>가본 맛집</span><b class="num">'+ate+'<i>곳</i></b></div></div>';
+  var h='<div class="hero"><small>다녀온 박스</small><b>'+vis.length+'</b><span>전국 '+a.length.toLocaleString()+'곳 가운데</span><button class="hbx" data-act="hero" aria-label="뱃지 상자 열기">'+BOXSVG+'</button></div>';
   var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);cnt[k]=(cnt[k]||0)+1;if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;});
   var keys=CFG.order(Object.keys(cnt),cnt,vc).slice(0,CFG.maxBars);
   /* 지역별 개수: 박스와 맛집을 눌러서 바꿔 봄 */

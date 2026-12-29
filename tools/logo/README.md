@@ -30,3 +30,10 @@
 
 ## 6. "올려줘" 다음
 - `logos-ready`를 `main`에 합치고 `git push origin main main:gh-pages`, 실제 주소의 파일이 같은지 확인, `logos-ready` 가지는 지움.
+
+
+## 작업판의 다른 칸 (시간표·인스타·카페/홈페이지)
+주인이 넣어 달라고 할 때만 앱에 옮김. 문서 이름은 로고와 같은 `k`.
+- `times`: `s`(`ok`만 확인 끝), `t` = `{mo,tu,we,th,fr,sa,su,ho}` 시간 글, `a` 사진. `s`가 `ok`인데 `t`가 없으면 `boxes.json`의 `t`를 확인한 것. 앱에서는 `boxinfo.js`의 `cls`.
+- `links`: `i` 인스타 계정(@ 없음)과 `is`, `c` 카페, `h` 공식 홈페이지와 `hs`. `is`, `hs`가 `ok`인 것만. 인스타는 `insta.js`, 카페·홈페이지는 앱에 아직 보여주는 자리가 없음.
+- 담당(`w`)과 메모(`m`)는 `boxes` 문서에 있음. `boxes.json`의 `ap:1`은 앱에 나오는 박스(`SHOW`) 표시.

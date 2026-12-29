@@ -695,8 +695,8 @@ function oldToNew(x,y){
 
 /* 박스 목록: 이름 | 시도 | 동네 | 주소 | 지부 등록 햇수(0=미표기) | 공식 페이지 경로 | 지도 x,y | 시군구 번호 | 표시(1 공식 명단에 없음, 2 영업 확인 필요, 4 대략 위치) */
 var boxes=BOXES.map(function(r,i){return {id:"b"+i,n:r[0],sd:r[1],d:r[2],a:r[3],y:r[4],u:r[5],x:r[6],y2:r[7],m:r[8],f:r[9]||0};}),HID={};
-/* 로고가 있는 박스만 보여줌. 숨긴 박스는 예전 기록, 캘린더, 글에서 이름을 찾을 때만 씀 */
-boxes=boxes.filter(function(b){if(LOGO[b.id])return true;HID[b.id]=b;return false;});
+/* data.js의 SHOW에 적은 박스만 보여줌. 숨긴 박스는 예전 기록, 캘린더, 글에서 이름을 찾을 때만 씀 */
+boxes=boxes.filter(function(b){if(SHOW[b.id])return true;HID[b.id]=b;return false;});
 
 /* ---------- 저장 ---------- */
 function ld(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
@@ -724,7 +724,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="140";
+var hayC={},APPV="141";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1025,7 +1025,7 @@ var CFG={
  ll:function(b){return [PRJ.B0-b.y2/PRJ.K,b.x/(PRJ.C*PRJ.K)+PRJ.L0];},
  posNote:"핀 위치는 주소로 찾은 자리라 실제 건물과 조금 다를 수 있어요. 가기 전에 길찾기로 확인하세요. 별점과 메모는 이 휴대폰에만 저장되는 내 기록이에요.",
  delCustom:function(id){custom=custom.filter(function(c){return c.id!==id;});delete rec[id];sv("cfdi3:custom",custom);saveRec();},
- guide:'<p class="small" style="margin-top:0">로고를 확인한 박스 '+boxes.length+'곳이 나와요. 확인이 끝나는 대로 늘어나요. 문을 닫은 곳이 남아 있을 수 있으니 “영업 확인 필요” 표시가 있으면 먼저 확인하세요. 위치는 Overture Maps와 OpenStreetMap 공개 자료로 찾았어요.</p><p class="small">행정구역 경계는 통계청 2018년 기준이에요. 지도의 빈 곳을 누르면 그 동네 이름과 박스 수가 나와요. 다녀온 동네는 초록색으로 칠해져요.</p><p class="small">빠진 박스는 “박스 직접 추가”로 올릴 수 있어요.</p>'
+ guide:'<p class="small" style="margin-top:0">지금은 '+(boxes.length===1?esc(boxes[0].n)+' 한 곳만':'박스 '+boxes.length+'곳이')+' 나와요. 정보를 확인하는 대로 늘어나요. 문을 닫은 곳이 남아 있을 수 있으니 “영업 확인 필요” 표시가 있으면 먼저 확인하세요. 위치는 Overture Maps와 OpenStreetMap 공개 자료로 찾았어요.</p><p class="small">행정구역 경계는 통계청 2018년 기준이에요. 지도의 빈 곳을 누르면 그 동네 이름과 박스 수가 나와요. 다녀온 동네는 초록색으로 칠해져요.</p><p class="small">빠진 박스는 “박스 직접 추가”로 올릴 수 있어요.</p>'
 };
 var tab="map",lshow=120,pbox=null;
 /* 박스 로고 목록(LOGO)은 data.js에 있음 */
@@ -2279,7 +2279,7 @@ function heroPlay(){
 function renderRec(){
   var a=allR(),vis=a.filter(function(b){return st(b.id)==="v";}),wish=a.filter(function(b){return st(b.id)==="w";});
   var rated=vis.filter(function(b){return rec[b.id].r;});
-  var h='<div class="hero"><small>다녀온 박스</small><b>'+vis.length+'</b><span>전국 '+a.length.toLocaleString()+'곳 가운데</span><button class="hbx" data-act="hero" aria-label="뱃지 상자 열기">'+BOXSVG+'</button></div>';
+  var h='<div class="hero"><small>다녀온 박스</small><b>'+vis.length+'</b><span>지도에 '+all().length.toLocaleString()+'곳이 나와요</span><button class="hbx" data-act="hero" aria-label="뱃지 상자 열기">'+BOXSVG+'</button></div>';
   var cnt={},vc={};a.forEach(function(b){var k=CFG.regionOf(b);cnt[k]=(cnt[k]||0)+1;if(st(b.id)==="v")vc[k]=(vc[k]||0)+1;});
   var keys=CFG.order(Object.keys(cnt),cnt,vc).slice(0,CFG.maxBars);
   /* 지역별 개수: 박스와 맛집을 눌러서 바꿔 봄 */
@@ -3667,7 +3667,7 @@ function hdlDraw(){
   if(h!==HDK){HDK=h;$i("hdl").innerHTML=h;if(HDB!==!!B)$i("hdl").scrollLeft=0;HDB=!!B;}
 }
 /* 서랍 안에서 검색: 검색칸은 누른 자리에 두고 서랍이 위로 커지며 결과가 나옴. 글자판이 올라오면 그 바로 위에 붙음 */
-var DS=false,DSM=false,DSW=["강남","마곡","인천","김포"];
+var DS=false,DSM=false,DSW=["강남","마곡","인천","김포","부평"].filter(function(w){return boxes.some(function(b){return (b.sd+b.d+b.a).indexOf(w)>=0;});}).slice(0,4);
 function dsOpen(){if(DS)return;DS=true;openRegs(false);document.body.classList.add("hs");dsDraw();dsKb();navq();}
 function dsOff(){if(!DS)return;DS=false;document.body.classList.remove("hs","hk");navq();if(DSM){DSM=false;setTimeout(measure,350);}}
 function dsEnd(){qs=qi.value="";dsOff();qi.blur();homeSync();paint();renderNear();}

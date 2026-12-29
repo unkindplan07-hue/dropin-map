@@ -1,13 +1,15 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v125";
+var V="dropin-v126";
 var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","acct.js","login.html","shutter.js","terms.html","privacy.html","dropin.js","insta.js","logos/b235.webp","logos/b235-l.webp","logos/b235-p.webp","logos/b235-c.webp",
   "logos/b2.webp","logos/b2-l.webp","logos/b2-p.webp","logos/b2-c.webp",
   "logos/b28.webp","logos/b28-l.webp","logos/b28-p.webp","logos/b28-c.webp",
   "logos/b95.webp","logos/b95-l.webp","logos/b95-p.webp","logos/b95-c.webp",
+  "logos/b99.webp","logos/b99-l.webp","logos/b99-p.webp","logos/b99-c.webp",
   "logos/b144.webp","logos/b144-l.webp","logos/b144-p.webp","logos/b144-c.webp",
   "logos/b206.webp","logos/b206-l.webp","logos/b206-p.webp","logos/b206-c.webp",
   "logos/b261.webp","logos/b261-l.webp","logos/b261-p.webp","logos/b261-c.webp",
   "logos/b262.webp","logos/b262-l.webp","logos/b262-p.webp","logos/b262-c.webp",
+  "logos/b263.webp","logos/b263-l.webp","logos/b263-p.webp","logos/b263-c.webp",
   "logos/b511.webp","logos/b511-l.webp","logos/b511-p.webp","logos/b511-c.webp",
   "dong.js","kr-detail.js","manifest.webmanifest","fonts/fonts.css",
   "icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];

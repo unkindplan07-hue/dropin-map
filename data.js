@@ -4,6 +4,6 @@ var PRJ={K:170.0,L0:124.55,B0:38.72,C:0.8090169943749475};
 
 /* 로고가 있는 박스만 지도, 목록, 검색에 나옴. 나머지는 위 BOXES에 그대로 두되 숨김(번호가 바뀌면 예전 기록과 공유 주소가 어긋남).
    박스를 더하려면 logos/에 그림 네 장(이름.webp, -l, -p, -c)을 넣고 여기와 sw.js의 CORE에 적으면 됨 */
-var LOGO={b2:"logos/b2.webp",b28:"logos/b28.webp",b95:"logos/b95.webp",b144:"logos/b144.webp",b206:"logos/b206.webp",b235:"logos/b235.webp",b261:"logos/b261.webp",b262:"logos/b262.webp",b475:"logos/b235.webp",b511:"logos/b511.webp"};
+var LOGO={b2:"logos/b2.webp",b28:"logos/b28.webp",b95:"logos/b95.webp",b99:"logos/b99.webp",b144:"logos/b144.webp",b206:"logos/b206.webp",b235:"logos/b235.webp",b261:"logos/b261.webp",b262:"logos/b262.webp",b263:"logos/b263.webp",b329:"logos/b99.webp",b475:"logos/b235.webp",b511:"logos/b511.webp"};
 /* 검은 로고: 어두운 화면의 상세 배경에서는 밝게 뒤집어 보임 */
-var LOGOK={b144:1,b206:1,b261:1,b262:1,b511:1};
+var LOGOK={b99:1,b144:1,b206:1,b261:1,b262:1,b329:1,b511:1};

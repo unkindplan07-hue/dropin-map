@@ -723,7 +723,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="137";
+var hayC={},APPV="138";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1221,16 +1221,16 @@ function vTxt(id,d){var e=vSrc(id,d),r=rec[id]||{};return e?{w:e.m,m:e.n||"",k:e
 function vHas(id,d){return bxEnts(d,id).some(function(e){return e.t||e.m||e.n||+e.p||e.f||e.h;})||(rec[id]||{}).d===d&&!!(rec[id].w||rec[id].m&&!(ST.w[id]==="w"&&vDays(id).length<2));}
 function vdBody(b){
   var x=vTxt(b.id,vdD),I=' data-id="'+b.id+'" data-k="'+x.k+'"';
-  return (vdD?'<p class="vdm"><span>'+(qrOn(b.id,vdD)?'✓ QR로 인증한 날이에요':'✓ 캘린더에 표시했어요')+'</span><button data-vd="out" data-d="'+vdD+'" data-id="'+b.id+'">이 날짜 빼기</button></p>':'')
+  return (vdD?'<p class="vdm"><span>'+(qrOn(b.id,vdD)?'✓ QR로 인증한 날이에요':'QR 없이 남긴 예전 기록이에요')+'</span><button data-vd="out" data-d="'+vdD+'" data-id="'+b.id+'">이 날짜 빼기</button></p>':'')
     +'<label class="fld">그날 와드<textarea class="wod" rows="6" maxlength="3000" data-vf="w"'+I+' placeholder="예)&#10;Fran&#10;21-15-9&#10;스러스터 43kg&#10;풀업&#10;&#10;기록 5분 30초 · Rx">\n'+esc(x.w)+'</textarea></label><label class="fld">메모<textarea rows="3" maxlength="400" data-vf="m"'+I+' placeholder="코치, 분위기, 시설, 다시 갈지 등">'+esc(x.m)+'</textarea></label>';
 }
-/* 날짜 고르는 작은 달력. 이 박스에 기록한 날에 점이 찍힘 */
+/* 날짜 고르는 작은 달력. 기록한 날만 고를 수 있음. 이 박스에 기록한 날에 점이 찍힘 */
 function vcDraw(){
   var e=$i("vcal"),b=VC&&boxById(pbox),was=!e.hidden,y,m,n,w,i,d,T=today(),h,D;if(!b){VC="";if(was){e.hidden=true;e.innerHTML="";}return;}
   y=+VC.slice(0,4);m=+VC.slice(5);n=new Date(y,m,0).getDate();w=new Date(y,m-1,1).getDay();D=vDays(b.id);
   h='<div class="mmb" role="dialog" aria-modal="true" aria-label="다녀온 날 고르기" tabindex="-1"><div class="vch"><button data-vc="-1" aria-label="지난달">'+ic('<path d="M15 5l-7 7 7 7"/>')+'</button><b aria-live="polite">'+y+'년 '+m+'월</b><button data-vc="1" aria-label="다음 달"'+(VC>=T.slice(0,7)?' disabled':'')+'>'+ic('<path d="M9 5l7 7-7 7"/>')+'</button><button data-vc="x" aria-label="닫기">✕</button></div><div class="vcg">'+"일월화수목금토".split("").map(function(x){return '<i aria-hidden="true">'+x+'</i>';}).join("");
   for(i=0;i<w;i++)h+='<span></span>';
-  for(i=1;i<=n;i++){d=VC+"-"+(i<10?"0":"")+i;h+='<button data-vc="d" data-d="'+d+'"'+(d>T?' disabled':'')+' class="'+(D.indexOf(d)>=0?'dot':'')+(d===T?' t':'')+'" aria-pressed="'+(d===vdD)+'" aria-label="'+dText(d)+(D.indexOf(d)>=0?', 기록 있음':'')+'">'+i+'</button>';}
+  for(i=1;i<=n;i++){d=VC+"-"+(i<10?"0":"")+i;h+='<button data-vc="d" data-d="'+d+'"'+(D.indexOf(d)<0?' disabled':'')+' class="'+(D.indexOf(d)>=0?'dot':'')+(d===T?' t':'')+'" aria-pressed="'+(d===vdD)+'" aria-label="'+dText(d)+(D.indexOf(d)>=0?', 기록 있음':'')+'">'+i+'</button>';}
   e.innerHTML=h+'</div><p class="vcl"><i></i>기록한 날</p></div>';e.hidden=false;if(!was)e.firstChild.focus({preventScroll:true});
 }
 function vcShut(){VC="";vcDraw();navq();}
@@ -1269,9 +1269,9 @@ function placeHtml(b){
   return h;
 }
 function placeBar(b){
-  /* 오늘 다녀왔는지로 켜지고 꺼짐. 전에 간 박스를 또 가도 오늘 칸에 새로 박힘 */
-  var l=vDays(b.id),on=l.indexOf(today())>=0;
-  return '<div class="b3"><button class="sb'+(on?' v':'')+'" data-vd="now" data-id="'+b.id+'" aria-pressed="'+on+'">'+(on?ic('<path d="M5 13l4 4L19 7"/>')+'오늘 다녀왔어요':st(b.id)==="v"?'오늘도 다녀왔어요':'다녀왔어요')+'</button><a class="bt pri" href="'+esc(navUrl(b))+'" target="_blank" rel="noopener">길찾기</a></div>';
+  /* 오늘 QR로 인증했는지로 켜짐. 켜는 것은 QR을 찍어야만 됨 */
+  var on=qrOn(b.id,today())&&vDays(b.id).indexOf(today())>=0;
+  return '<div class="b3"><button class="sb'+(on?' v':'')+'" data-vd="now" data-id="'+b.id+'" aria-pressed="'+on+'">'+(on?ic('<path d="M5 13l4 4L19 7"/>')+'오늘 다녀왔어요':QRI+'QR 찍고 다녀왔어요')+'</button><a class="bt pri" href="'+esc(navUrl(b))+'" target="_blank" rel="noopener">길찾기</a></div>';
 }
 var ptab="ti",eaF="",clD="";   /* 박스 상세: 보고 있는 탭(ti 수업 시간, ea 맛집, st 이야기, pm 내 기록), 맛집 종류, 시간표 요일 */
 function openPlace(b,keep){
@@ -2291,7 +2291,7 @@ function renderRec(){
   h+='<div class="h2">내 장소<span>'+(my.list.length?'다녀옴 '+mv.length+' · 가고싶어요 '+(my.list.length-mv.length):'')+'</span></div>'+(my.list.length?'<div class="cardw">'+mv.concat(my.list.filter(function(p){return p.s!=="v";})).slice(0,5).map(myRow).join("")+'</div>':'<p class="small">찾기 탭에서 지도를 길게 눌러 식당·카페 같은 곳을 저장할 수 있어요.</p>');
   var recent=vis.slice().sort(function(x,y){return String(rec[y.id].d||"").localeCompare(String(rec[x.id].d||""));}).slice(0,5);
   h+='<div class="h2">최근에 다녀온 곳</div>';
-  h+=recent.length?'<div class="cardw">'+recent.map(function(b){var r=rec[b.id];return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(r.d?' · '+esc(r.d):'')+'</span></span>'+(r.r?'<span class="num stv">★ '+r.r+'</span>':'')+'</button>';}).join("")+'</div>':'<p class="small">박스 상세에서 “다녀왔어요”를 누르면 여기에 쌓여요.</p>';
+  h+=recent.length?'<div class="cardw">'+recent.map(function(b){var r=rec[b.id];return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+(r.d?' · '+esc(r.d):'')+'</span></span>'+(r.r?'<span class="num stv">★ '+r.r+'</span>':'')+'</button>';}).join("")+'</div>':'<p class="small">박스에 붙은 QR을 찍으면 여기에 쌓여요.</p>';
   rated.sort(function(x,y){return rec[y.id].r-rec[x.id].r;});
   if(rated.length)h+='<div class="h2">내 별점 순</div><div class="cardw">'+rated.slice(0,6).map(function(b){return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+'</span></span><span class="num stv">★ '+rec[b.id].r+'</span></button>';}).join("")+'</div>';
   if(wish.length)h+='<div class="h2">가고싶어요</div><div class="cardw">'+wish.slice(0,20).map(function(b){return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+'</span></span><i class="sm w">★</i></button>';}).join("")+'</div>';
@@ -2938,7 +2938,7 @@ function calDays(){
 function entRow(e){
   var past=e.c==="plan"&&e.d<=today(),g=dGap(e.d),sub=[EK[e.c][1]];if(e.h)sub.push(e.h);if(e.b&&e.t)sub.push(e.bn);
   if(e.c==="plan"||e.c==="race")sub.push(g===0?"오늘":g>0?"D-"+g:"지난 일정");
-  return '<div class="er"><button class="lr" data-cal="edit" data-id="'+e.id+'"><span class="mi e-'+e.c+'" style="width:44px;height:44px;font-size:21px">'+EK[e.c][0]+'</span><span class="lr-t"><b>'+esc(entName(e))+'</b><span>'+esc(sub.join(" · "))+'</span>'+(e.m&&entName(e)!==e.m.split("\n")[0]?'<span>'+esc(e.m.replace(/\n+/g," / ").slice(0,80))+'</span>':'')+'</span>'+(e.f?'<span style="font-size:20px" title="'+MOODN[e.f-1]+'">'+MOOD[e.f-1]+'</span>':'')+'</button>'+(past?'<button class="btn go did" data-cal="did" data-id="'+e.id+'">다녀왔어요로 바꾸기</button>':'')+'</div>';
+  return '<div class="er"><button class="lr" data-cal="edit" data-id="'+e.id+'"><span class="mi e-'+e.c+'" style="width:44px;height:44px;font-size:21px">'+EK[e.c][0]+'</span><span class="lr-t"><b>'+esc(entName(e))+'</b><span>'+esc(sub.join(" · "))+'</span>'+(e.m&&entName(e)!==e.m.split("\n")[0]?'<span>'+esc(e.m.replace(/\n+/g," / ").slice(0,80))+'</span>':'')+'</span>'+(e.f?'<span style="font-size:20px" title="'+MOODN[e.f-1]+'">'+MOOD[e.f-1]+'</span>':'')+'</button>'+(past?'<button class="btn go did" data-cal="did" data-id="'+e.id+'">운동했어요로 바꾸기</button>':'')+'</div>';
 }
 function dayRow(o){
   if(o.k==="e")return entRow(o.e);
@@ -2963,8 +2963,8 @@ var INKN=["","","분홍","파랑"];
 function czCls(d,x){var v=cal.mark[d];return czOn(d,x)?"l1"+(v?v===2?" ec":" hc":""):v?v===2?"ev":"hr":x&&x.plan?"lp":"";}
 /* 보라색 원: 글이나 장소 기록이 있는 날 */
 function czNote(x){return !!x&&x.a.some(function(o){return o.k==="e"?!isPlan(o.e)&&(o.e.m||o.e.t&&o.e.c==="memo"):o.k==="b"?o.r.w:o.k==="p";});}
-/* 그날 다녀온 박스 가운데 로고가 있는 곳들. 년 보기는 첫 곳만 */
-function czLogos(d,x){var l=[];if(x&&d<=today())x.a.forEach(function(o){var id=o.k==="b"?o.b.id:o.k==="e"&&(o.e.c==="wod"||o.e.c==="race")?o.e.b:"";if(LOGO[id]&&l.indexOf(id)<0)l.push(id);});return l;}
+/* 그날 QR로 인증한 박스 가운데 로고가 있는 곳들. 년 보기는 첫 곳만 */
+function czLogos(d,x){var l=[];if(x&&d<=today())x.a.forEach(function(o){var id=o.k==="b"?o.b.id:o.k==="e"&&(o.e.c==="wod"||o.e.c==="race")?o.e.b:"";if(LOGO[id]&&qrOn(id,d)&&l.indexOf(id)<0)l.push(id);});return l;}
 function czLogo(d,x){return czLogos(d,x)[0]||"";}
 /* 박스를 다녀온 날인지. 년 보기에서 로고 대신 작은 체크로 보임 */
 function czBox(d,x){return !!x&&d<=today()&&x.a.some(function(o){return o.k==="b"||o.k==="e"&&(o.e.c==="wod"||o.e.c==="race")&&!!o.e.b;});}
@@ -3108,7 +3108,7 @@ var STI=[["주황","#DD4A12","#FF8F5E"],["파랑","#1F4FA8","#8CB4FF"],["분홍"
   STO={pr:"f",mu:"o",du:"o",sn:"o",cl:"o",rx:"r",ok:"f",pu:"o",tb:"o",go:"r",dl:"o",kb:"o",wb:"o",bj:"o",rc:"o",hs:"r"},   /* 118 버전에서 찍은 도장의 테두리. 모양을 바꿔도 예전 것은 찍은 그대로 */
   /* 테두리: 이름, 안쪽 그림의 크기와 위아래 자리 */
   STS={o:["원",1,0],r:["네모",1,0],f:["꽃",.94,0],h:["육각",.98,0],d:["방패",.9,-14],b:["별",.84,0],p:["원판",.82,0],t:["표",1,0],w:["월계관",.8,-4],k:["케틀벨",.74,38]},
-  ST=(function(o){o=o&&typeof o==="object"?o:{};return {l:o.v===2&&STL[o.l]?+o.l:1,c:STU.indexOf(o.c)<0?8:o.c,s:STS.hasOwnProperty(o.s)?o.s:"",k:o.k>=-1&&o.k<=STG.length?Math.floor(o.k):0,o:false,n:"",w:{}};})(ld("cfdi3:stset",{}));
+  ST=(function(o){o=o&&typeof o==="object"?o:{};return {l:o.v===2&&STL[o.l]?+o.l:1,c:STU.indexOf(o.c)<0?8:o.c,s:STS.hasOwnProperty(o.s)?o.s:"",k:o.k>=0&&o.k<=STG.length?Math.floor(o.k):0,o:false,n:"",w:{}};})(ld("cfdi3:stset",{}));
 function stSet(){sv("cfdi3:stset",{v:2,l:ST.l,c:ST.c,s:ST.s,k:ST.k});}
 /* 날짜 → 찍은 순서대로 도장 번호 */
 function stIx(){STD={};Object.keys(cal.st).sort(function(a,b){return a<b?-1:1;}).forEach(function(id){var d=cal.st[id].d;(STD[d]=STD[d]||[]).push(id);});}
@@ -3197,17 +3197,11 @@ function pinHtml(d,x){
 }
 /* ---------- 날짜 창: 고르면 바로 그날에 들어감 ---------- */
 function stMy(){return Object.keys(cal.kit).sort().reverse().map(stKit);}
-/* 자주 간 곳, 저장한 곳, 나머지 순서 */
-function stBoxes(){
-  var n={};Object.keys(cz.D).forEach(function(d){czLogos(d,cz.D[d]).forEach(function(id){n[id]=(n[id]||0)+1;});});
-  function v(b){return (n[b.id]||0)*2+(st(b.id)==="w"?1:0);}
-  return all().filter(function(b){return LOGO[b.id];}).map(function(b,i){return [b,i];}).sort(function(a,b){return v(b[0])-v(a[0])||a[1]-b[1];}).map(function(a){return a[0];});
-}
 function stTray(top){
-  var w=$i("stw"),g=$i("stg"),x=top?0:w.scrollLeft,gx=g.scrollLeft,my=ST.k===STG.length,has=czLogos(SK,cz.D[SK]);
-  g.innerHTML=["박스"].concat(STG.map(function(q){return q[0];}),"내 도장").map(function(n,i){return '<button role="tab" data-st="cat" data-v="'+(i-1)+'" aria-selected="'+(i-1===ST.k)+'">'+n+'</button>';}).join("");g.scrollLeft=gx;
-  $i("stc").hidden=ST.k<0;$i("stc").innerHTML=STU.map(function(i){return '<button data-st="ink" data-v="'+i+'" aria-pressed="'+(i===ST.c)+'" aria-label="'+STI[i][0]+'"><em style="background:'+(STI[i][3]?"linear-gradient(135deg,"+STI[i][3].join(",")+")":STI[i][1])+'"></em></button>';}).join("");
-  w.innerHTML=ST.k<0?stBoxes().map(function(b){return '<button data-st="bx" data-id="'+b.id+'"'+(has.indexOf(b.id)<0?'':' class="in"')+' aria-label="'+esc(b.n)+' 다녀옴">'+logoI(b.id,"-c")+'<span>'+esc(short(b.n).slice(0,12))+'</span></button>';}).join(""):
+  var w=$i("stw"),g=$i("stg"),x=top?0:w.scrollLeft,gx=g.scrollLeft,my=ST.k===STG.length;
+  g.innerHTML=STG.map(function(q){return q[0];}).concat("내 도장").map(function(n,i){return '<button role="tab" data-st="cat" data-v="'+i+'" aria-selected="'+(i===ST.k)+'">'+n+'</button>';}).join("");g.scrollLeft=gx;
+  $i("stc").innerHTML=STU.map(function(i){return '<button data-st="ink" data-v="'+i+'" aria-pressed="'+(i===ST.c)+'" aria-label="'+STI[i][0]+'"><em style="background:'+(STI[i][3]?"linear-gradient(135deg,"+STI[i][3].join(",")+")":STI[i][1])+'"></em></button>';}).join("");
+  w.innerHTML=
     (my?'<button data-st="new" class="p"><span>+ 만들기</span></button>':"")+(my?stMy():STG[ST.k][1]).map(function(o){return '<button data-st="put" data-k="'+o.k+'" aria-label="'+esc(o.n)+' 도장"><img alt="" draggable="false" src="'+stImg(stAs(o,ST.s),ST.l,ST.c,2)+'"><span>'+esc(o.n)+'</span></button>';}).join("");w.scrollLeft=x;
 }
 /* 도장 모양: 찍히는 느낌, 테두리, 만든 도장 빼기 */
@@ -3239,7 +3233,7 @@ function skDraw(){
   $i("skd").textContent=dText(d);$i("sks").textContent=bx.concat(n?"도장 "+n+"개":[],!f&&qrDay(d,x)?"QR 인증":[]).join(" · ")||(f?"아직 오지 않은 날":"아래에서 고르면 바로 들어가요");
   w.hidden=!l.length;w.innerHTML=l.map(function(o){var b=o.b&&boxById(o.b),k=!b||bxPlain(d,o.b),t=b?b.n:stOne(cal.st[o.s]).n+" 도장";return '<button data-st="'+(b?"out":"del")+'" data-id="'+(o.b||o.s)+'" class="'+(k?"x":"")+(ST.n===(o.b||o.s)&&d===ST.d?" new":"")+'" aria-label="'+esc(t)+(k?" 빼기":" 기록 보기")+'">'+pinImg(o)+'</button>';}).join("");w.scrollLeft=ST.n?9999:y;
   $i("skc").innerHTML=(f?'':'<button data-st="did" aria-pressed="'+on+'">'+(on?"✓ 운동했어요":"운동했어요")+'</button>')+'<button data-st="memo">'+(nt?esc(nt.slice(0,60)):"메모·일정")+'</button>'+(f?'':'<button data-st="opt" aria-expanded="'+ST.o+'">'+(ST.o?"도장 고르기":"도장 모양")+'</button>')+(cal.mark[d]?'<button data-st="mark">'+INKN[cal.mark[d]]+'색 지우기</button>':'');
-  $i("str").hidden=ST.o||f;if(!f&&ST.k<0&&!ST.o)stTray();skFit();
+  $i("str").hidden=ST.o||f;skFit();
 }
 /* 방금 넣은 것만 위에서 내려와 붙게 그림 */
 function skPut(id){ST.n=id;ST.d=SK;renderCal();}
@@ -3249,11 +3243,6 @@ function stPut(k){
   cal.st[id]=c;stIx();if(!saveCal()){delete cal.st[id];stIx();return;}skPut(id);
 }
 /* 박스 넣기: 처음 간 곳이면 다녀온 박스로, 또 간 곳이면 그날의 운동 기록으로 */
-function bxPut(id){
-  var d=SK;if(!boxById(id)||!d||d>today())return;
-  if(vDays(id).indexOf(d)>=0){toast("이미 넣은 박스예요. 위에서 ✕를 누르면 빠져요");return;}
-  if(vAdd(id,d)){stats();paint();drawMap();}
-}
 /* 다녀온 날: 박스 기록의 첫날과 캘린더의 운동·대회 기록을 합친 것. 상세 화면과 캘린더가 같이 씀 */
 function vIs(e,id){return e.b===id&&(e.c==="wod"||e.c==="race")&&e.d<=today();}
 function vDays(id){var o={},r=rec[id];if(r&&r.s==="v"&&isDay(r.d)&&r.d<=today())o[r.d]=1;cal.list.forEach(function(e){if(vIs(e,id))o[e.d]=1;});return Object.keys(o).sort();}
@@ -3279,6 +3268,8 @@ function vOut(id,d){
   }
   saveCal();if(tab==="cal")renderCal();
 }
+/* 빼기 전에 묻기: QR 인증은 다시 찍어야 돌아오고, 적은 글은 같이 지워짐 */
+function vOk(id,d){var q=qrOn(id,d),h=vHas(id,d);return !q&&!h||confirm(dText(d)+" 기록을 뺄까요?"+(h?" 그날 적은 글도 지워져요.":"")+(q?" QR 인증도 없어져서 "+(d===today()?"다시 찍어야 해요.":"되돌릴 수 없어요."):""));}
 function bxEnts(d,id){return cal.list.filter(function(e){return e.b===id&&e.d===d&&(e.c==="wod"||e.c==="race");});}
 /* 적은 것이 없는 기록만 바로 뺄 수 있음. 글이나 별점이 있으면 기록을 열어 보여줌 */
 function bxPlain(d,id){
@@ -3288,23 +3279,22 @@ function bxPlain(d,id){
 function bxOut(id){
   var d=SK,l=bxEnts(d,id),r=rec[id],b=boxById(id);
   if(!bxPlain(d,id)){if(l[0]&&!(r&&r.d===d))openEnt(l[0]);else{openPlace(b);vdD=d;toPm();}return;}
-  vOut(id,d);stats();paint();drawMap();toast(short(b.n)+" 기록을 뺐어요");
+  if(!vOk(id,d))return;vOut(id,d);stats();paint();drawMap();toast(short(b.n)+" 기록을 뺐어요");
 }
 document.addEventListener("click",function(ev){
   var t=ev.target.closest&&ev.target.closest("[data-vd]"),a,id,b,d,l,r,on;if(!t)return;a=t.getAttribute("data-vd");id=t.getAttribute("data-id");b=boxById(id);if(!b)return;r=rec[id];
   d=a==="out"?t.getAttribute("data-d"):today();on=vDays(id).indexOf(d)>=0;
-  if(on){   /* 다녀왔어요를 다시 누르거나 이 날짜 빼기 */
-    if(vHas(id,d)&&!confirm(dText(d)+"에 적은 기록도 지워져요. "+(a==="now"?"다녀왔어요를 취소할까요?":"뺄까요?")))return;
-    vOut(id,d);toast(dText(d)+" 기록을 뺐어요");
-  }else if(vAdd(id,d)){vdD=d;toast(dText(d)+" 캘린더에 박았어요");}else return;
-  refreshAfter(id);if(a==="now"&&!on)toPm(true);
+  if(a==="now"&&!(on&&qrOn(id,d))){qrNeed(b);return;}if(!on)return;
+  /* 켜진 다녀왔어요를 다시 누르거나 이 날짜 빼기 */
+  if(!vOk(id,d))return;
+  vOut(id,d);toast(dText(d)+" 기록을 뺐어요");refreshAfter(id);
 });
-/* 날짜 고르기: 고른 날의 기록을 보여주고, 처음 고른 날이면 캘린더에도 표시 */
+/* 날짜 고르기: 고른 날의 기록을 보여줌 */
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-vc]"),k,b=boxById(pbox),d;if(e.target.id==="vcal"){vcShut();return;}if(!t||!b)return;k=t.getAttribute("data-vc");
   if(k==="open"){VC=(vdD||today()).slice(0,7);vcDraw();}
   else if(k==="x")vcShut();
-  else if(k==="d"){d=t.getAttribute("data-d");if(vDays(b.id).indexOf(d)<0){if(!vAdd(b.id,d))return;toast(dText(d)+" 캘린더에 표시했어요");}vdD=d;vcShut();refreshAfter(b.id);}
+  else if(k==="d"){d=t.getAttribute("data-d");if(vDays(b.id).indexOf(d)<0)return;vdD=d;vcShut();refreshAfter(b.id);}
   else{d=new Date(+VC.slice(0,4),+VC.slice(5)-1+ +k,1);VC=dStr(d).slice(0,7);vcDraw();}
 });
 document.addEventListener("input",function(e){
@@ -3316,15 +3306,18 @@ document.addEventListener("input",function(e){
 /* ---------- QR 인증: 박스에 붙은 QR을 찍고 박스 근처에 있으면 오늘 다녀온 날로 표시하고 인증 표시를 붙임 ----------
    QRM["b235/2026-12-30"]=1 (2는 연습용). QR: 지금 뜬 창 {b,t,k:상태,m}. QC: 카메라 */
 var QRM=ld("cfdi3:qr",{})||{},QR=null,QC=null;
+var QRI=ic('<path d="M4 8.500V6a2 2 0 0 1 2-2h2.500M15.500 4H18a2 2 0 0 1 2 2v2.500M20 15.500V18a2 2 0 0 1-2 2h-2.500M8.500 20H6a2 2 0 0 1-2-2v-2.500M8.500 8.500h3v3h-3zM14.500 8.500h1M14.500 11.500h1M8.500 14.500h1M12 14.500h3.500"/>');
 function qrOn(id,d){return !!QRM[id+"/"+d];}
 function qrDay(d,x){return !!x&&x.a.some(function(o){var id=o.k==="b"?o.b.id:o.k==="e"?o.e.b:"";return !!id&&qrOn(id,d);});}
 function qrHash(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return (x<16?"0":"")+x.toString(16);}).join("");});}
+/* 다녀왔어요를 누르면: QR이 있는 박스는 카메라를 열고, 아직 없는 박스는 알려 줌 */
+function qrNeed(b){if(QRK.some(function(k){return k.b===b.id;}))qcOpen();else{QR={b:b,k:"none"};qrDraw();navq();}}
 function qrGo(code){
   code=String(code).toLowerCase();
   (window.crypto&&crypto.subtle?qrHash(code):Promise.reject()).then(function(h){
     var k=QRK.filter(function(x){return x.h===h&&code.indexOf(x.b+"-")===0;})[0],b=k&&boxById(k.b);
     if(!b){QR={k:"bad"};qrDraw();navq();return;}
-    openPlace(b);QR={b:b,t:k.t,k:qrOn(b.id,today())?"done":"ask"};qrDraw();navq();
+    openPlace(b);QR={b:b,t:k.t,k:qrOn(b.id,today())&&vDays(b.id).indexOf(today())>=0?"done":"ask"};qrDraw();navq();
   }).catch(function(){QR={k:"bad"};qrDraw();navq();});
 }
 function qrDraw(){
@@ -3333,9 +3326,10 @@ function qrDraw(){
   h='<div class="mmb" role="dialog" aria-modal="true" aria-label="QR 인증" tabindex="-1"><button class="qx" data-qr="x" aria-label="닫기">✕</button>';
   if(b)h+='<div class="ql'+(q.k==="ok"?" in":"")+'">'+(LOGO[b.id]?'<img src="'+LOGO[b.id].replace(".webp","-l.webp")+'" alt="">':'<b>'+esc(pmark(b.n))+'</b>')+(q.k==="ok"||q.k==="done"?'<i>✓</i>':'')+'</div>';
   if(q.k==="bad")h+='<h2>맞지 않는 QR이에요</h2><p>박스에 붙어 있는 드랍인더박스 QR인지 확인해 주세요. 예전 QR이면 새것으로 바뀌었을 수 있어요.</p>'+B("scan","다시 찍기","go");
+  else if(q.k==="none")h+='<h2>아직 QR이 없는 박스예요</h2><p>다녀왔어요는 박스에 붙은 QR을 찍어야 남아요. 이 박스는 QR이 준비되면 할 수 있어요.</p>'+B("x","알겠어요","go");
   else if(q.k==="ask")h+='<h2>'+esc(short(b.n))+'</h2><p>오늘 여기서 운동하셨나요?<br>'+(q.t?'연습용 QR이라 위치는 확인하지 않아요.':'박스 근처인지 확인하려고 위치를 한 번만 써요. 위치는 저장하지 않아요.')+'</p>'+B("ok","오늘 다녀왔어요 인증","go");
   else if(q.k==="wait")h+='<h2>박스 근처인지 확인하고 있어요</h2><p role="status">10초쯤 걸릴 수 있어요.</p><div class="qw"><i></i></div>';
-  else if(q.k==="no")h+='<h2>'+q.m[0]+'</h2><p>'+q.m[1]+'</p>'+B("ok","다시 확인하기","go")+(vDays(b.id).indexOf(today())<0?B("plain","인증 없이 다녀왔어요만 남기기"):'');
+  else if(q.k==="no")h+='<h2>'+q.m[0]+'</h2><p>'+q.m[1]+'</p>'+B("ok","다시 확인하기","go");
   else h+='<h2>'+(q.k==="ok"?'인증했어요!':'오늘은 이미 인증했어요')+'</h2><p role="status">'+dText(today())+' · '+esc(short(b.n))+(q.k==="ok"?'<br>다녀왔어요와 캘린더에 바로 남겼어요.':'')+'</p>'+B("cal","캘린더에서 보기","go")+B("memo","오늘 기록 적기");
   e.innerHTML=h+'</div>';e.hidden=false;if(!was||q.k!=="wait")e.firstChild.focus({preventScroll:true});
 }
@@ -3347,7 +3341,7 @@ function qrDone(){
 function qrCheck(){
   var q=QR;if(!q||!q.b||q.k==="wait")return;if(q.t){qrDone();return;}
   function no(a,b){if(QR!==q)return;q.k="no";q.m=[a,b];qrDraw();}
-  if(!navigator.geolocation){no("위치를 쓸 수 없는 휴대폰이에요","박스 근처인지 확인할 수 없어서 인증은 안 돼요.");return;}
+  if(!navigator.geolocation){no("위치를 쓸 수 없는 휴대폰이에요","박스 근처인지 확인할 수 없어서 다녀왔어요를 남길 수 없어요.");return;}
   q.k="wait";qrDraw();
   navigator.geolocation.getCurrentPosition(function(p){
     if(QR!==q)return;var c=p.coords,R=Math.PI/180,g=gpsOf(q.b),u=Math.sin((g[0]-c.latitude)*R/2),v=Math.sin((g[1]-c.longitude)*R/2),km=12742*Math.asin(Math.sqrt(u*u+Math.cos(c.latitude*R)*Math.cos(g[0]*R)*v*v));
@@ -3387,7 +3381,6 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&QC)q
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-qr]"),a,b;if(!t)return;a=t.getAttribute("data-qr");b=QR&&QR.b;
   if(a==="scan")qcOpen();else if(a==="cx")qcShut();else if(a==="x")qrShut();else if(a==="ok")qrCheck();
-  else if(a==="plain"&&b){vAdd(b.id,today());vdD=today();ptab="pm";qrShut();refreshAfter(b.id);toast("다녀왔어요로 남겼어요. 인증 표시는 없어요");}
   else if(a==="memo"){qrShut();toPm(true);}
   else if(a==="cal"&&b){QR=null;qrDraw();NVP=[];hidePlace();czV="p";czM=today().slice(0,7);ST.n=b.id;ST.d=today();if(tab==="cal")renderCal();else setTab("cal");navq();}
 });
@@ -3399,7 +3392,6 @@ document.addEventListener("click",function(ev){
   else if(a==="shp"){ST.s=t.getAttribute("data-v");stSet();stTray();stPan();}
   else if(a==="cat"){ST.k=v;stSet();stTray(true);t=document.querySelector('#stg [aria-selected="true"]');t.focus({preventScroll:true});t.scrollIntoView({block:"nearest",inline:"center"});}
   else if(a==="put")stPut(t.getAttribute("data-k"));
-  else if(a==="bx")bxPut(id);
   else if(a==="out")bxOut(id);
   else if(a==="del")stDel(id);
   else if(a==="opt"){stOpt(!ST.o);t=document.querySelector('#skc [data-st="opt"]');if(t)t.focus({preventScroll:true});}
@@ -3478,13 +3470,12 @@ document.addEventListener("click",function(ev){if(ED&&edDay&&ev.target.closest&&
 function newEnt(o){return cal.clean({id:"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:o.d||cal.day,c:o.c||"wod",b:o.b||"",bn:o.bn||""});}
 function edHas(e){return !!(e.c==="plan"&&cal.list.indexOf(e)>=0||e.t||e.m||e.n||e.b||e.p||e.f||e.h);}
 function edSave(){if(!ED)return;var has=edHas(ED),i=cal.list.indexOf(ED);if(has&&i<0)cal.list.push(ED);saveCal();}
-/* 다녀온 박스로 표시. 이미 다녀온 박스의 첫 기록은 그대로 둠 */
-function markBox(e){if(e.c==="wod"&&e.b&&e.d<=today()&&boxById(e.b)&&st(e.b)!=="v"){setStatus(e.b,"v");rec[e.b].d=e.d;saveRec();return true;}return false;}
+/* 다녀온 박스는 QR로만 남음. 일정을 운동 기록으로 바꾸면 박스 이름은 제목으로만 남김 */
+function unBox(e){if(e.b){if(!e.t)e.t=e.bn;e.b=e.bn="";}}
 function edEnd(){
   var e=ED;if(!e)return;ED=null;edQ="";
   if(!edHas(e))cal.list=cal.list.filter(function(x){return x!==e;});
   saveCal();cal.day=e.d;
-  if(markBox(e))toast(short(e.bn)+" 박스를 다녀온 곳으로 표시했어요");
   stats();paint();drawMap();
 }
 function edBoxes(){
@@ -3495,8 +3486,8 @@ function edHtml(){
   var e=ED,run=e.c==="wod",when=e.c==="plan"||e.c==="race";
   var h='<div class="pb2" style="margin-top:0;border-radius:0;padding-top:calc(env(safe-area-inset-top,0px) + 14px)"><div style="display:flex;align-items:center;gap:12px"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><h1 style="margin:0;font-size:22px">'+EK[e.c][1]+'</h1></div>';
   h+='<div class="tags" style="margin-top:16px">'+Object.keys(EK).map(function(k){return '<button data-cal="kind" data-c="'+k+'" aria-pressed="'+(k===e.c)+'">'+EK[k][0]+' '+EK[k][1]+'</button>';}).join("")+'</div><div class="cardp" style="margin-top:14px">';
-  h+='<div class="two"><label class="fld" style="margin-top:0">날짜<input type="date" data-ef="d" value="'+e.d+'"></label>'+(run?'<label class="fld" style="margin-top:0">드랍인 비용 (원)<input type="number" inputmode="numeric" min="0" data-ef="p" value="'+esc(e.p)+'" placeholder="예) 30000"></label>':'<label class="fld" style="margin-top:0">시간 (선택)<input type="time" data-ef="h" value="'+e.h+'"></label>')+'</div>';
-  if(e.c!=="memo")h+=e.b?'<span class="fld">박스</span><div class="tags"><button data-cal="nob" aria-pressed="true" aria-label="'+esc(e.bn)+' 빼기">'+esc(e.bn)+' ✕</button></div>':'<label class="fld">박스 (선택)<input type="text" id="edq" maxlength="40" autocomplete="off" placeholder="박스 이름 (한글·영어)" value="'+esc(edQ)+'"></label><div id="edb">'+edBoxes()+'</div>';
+  h+='<div class="two"><label class="fld" style="margin-top:0">날짜<input type="date" data-ef="d" value="'+e.d+'"'+(e.b&&e.c!=="plan"?' disabled':'')+'></label>'+(run?'<label class="fld" style="margin-top:0">드랍인 비용 (원)<input type="number" inputmode="numeric" min="0" data-ef="p" value="'+esc(e.p)+'" placeholder="예) 30000"></label>':'<label class="fld" style="margin-top:0">시간 (선택)<input type="time" data-ef="h" value="'+e.h+'"></label>')+'</div>';
+  if(e.c!=="memo")h+=e.b?'<span class="fld">박스</span><div class="tags"><button data-cal="nob" aria-pressed="true" aria-label="'+esc(e.bn)+' 빼기">'+esc(e.bn)+' ✕</button></div>':e.c!=="plan"?'':'<label class="fld">박스 (선택)<input type="text" id="edq" maxlength="40" autocomplete="off" placeholder="박스 이름 (한글·영어)" value="'+esc(edQ)+'"></label><div id="edb">'+edBoxes()+'</div>';
   h+='<label class="fld">제목 (선택)<input type="text" maxlength="80" data-ef="t" value="'+esc(e.t)+'" placeholder="'+(run?'예) Fran, 백스쿼트 날':e.c==="race"?'예) 팀 대회 예선':e.c==="plan"?'예) 부산 여행 드랍인':'예) 휴식, 어깨 통증')+'"></label>';
   h+='<label class="fld">'+(run?'와드 · 기록':'메모')+'<textarea class="wod" rows="7" maxlength="3000" data-ef="m" placeholder="'+(run?'예)&#10;21-15-9&#10;스러스터 43kg&#10;풀업&#10;&#10;기록 5분 30초 · Rx':'')+'">\n'+esc(e.m)+'</textarea></label>'+(e.n?'<label class="fld">메모<textarea rows="3" maxlength="400" data-ef="n">'+esc(e.n)+'</textarea></label>':'')+'</div>';
   if(when)h+='<div class="h2">휴대폰 알림 받기</div><p class="small" style="margin-top:0">이 앱은 알림을 보낼 수 없어요. 휴대폰 캘린더에 넣으면 그 앱이 알려줘요.</p><div class="row"><button class="btn" data-cal="ics">휴대폰 캘린더</button><button class="btn" data-cal="gcal">구글 캘린더</button></div>';
@@ -3552,9 +3543,9 @@ document.addEventListener("click",function(ev){
   else if(act==="box"){b=boxById(id);if(b){openPlace(b);vdD=(rec[id]||{}).d||"";toPm();}}
   else if(act==="new"){b=id&&boxById(id);openEnt(newEnt({c:c,b:b?b.id:"",bn:b?b.n:"",d:b?(c==="plan"?dAdd(today(),1):today()):cal.day}));}
   else if(act==="edit"){if(e)openEnt(e);}
-  else if(act==="did"){if(!e)return;e.c="wod";saveCal();var nm=markBox(e);stats();paint();drawMap();if(ED)drawEd(true);else if(pbox&&boxById(pbox))openPlace(boxById(pbox),true);toast(nm?"다녀온 박스로 기록했어요":"운동 기록으로 바꿨어요");}
+  else if(act==="did"){if(!e)return;e.c="wod";unBox(e);saveCal();stats();paint();drawMap();if(ED)drawEd(true);else if(pbox&&boxById(pbox))openPlace(boxById(pbox),true);toast("운동 기록으로 바꿨어요");}
   else if(!ED)return;
-  else if(act==="kind"){ED.c=c;if(c==="memo"){ED.b=ED.bn="";}edSave();drawEd(true);}
+  else if(act==="kind"){if(ED.c==="plan"&&(c==="wod"||c==="race"))unBox(ED);ED.c=c;if(c==="memo"){ED.b=ED.bn="";}edSave();drawEd(true);}
   else if(act==="mood"){ED.f=ED.f===+v?0:+v;edSave();drawEd(true);}
   else if(act==="pickb"){b=boxById(id);if(b){ED.b=b.id;ED.bn=b.n;edQ="";edSave();drawEd(true);}}
   else if(act==="nob"){ED.b=ED.bn="";edSave();drawEd(true);}
@@ -3610,8 +3601,8 @@ document.addEventListener("click",function(e){
   else if(act==="eaf"||act==="cld"){if(act==="eaf")eaF=t.getAttribute("data-v");else clD=t.getAttribute("data-v");if(b)openPlace(b,true);}
   else if(act==="ptab"){ptab=t.getAttribute("data-t");if(pbox&&boxById(pbox))openPlace(boxById(pbox),true);}
   else if(act==="st"){if(!b)return;var sv0=t.getAttribute("data-v"),ve;
-    if(sv0==="v"){if(st(id)!=="v")vAdd(id,today());}
-    else{if(sv0==="n"&&st(id)==="v"&&(ve=cal.list.filter(function(e){return vIs(e,id);})).length){if(!confirm("캘린더에서 다녀온 날 "+vDays(id).length+"일을 모두 뺄까요? 그날 적은 운동 기록도 지워져요."))return;cal.list=cal.list.filter(function(e){return ve.indexOf(e)<0;});saveCal();}setStatus(id,sv0);}refreshAfter(id);if(sv0==="v"&&pbox===id)toPm();}
+    if(sv0==="v"){qrNeed(b);return;}
+    if(sv0==="n"&&st(id)==="v"&&(ve=cal.list.filter(function(e){return vIs(e,id);})).length){if(!confirm("캘린더에서 다녀온 날 "+vDays(id).length+"일을 모두 뺄까요? 그날 적은 운동 기록도 지워져요."))return;cal.list=cal.list.filter(function(e){return ve.indexOf(e)<0;});saveCal();}setStatus(id,sv0);refreshAfter(id);}
   else if(act==="star"){var n=+t.getAttribute("data-n");if(!rec[id])return;rec[id].r=rec[id].r===n?0:n;saveRec();refreshAfter(id);}
   else if(act==="tag"){feelSet(id,t.getAttribute("data-t"));}
   else if(act==="del"){CFG.delCustom(id);hidePlace();closeSheet();stats();paint();drawMap();toast("지웠어요");}
@@ -3828,8 +3819,7 @@ document.addEventListener("click",function(e){
   else if(k==="post")postStart();
   else if(k==="loc")getMe(function(){if(pbox==="wz"&&document.getElementById("wzq"))recStart();});
   else if(k==="box"&&b){
-    if(st(id)==="v"){hidePlace();openEnt(newEnt({c:"wod",b:id,bn:b.n,d:today()}));return;}
-    vAdd(id,today());hidePlace();openPlace(b);refreshAfter(id);toPm();
+    hidePlace();openPlace(b);if(qrOn(id,today())&&vDays(id).indexOf(today())>=0){vdD=today();toPm();}else qrNeed(b);
   }
   else if(k==="mine"){p=myById(id);if(p)postOpen(p,1);}
   else if(k==="shop"){var s=WZS[+v],q=s&&PX.unproj(s.x,s.y),i=s&&muniAt(s.x,s.y);if(!s)return;

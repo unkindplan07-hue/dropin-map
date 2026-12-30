@@ -568,7 +568,7 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{botto
 .vdm{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--acct)}.vdm span{flex:1;min-width:0;word-break:keep-all}.vdm button{flex:none;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .ptabs button{padding:0 4px;font-size:14px;letter-spacing:-.03em;white-space:nowrap}.ptabs.n4{grid-template-columns:auto auto auto auto}.ptabs.n4 button{padding:0 2px;font-size:13.5px;letter-spacing:-.045em}@media(max-width:379px){.ptabs.n4 button{font-size:12.5px;letter-spacing:-.06em}}@media(max-width:345px){.ptabs.n4 button{font-size:11.5px;letter-spacing:-.07em;padding:0}}@media(max-width:359px){.ptabs:not(.n4) button{font-size:13px}.bi>div{padding-left:14px!important;padding-right:8px!important}.bi>div>a{font-size:14px;white-space:nowrap}}
 #ptp{min-height:230px;padding-top:4px}#ptp .eah b{display:none}#ptp .eats,#ptp .cls{margin-top:14px}#ptp .seg3 button{font-size:14px}
-.bi{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-radius:20px;background:var(--fill);overflow:hidden}.bi>div{min-width:0;padding:13px 16px 12px;border-bottom:1px solid var(--line)}.bi>div:nth-child(odd){border-right:1px solid var(--line)}.bi>div:nth-child(3):nth-last-child(2),.bi>div:last-child{border-bottom:0}.bi small{display:block;font-size:13px;color:var(--mut)}.bi b,.bi a{display:block;margin-top:2px;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--ink);text-decoration:none}.bi a{color:var(--acct);padding:12px 0;margin:-10px 0 -12px}.bi b.no{font-weight:500;color:var(--mut)}.bi button{grid-column:1/-1;min-height:44px;padding:0 16px;border:0;background:none;text-align:left;font-size:13.5px;color:var(--mut)}.bi u{font-weight:700;color:var(--ink);text-underline-offset:3px}
+.bi{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-radius:20px;background:var(--fill);overflow:hidden}.bi>div{min-width:0;padding:13px 16px 12px;border-bottom:1px solid var(--line)}.bi .ig span{min-width:0}.bi .ig b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bi>div:nth-child(odd){border-right:1px solid var(--line)}.bi>div:nth-child(3):nth-last-child(2),.bi>div:last-child{border-bottom:0}.bi small{display:block;font-size:13px;color:var(--mut)}.bi b,.bi a{display:block;margin-top:2px;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--ink);text-decoration:none}.bi a{color:var(--acct);padding:12px 0;margin:-10px 0 -12px}.bi b.no{font-weight:500;color:var(--mut)}.bi button{grid-column:1/-1;min-height:44px;padding:0 16px;border:0;background:none;text-align:left;font-size:13.5px;color:var(--mut)}.bi u{font-weight:700;color:var(--ink);text-underline-offset:3px}.bi>div.ig{padding:0}.bi .ig a{display:flex;align-items:center;gap:11px;height:100%;margin:0;padding:10px 12px 10px 16px;color:var(--ink)}.bi .ig svg{flex:none;width:40px;height:40px}.bi .ig b{margin:0}@media(max-width:359px){.bi .ig a{gap:8px;padding:10px 0}.bi .ig svg{width:32px;height:32px}.bi .ig small,.bi .ig b{font-size:12.5px}}
 .rpc span{flex:1;min-width:0}
 #pm{margin-top:14px}
 #pm .stars{margin-top:0}
@@ -724,7 +724,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="141";
+var hayC={},APPV="142";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1170,7 +1170,7 @@ function dropP(d){return d.p?d.p.toLocaleString()+"원"+(d.f?"부터":""):"가�
 function dropSrc(u){return /daangn/.test(u)?"당근":/da-gym/.test(u)?"다짐":/obud/.test(u)?"오붓":/crossfit\.com/.test(u)?"크로스핏 공식 페이지":/seoulwindow/.test(u)?"서울 안내 글":"박스 홈페이지";}
 function dropHtml(b){
   var d=drop(b),h='<div class="dpc'+(d?'':' no')+'"><small>'+(d&&d.p?'드랍인 1회':'드랍인')+'</small>';
-  if(!d)return h+'<b>아직 찾은 정보가 없어요</b><p>가격과 시간은 지도 앱이나 박스 인스타그램에서 확인하세요.</p><a class="btn" href="'+esc(CFG.mapLink(b))+'" target="_blank" rel="noopener">'+esc(CFG.mapName)+'에서 확인 ↗</a></div>';
+  if(!d)return h+'<b>아직 찾은 정보가 없어요</b><p>가격과 시간은 박스에 전화하거나 인스타그램에서 확인하세요.</p></div>';
   h+='<b class="num">'+(d.p?d.p.toLocaleString()+'<i>원'+(d.f?'부터':'')+'</i>':'일일권 있음')+'</b>';
   if(!d.p)h+='<p>가격은 박스에 물어보세요.</p>';
   h+=[["예약",d.r],["시간",d.t],["참고",d.n]].map(function(x){return x[1]?'<div class="dpr"><span>'+x[0]+'</span><span>'+esc(x[1])+'</span></div>':"";}).join("");
@@ -1194,16 +1194,17 @@ function eatHtml(b){
 }
 /* 기본 정보와 수업 시간 (boxinfo.js). 모르는 것은 모른다고 보여주고 제보로 이어 줌 */
 function binfo(b){return typeof BOXINFO!=="undefined"&&!b.cu&&BOXINFO[b.id]||{};}
+var IGL='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="igg" cx=".28" cy="1.05" r="1.15"><stop offset="0" stop-color="#FFD35A"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#igg)"/><g fill="none" stroke="#fff" stroke-width="3.4"><rect x="10" y="10" width="28" height="28" rx="8.500"/><circle cx="24" cy="24" r="6.700"/></g><circle cx="32" cy="16" r="2.100" fill="#fff"/></svg>';
 function biHtml(b){
   if(b.cu)return "";
-  var i=binfo(b),lnk=link(b),no=function(x){return x?'<b>'+esc(x)+'</b>':'<b class="no">아직 몰라요</b>';};
-  return '<div class="bi"><div><small>주차</small>'+no(i.pk)+'</div><div><small>샤워실</small>'+no(i.sh)+'</div><div><small>영업시간</small>'+(i.hr?no(i.hr):'<a href="'+esc(CFG.mapLink(b))+'" target="_blank" rel="noopener">'+esc(CFG.mapName)+' ↗</a>')+'</div><div><small>문의하기</small>'+(i.tel?'<a href="tel:'+esc(i.tel.replace(/[^0-9+]/g,""))+'">'+esc(i.tel)+'</a>':lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener">공식 페이지 ↗</a>':'<a href="'+esc(instaUrl(b))+'" target="_blank" rel="noopener">인스타그램 ↗</a>')+'</div>'
+  var i=binfo(b),no=function(x){return x?'<b>'+esc(x)+'</b>':'<b class="no">아직 몰라요</b>';};
+  return '<div class="bi"><div><small>주차</small>'+no(i.pk)+'</div><div><small>샤워실</small>'+no(i.sh)+'</div><div class="ig"><a href="'+esc(instaApp(b)||instaUrl(b))+'"'+(instaApp(b)?'':' target="_blank"')+' rel="noopener">'+IGL+'<span><small>인스타그램</small><b>'+(insta(b)?'@'+esc(insta(b)):'찾아보기')+'</b></span></a></div><div><small>문의하기</small>'+(i.tel?'<a href="tel:'+esc(i.tel.replace(/[^0-9+]/g,""))+'">'+esc(i.tel)+'</a>':no(""))+'</div>'
     +(i.pk&&i.sh?'':'<button data-rp="open" data-k="6" data-id="'+b.id+'">'+(i.pk?'샤워실':i.sh?'주차':'주차나 샤워실')+' 정보를 아시나요? <u>알려주기</u></button>')+'</div>';
 }
 var CLN={wd:"평일",1:"월",2:"화",3:"수",4:"목",5:"금",6:"토",0:"일"};
 function clsHtml(b){
   var i=binfo(b),c=i.cls,d=drop(b),w=new Date().getDay(),h='<div class="cls">',K,D,L,ask='<button class="btn" data-rp="open" data-k="5" data-id="'+b.id+'">시간표 알려주기</button>';
-  if(!c)return h+(d&&d.t?'<p class="clt"><small>찾은 시간</small><b>'+esc(d.t)+'</b></p><p class="small">'+DROPIN_AT+' 검색 결과예요. 가기 전에 확인하세요.</p>':'<p class="ean">아직 이 박스의 시간표를 못 찾았어요. 박스 인스타그램에 올라와 있을 수 있어요.</p>')+'<div class="two"><a class="btn" href="'+esc(instaUrl(b))+'" target="_blank" rel="noopener">'+(insta(b)?'인스타그램 ↗':'인스타 찾기 ↗')+'</a>'+ask+'</div></div>';
+  if(!c)return h+(d&&d.t?'<p class="clt"><small>찾은 시간</small><b>'+esc(d.t)+'</b></p><p class="small">'+DROPIN_AT+' 검색 결과예요. 가기 전에 확인하세요.</p>':'<p class="ean">아직 이 박스의 시간표를 못 찾았어요. 박스 인스타그램에 올라와 있을 수 있어요.</p>')+'<div style="margin-top:14px">'+ask+'</div></div>';
   K=["wd","1","2","3","4","5","6","0"].filter(function(k){return c[k];});
   D=K.indexOf(clD)>=0?clD:K.indexOf(String(w))>=0?String(w):w>0&&w<6&&c.wd?"wd":K[0];L=c[D];
   h+='<div class="seg3" style="grid-template-columns:repeat('+K.length+',minmax(0,1fr))" role="group" aria-label="요일">'+K.map(function(k){return '<button data-act="cld" data-v="'+k+'" data-id="'+b.id+'" aria-pressed="'+(k===D)+'">'+CLN[k]+'</button>';}).join("")+'</div>';
@@ -1247,16 +1248,12 @@ function pmHtml(b){
   return h+(b.cu?'<div class="row"><button class="btn red" data-act="del" data-id="'+b.id+'">이 박스 지우기</button></div>':'')+'</section>';
 }
 function placeHtml(b){
-  var r=rec[b.id]||{},s=st(b.id),lnk=link(b),map=CFG.mapLink(b);
+  var r=rec[b.id]||{},s=st(b.id);
   var vd=vDays(b.id);
   var h=(LOGO[b.id]?'<img class="lgx'+(LOGOK[b.id]?" iv":"")+'" src="'+LOGO[b.id].replace(".webp","-l.webp")+'" alt="">':'')+'<div class="ph lo"><div class="tb"><button class="rb" data-act="pclose" aria-label="뒤로">'+ic(IC.back)+'</button><div><button class="rb" data-act="share" data-id="'+b.id+'" aria-label="공유">'+ic(IC.share)+'</button><button class="rb'+(s==="w"?' on':'')+'" data-act="st" data-v="'+(s==="w"?'n':'w')+'" data-id="'+b.id+'" aria-label="가고싶어요" aria-pressed="'+(s==="w")+'">'+ic(IC.star)+'</button></div></div></div>';
   h+='<div class="pb2">'+'<h1 style="margin:0">'+esc(b.n)+'⁠<button class="pnb" data-act="open" data-id="'+b.id+'" aria-label="지도에서 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 13L3.500 20.500"/><path class="f" d="M14.200 3.200l6.600 6.600-1.700 1.100-1.200-.2-3.500 3.500.1 3.300-1.500 1.500L5 11l1.500-1.500 3.300.1 3.500-3.500-.2-1.200z"/></svg></button></h1><p class="psb">'+esc([CFG.subOf(b),b.a].filter(Boolean).join(" · ")||"주소 정보 없음")+(b.a?' <button class="cpb" data-act="copy" data-id="'+b.id+'" aria-label="주소 복사">'+ic(IC.copy)+'복사</button>':'')+'</p><div class="pk-c">'+(s==="v"?'<button class="ch on" data-act="pmt" id="vdh" data-id="'+b.id+'">'+vdHead(vd)+'</button>':s==="w"?(pmHas(b)?'<button class="ch b" data-act="pmt" data-id="'+b.id+'">가고싶어요에 담았어요 ›</button>':'<i class="ch b">가고싶어요에 담았어요</i>'):'')+kind(b,1)+(b.y?'<i class="ch">'+esc(CFG.yrsText(b))+'</i>':'')+'</div>';
   if(HID[b.id])h+='<p class="small">지금은 지도에서 뺀 박스예요. 남겨 둔 기록은 그대로 볼 수 있어요.</p>';
   h+=dropHtml(b)+goHtml(b);
-  h+='<div class="qa"><a href="'+esc(map)+'" target="_blank" rel="noopener"><span>'+ic(IC.nav)+'</span>네이버</a>';
-  h+=(lnk?'<a href="'+esc(lnk)+'" target="_blank" rel="noopener"><span>'+ic(IC.globe)+'</span>공식 페이지</a>':'<a aria-disabled="true"><span>'+ic(IC.globe)+'</span>공식 페이지</a>');
-  h+='<a href="'+esc(instaApp(b)||instaUrl(b))+'"'+(instaApp(b)?'':' target="_blank"')+' rel="noopener"><span>'+ic(IC.insta)+'</span>'+(insta(b)?'인스타그램':'인스타 찾기')+'</a>';
-  h+='</div>';
   /* 기본 정보: 어느 탭을 보고 있어도 위에 그대로 있음 */
   h+=biHtml(b);
   /* 탭 셋: 수업 시간, 운동 끝나고 여기, 이 박스 이야기 */

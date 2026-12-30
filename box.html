@@ -724,7 +724,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="144";
+var hayC={},APPV="145";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1199,7 +1199,7 @@ var TLL='<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48
 function biHtml(b){
   if(b.cu)return "";
   var i=binfo(b),no=function(x){return x?'<b>'+esc(x)+'</b>':'<b class="no">아직 몰라요</b>';};
-  return '<div class="bi"><div><small>주차</small>'+no(i.pk)+'</div><div><small>샤워실</small>'+no(i.sh)+'</div><div class="ct"><small>문의하기</small><div><a href="'+esc(instaApp(b)||instaUrl(b))+'"'+(instaApp(b)?'':' target="_blank"')+' rel="noopener">'+IGL+'<b>'+(insta(b)?'인스타그램':'인스타 찾기')+'</b></a>'+(i.tel?'<a href="tel:'+esc(i.tel.replace(/[^0-9+]/g,""))+'" aria-label="전화 걸기 '+esc(i.tel)+'">'+TLL+'<b>전화 걸기</b></a>':'<a class="off" aria-disabled="true">'+TLL+'<b>번호 몰라요</b></a>')+'</div></div>'
+  return '<div class="bi"><div><small>주차</small>'+no(i.pk)+'</div><div><small>샤워실</small>'+no(i.sh)+'</div><div class="ct"><small>문의하기</small><div><a href="'+esc(instaApp(b)||instaUrl(b))+'"'+(instaApp(b)?'':' target="_blank"')+' rel="noopener"'+(insta(b)?'':' aria-label="인스타에서 찾기"')+'>'+IGL+'<b>인스타</b></a>'+(i.tel?'<a href="tel:'+esc(i.tel.replace(/[^0-9+]/g,""))+'" aria-label="전화 걸기 '+esc(i.tel)+'">'+TLL+'<b>전화</b></a>':'<a class="off" aria-disabled="true">'+TLL+'<b>번호 몰라요</b></a>')+'</div></div>'
     +(i.pk&&i.sh?'':'<button data-rp="open" data-k="6" data-id="'+b.id+'">'+(i.pk?'샤워실':i.sh?'주차':'주차나 샤워실')+' 정보를 아시나요? <u>알려주기</u></button>')+'</div>';
 }
 var CLN={wd:"평일",1:"월",2:"화",3:"수",4:"목",5:"금",6:"토",0:"일"};

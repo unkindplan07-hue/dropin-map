@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>DROP IN THE BOX</title>
 <script>/* 화면이 그려지기 전에 밝기를 정함: auto 휴대폰 설정, light, dark. 아이폰은 맨 처음 정한 시계 줄 색을 안 바꿔서, 흰색을 미리 적어 두지 않고 처음부터 맞는 색으로 넣음 */
-(function(){var t="auto",d,m=document.createElement("meta");try{t=localStorage.getItem("app:theme")||t;}catch(_){}d=t==="dark"||t==="auto"&&!!window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.setAttribute("data-dk","");m.name="theme-color";m.content=d?"#121212":"#FFFFFF";document.head.appendChild(m);})();
+(function(){var t="auto",d,m=document.createElement("meta");d=t==="dark"||t==="auto"&&!!window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.setAttribute("data-dk","");m.name="theme-color";m.content=d?"#121212":"#FFFFFF";document.head.appendChild(m);})();
 </script>
 <meta name="apple-mobile-web-app-title" content="DROP IN THE BOX">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -587,6 +587,9 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{botto
 .pfx{display:flex;align-items:center;gap:10px;margin-top:10px;padding:14px 16px;border-radius:20px;background:var(--accs);font-size:15px;font-weight:600}.pfx svg{flex:none;width:22px;fill:none;stroke:var(--acct);stroke-width:2.200;stroke-linecap:round}.pfx span{min-width:0;overflow-wrap:anywhere}
 .pfm{margin-top:10px;padding:14px 16px;border-radius:20px;background:var(--fill)}.pfm header{display:flex;align-items:center;gap:8px}.pfm h3{flex:1;margin:0;font:400 19px/1.2 "Black Han Sans",Pretendard,sans-serif}.pfm header small,.pfm em{font-size:14.500px;font-style:normal;color:var(--mut)}.pfp{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;font-size:25px;line-height:1;color:var(--acct)}.pfl{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px}.pfl span{flex:1;min-width:0;overflow-wrap:anywhere}.pfl button{width:44px;height:44px;margin-right:-8px;border:0;background:none;color:var(--mut)}.pfm form{display:grid;grid-template-columns:1fr 84px 62px;gap:8px;margin-top:10px}.pfm input{width:100%;min-width:0;height:48px;padding:0 12px;border:0;border-radius:13px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}.pfm form button{border:0;border-radius:13px;background:var(--ink);color:var(--inv);font-size:16px;font-weight:700}.pfq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pfq button{max-width:100%;min-height:44px;padding:0 13px;border:0;border-radius:13px;background:var(--card);color:var(--ink);font-size:14.500px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:359px){.pfm form{grid-template-columns:1fr 74px 54px}}
 .pfg{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 16px;border-radius:20px;background:var(--fill)}.pfg b{font-size:17px}.pfg div{display:flex;gap:10px}.pfg .pfi{background:var(--card);font-size:22px}
+#tabs [hidden]{display:none}.hlp p{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--mut2);word-break:keep-all}
+.dkr{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);background:var(--bg)}.dkr>svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}.dkr b{flex:1;min-width:0;font-size:16.500px;font-weight:600}.dkr.dg{z-index:2;border-color:transparent;border-radius:16px;box-shadow:var(--sh)}#dkl{-webkit-user-select:none;user-select:none}.dkh{flex:none;display:grid;place-items:center;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:var(--mut);touch-action:none;cursor:grab}.dkh svg{width:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pfz{position:relative;flex:none;width:54px;height:44px;border:0;background:none;padding:0}.pfz::before{content:"";position:absolute;inset:7px 2px;border-radius:15px;background:var(--bd);transition:background .2s}.pfz i{position:absolute;top:10px;left:5px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.pfz[aria-checked=true]::before{background:var(--acc)}.pfz[aria-checked=true] i{transform:translateX(20px)}@media(prefers-reduced-motion:reduce){.pfz::before,.pfz i{transition:none}}
 .clg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.clg>div{min-width:0;padding:11px 12px;border-radius:14px;background:var(--fill)}.clg b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.clg span,.clg i{display:block;margin-top:1px;font-size:12.5px;font-style:normal;color:var(--mut);overflow-wrap:anywhere}.clg .d{background:var(--accs)}.clg .d i{font-weight:700;color:var(--acct)}.clt{margin:0;padding:14px 16px;border-radius:16px;background:var(--fill)}.clt small{display:block;font-size:13px;color:var(--mut)}.clt b{font-size:16px;line-height:1.5}.cls .two{margin-top:14px}.cls .btn{display:grid;place-items:center;width:100%;margin:0;text-align:center;text-decoration:none}.cls .small a{color:var(--ink);font-weight:700}
 .eat b i.by{background:var(--accs);color:var(--acct)}.eat b i.by.co,.eat b i.ad{background:var(--ink);color:var(--inv)}
 .rpc{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:14px 14px 14px 16px;border:0;border-radius:20px;background:var(--accs);text-align:left;color:var(--ink)}.rpc b{display:block;font-size:15px}.rpc small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mut);word-break:keep-all}.rpc i{flex:none;display:grid;place-items:center;height:40px;padding:0 14px;border-radius:13px;background:var(--acc);color:#121212;font-size:13.5px;font-weight:700;font-style:normal}
@@ -643,6 +646,7 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{botto
   <section class="view" id="v-cal" aria-label="캘린더"><div class="czb" id="czb0"><div class="czh"><div><h1 id="czt">캘린더</h1><p id="czn"></p></div><button class="now" data-cal="now" id="czo" hidden>오늘</button><div class="czar"><button data-cal="mon" data-v="-1" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-cal="mon" data-v="1" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="seg3 n2" id="czs" role="group" aria-label="보기"><button data-cal="view" data-v="p" aria-pressed="true">월</button><button data-cal="view" data-v="y" aria-pressed="false">년</button></div></div><div id="czx"><div id="czw" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cz"><div id="czp"></div></div><div id="czm"></div></div><div class="czg"><span><em class="l1"></em>운동</span><span><em class="lp"></em>일정</span><span><em class="dt"></em>메모</span><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>박스 다녀옴</span><span class="sk1"><em></em>도장 찍음</span></div><div id="czc"></div></div><div id="sk" role="dialog" aria-labelledby="skd" tabindex="-1" hidden><div class="skh"><h2><span id="skd"></span><small id="sks"></small></h2><button data-st="shut">완료</button></div><div id="skl"></div><div id="str" role="group" aria-label="박스와 도장 고르기"><div class="stt"><div id="stg" role="tablist" aria-label="갈래"></div><div id="stc" role="group" aria-label="도장 색"></div></div><div id="stw"></div></div><div id="stp" hidden></div><div id="skc"></div></div></section>
   <section class="view" id="v-bd" aria-label="주절주절"><div id="bpt" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M2.500 12h19M6 7v10M9 5v14M15 5v14M18 7v10"/></svg></i><span></span></div><div class="scr"><div class="hrow bdhr"><h1>주절주절</h1><div class="bdhb"><button id="bds" data-bd="find" aria-label="글 검색" aria-expanded="false" aria-controls="bdsb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button><button id="bdv" data-bd="view"></button></div></div><div id="bdsb" hidden><input id="bdq" type="search" enterkeyhint="search" maxlength="40" autocomplete="off" placeholder="제목, 내용, 글쓴이, 박스 이름" aria-label="글 검색"><button data-bd="find">닫기</button></div><div class="bdk" id="bdk" role="group" aria-label="말머리"></div><div class="bdf" id="bdf" role="group" aria-label="보기"></div><div id="bdl"></div></div><button id="bdn" data-bd="top" hidden></button><button id="bdw" data-bd="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>글쓰기</button></section>
   <section class="view" id="v-rec" aria-label="내 기록"><div class="scr"><div class="hrow"><h1>내 기록</h1><button class="qrb" data-qr="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500V6a2 2 0 0 1 2-2h2.500M15.500 4H18a2 2 0 0 1 2 2v2.500M20 15.500V18a2 2 0 0 1-2 2h-2.500M8.500 20H6a2 2 0 0 1-2-2v-2.500M8.500 8.500h3v3h-3zM14.500 8.500h1M14.500 11.500h1M8.500 14.500h1M12 14.500h3.500"/></svg>QR 찍기</button></div><div id="rbody"></div></div></section>
+  <section class="view" id="v-food" aria-label="식단 노트"><div class="scr" id="fbody"></div></section>
   <section class="view" id="v-set" aria-label="내 정보"><div class="scr"><div class="hrow"><h1>내 정보</h1></div><div id="sbody"></div></div></section>
 </div>
 
@@ -660,6 +664,7 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{botto
   <button data-act="tab" data-t="cal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" pathLength="1" x="4" y="5" width="16" height="15" rx="3"/><path pathLength="1" d="M4 10h16M9 3v4M15 3v4"/></svg><span>캘린더</span></button>
   <button data-act="tab" data-t="bd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" pathLength="1" d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V16.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path pathLength="1" d="M8 9h8M8 12.500h5"/></svg><span>주절주절</span></button>
   <button data-act="tab" data-t="rec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="b" pathLength="1" cx="12" cy="9" r="5.5"/><path class="b" pathLength="1" d="M8.4 13.4L7 21l5-2.6 5 2.6-1.4-7.6"/></svg><span>내 기록</span></button>
+  <button data-act="tab" data-t="food" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" pathLength="1" d="M3.500 11.500h17a8.500 8.500 0 0 1-5.500 7.900V21H9v-1.600a8.500 8.500 0 0 1-5.500-7.900z"/><path pathLength="1" d="M9 3.500c-1.200 1.500 1.200 2.800 0 4.500M14.500 3.500c-1.200 1.500 1.200 2.800 0 4.500"/></svg><span>식단</span></button>
   <button data-act="tab" data-t="set" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="b" pathLength="1" cx="12" cy="8" r="4"/><path class="b" pathLength="1" d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg><span>내 정보</span></button>
   <i id="tbl" aria-hidden="true"></i>
 </nav>
@@ -738,7 +743,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="147";
+var hayC={},APPV="148";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1344,7 +1349,7 @@ var NVI=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.u
 function navTops(){return [
   [!$i("bdmn").hidden,bdmOff],[!$i("pmn").hidden,pmOff],[!$i("fpan").hidden,function(){openRegs(false);}],
   [bjzOn(),function(){$i("bjz").hidden=true;}],[!!RP&&!RP.w,rpEnd],[!!QC,qcShut],[!!QR,qrShut],[!!VC,vcShut],[!!pbox,navPop],[!$i("stm").hidden,stmOff],[ST.o,function(){stOpt(false);}],[!!SK,skShut],
-  [tab==="set"&&(SETV==="pro"||SETV==="food"),function(){pfGo("me");}],[tab==="bd"&&BD.so,function(){bdFindOn(false);}],[DS,dsEnd],[sheet.classList.contains("show"),closeSheet],
+  [tab==="set"&&(SETV==="pro"||SETV==="help"),function(){pfGo("me");}],[tab==="bd"&&BD.so,function(){bdFindOn(false);}],[DS,dsEnd],[sheet.classList.contains("show"),closeSheet],
   [tab==="map"&&NP==="max",function(){setNP("mid");}],[tab==="list"||tab!=="map"&&!NVI,function(){setTab("map");}]].filter(function(x){return x[0];});}
 function navD(){return navTops().length+(pbox?NVP.length:0);}
 function navOne(){var x=navTops()[0];if(x)x[1]();navq();}
@@ -1372,17 +1377,18 @@ var TBY={};   /* 탭마다 보던 자리 */
 var LVI=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></svg>'];
 document.getElementById("lvb").innerHTML=LVI[0]+"목록 보기";
 function setTab(t){
+  if(t==="food"&&dkShow().indexOf(t)<0)t="map";
   var was=tab,tv=was!==t&&$i("v-"+was);if(tv)TBY[was]=tv.scrollTop;tab=t;navq();
   var lon=t==="list",lb=document.getElementById("lvb"),top=lon?"map":t;   /* 목록은 지도 탭 안의 다른 보기 */
-  ["map","cal","bd","rec","set"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("on",k===top);});
+  ["map","cal","bd","rec","food","set"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("on",k===top);});
   if(DS)dsEnd();homeSync();document.getElementById("v-list").classList.toggle("on",lon);vp.inert=lon;lb.setAttribute("aria-pressed",String(lon));lb.innerHTML=lon?LVI[1]+"지도로 보기":LVI[0]+"목록 보기";
-  [].forEach.call(document.querySelectorAll("#tabs [data-t]"),function(b,i){
+  [].forEach.call(document.querySelectorAll("#tabs [data-t]:not([hidden])"),function(b,i,A){
     var on=b.getAttribute("data-t")===top,ch=on&&b.getAttribute("aria-selected")!=="true",l=$i("tbl");b.setAttribute("aria-selected",String(on));if(!on||ch)b.classList.remove("go");
-    if(ch){b.classList.add("go");l.classList.toggle("bk",i*20<parseFloat(l.style.getPropertyValue("--tl")||0));l.style.setProperty("--tl",i*20+"%");l.style.setProperty("--tr",80-i*20+"%");}
+    if(ch){b.classList.add("go");l.classList.toggle("bk",i*100/A.length<parseFloat(l.style.getPropertyValue("--tl")||0));tblAt(i,A.length);}
   });
   if(t!=="map")closeSheet();
   if(pbox)hidePlace();if(SK)skShut();stOpt(false);
-  if(t==="list")renderList();else if(t==="cal")renderCal();else if(t==="rec"){renderRec();heroPlay();}else if(t==="set"){if(was!==t)SETV="me";renderSet();}else if(t==="bd")bdShow();
+  if(t==="list")renderList();else if(t==="cal")renderCal();else if(t==="rec"){renderRec();heroPlay();}else if(t==="set"){if(was!==t)SETV="me";renderSet();}else if(t==="food"){if(was!==t){PF.d=today();PF.a=-1;PF.g=false;}renderFood();}else if(t==="bd")bdShow();
   else{measure();renderNear();}
   if(was!==t&&TBY[t]&&(t==="rec"||t==="set"||t==="bd"))$i("v-"+t).scrollTop=TBY[t];
 }
@@ -2214,6 +2220,7 @@ document.addEventListener("click",function(ev){
 });
 /* 홍보 배너: promo.js에 적은 것 가운데 기간이 맞고 오늘 닫지 않은 하나. 찾는 중이거나 다른 보기에서는 숨김 */
 function adHtml(){
+  if(proSt()>1&&!dk().ad)return "";   /* 프로 모드: 배너 없애기 */
   if(flt!=="all"||qs.trim()||typeof PROMO==="undefined"||!Array.isArray(PROMO))return "";
   var d=today(),off=ld("cfdi3:adoff",{})||{},L=PROMO.filter(function(a){return a&&a.id&&a.t&&!(a.from&&d<a.from)&&!(a.to&&d>a.to)&&off[a.id]!==d;});
   if(!L.length)return "";
@@ -2311,10 +2318,10 @@ function renderRec(){
   if(wish.length)h+='<div class="h2">가고싶어요</div><div class="cardw">'+wish.slice(0,20).map(function(b){return '<button class="rr" data-act="place" data-id="'+b.id+'">'+mono(b,40)+'<span class="lr-t"><b>'+esc(b.n)+'</b><span>'+esc(CFG.subOf(b))+'</span></span><i class="sm w">★</i></button>';}).join("")+'</div>';
   document.getElementById("rbody").innerHTML=h;
 }
-function themeOf(){var t="";try{t=localStorage.getItem("app:theme");}catch(_){}return t==="light"||t==="dark"?t:"auto";}
+/* 화면 밝기는 휴대폰 설정을 따름. 알 수 없으면 밝게 */
 var DKQ=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):{matches:false};
 function themeOn(){
-  var t=themeOf(),d=t==="dark"||t==="auto"&&DKQ.matches;if(d===isDk())return;
+  var d=!!DKQ.matches;if(d===isDk())return;
   document.documentElement.toggleAttribute("data-dk",d);document.querySelector('meta[name="theme-color"]').content=d?"#121212":"#FFFFFF";mapTone();drawMap();
   /* 홈 화면에 설치한 아이폰 앱은 화면을 새로 열어야 시계 줄 색이 바뀜. 글을 쓰는 중이면 그대로 둠 */
   if(navigator.standalone===true&&!(ACCT.hook.busy&&ACCT.hook.busy())&&!document.querySelector(".mef")&&!document.body.classList.contains("placeon")&&!(document.getElementById("imp")||{}).value){try{sessionStorage.setItem("app:nointro","1");sessionStorage.setItem("app:tab",JSON.stringify([tab,document.getElementById("v-set").scrollTop]));}catch(_){}location.replace("box.html");return;}
@@ -2357,20 +2364,58 @@ function pfSum(D){return D.m.reduce(function(a,l){return l.reduce(function(b,f){
 function pfAdd(d,n){var x=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)+n),p=function(v){return (v<10?"0":"")+v;};return x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate());}
 function pfEdit(f){var A=pfAll(),D=pfDay(A,PF.d);f(D,A);A[PF.d]=D;sv("cfdi3:food",pfClean(A));}
 function pfHead(t,b){return '<div class="hrow pfh"><button class="pfi" data-pf="me" aria-label="내 정보로 돌아가기">←</button><h1>'+t+'</h1>'+(b?'<span class="pfb">PRO</span>':'')+'</div>';}
+/* 아래 독. cfdi3:dock {o:탭 순서, x:끈 프로 탭, ad:1이면 배너 보이기}. 프로 모드가 아니면 늘 처음 모습 */
+var DKO=["map","cal","bd","rec","food","set"],DKP=["food"];
+function dk(){
+  var d=ld("cfdi3:dock",{})||{},o=(Array.isArray(d.o)?d.o:[]).filter(function(k,i,a){return DKO.indexOf(k)>=0&&a.indexOf(k)===i;});
+  DKO.forEach(function(k,i){if(o.indexOf(k)<0){var n=o.indexOf(DKO[i+1]);o.splice(n<0?o.length:n,0,k);}});
+  return {o:o.length&&Array.isArray(d.o)?o:DKO.slice(),x:(Array.isArray(d.x)?d.x:[]).filter(function(k){return DKP.indexOf(k)>=0;}),ad:d.ad===1?1:0};
+}
+function dkShow(){var p=proSt()>1,d=dk();return (p?d.o:DKO).filter(function(k){return DKP.indexOf(k)<0||p&&d.x.indexOf(k)<0;});}
+function tblAt(i,n){var l=$i("tbl");l.style.setProperty("--tl",i*100/n+"%");l.style.setProperty("--tr",100-(i+1)*100/n+"%");}
+function dockDraw(){
+  var l=$i("tbl"),w=dkShow(),a=[].slice.call(document.querySelectorAll("#tabs [data-t]")),n=w.concat(DKO.filter(function(k){return w.indexOf(k)<0;}));
+  if(n.join()!==a.map(function(b){return b.getAttribute("data-t");}).join())n.forEach(function(k){$i("tabs").insertBefore(a.filter(function(b){return b.getAttribute("data-t")===k;})[0],l);});
+  a.forEach(function(b){b.hidden=w.indexOf(b.getAttribute("data-t"))<0;});
+  var t=tab==="list"?"map":tab;if(w.indexOf(t)<0){setTab("map");t="map";}tblAt(w.indexOf(t),w.length);
+}
+function dkSave(f){var d=dk();f(d);sv("cfdi3:dock",d);dockDraw();}
+function dkRows(){dkSave(function(d){d.o=[].map.call(document.querySelectorAll(".dkr"),function(r){return r.getAttribute("data-k");});});}
+function pfSw(k,on,l){return '<button class="pfz" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-pf="'+k+'"><i></i></button>';}
 function proCard(){
   var s=proSt();if(!s)return "";
-  return s>1?'<div class="h2">프로 모드</div><button class="pro" data-pf="food" style="margin-top:0"><span class="pfb">PRO</span><b>식단 노트</b><small>오늘 단백질 '+pfSum(pfDay(pfAll(),today()))+'g</small><i>기록하기</i>'+PFB+'</button><button class="mer" data-pf="stop"><b>프로 모드 시험 중</b><span>끝내기</span></button>'
-    :'<button class="pro" data-pf="pro"><span class="pfb">PRO</span><b>프로 모드</b><small>운동한 만큼 먹는 것도 챙겨 보세요</small><i>알아보기</i>'+PFB+'</button>';
+  return '<button class="pro" data-pf="pro"><span class="pfb">PRO</span><b>프로 모드</b><small>'+(s>1?"독 순서와 프로 탭, 광고 배너를 바꿔요":"식단 노트를 쓰고 광고 배너도 없앨 수 있어요")+'</small><i>'+(s>1?"설정하기":"알아보기")+'</i>'+PFB+'</button>';
 }
 function proHtml(){
   function f(i,t,d){return '<div class="pff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+i+'"/></svg></i><div><b>'+t+'</b><p>'+d+'</p></div></div>';}
-  return pfHead("프로 모드")+'<div class="pfo"><h2>먹는 것까지<br>기록해요</h2><p>프로 모드에서 식단 노트를 쓸 수 있어요</p>'+PFB+'</div>'+f("M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h7M8 12h7M8 16h4","식단 노트","끼니마다 먹은 것과 단백질을 적어요")+f("M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 15l2.500 2 5-4","운동한 날과 함께 보기","다녀온 박스와 그날 먹은 것을 한 번에 봐요")+f("M12 5v14M5 12h14","새로 나오는 프로 기능","추가되면 따로 결제하지 않고 바로 써요")+
-    '<p class="small" style="margin-top:18px">지금은 시험 중이라 돈을 내지 않아요.</p><button class="btn go" data-pf="go" style="display:block;width:100%;min-height:56px;margin-top:14px;text-align:center;font-size:17px">결제 없이 시험해 보기</button>';
+  var on=proSt()>1,d=dk(),nm=function(k){return document.querySelector('#tabs [data-t="'+k+'"]');},
+  g='<div class="h2">프로 모드를 구입하면 얻는 혜택</div>'+f("M3.500 11.500h17a8.500 8.500 0 0 1-5.500 7.900V21H9v-1.600a8.500 8.500 0 0 1-5.500-7.900zM9 3.500c-1.200 1.500 1.200 2.800 0 4.500M14.500 3.500c-1.200 1.500 1.200 2.800 0 4.500","식단 탭","아래 독에 식단이 생겨요. 끼니마다 먹은 것과 단백질, 물을 적어요")+f("M7 4v15M3.500 15.500L7 19l3.500-3.500M17 20V5M13.500 8.500L17 5l3.500 3.500","독 순서 바꾸기","자주 쓰는 탭을 원하는 자리로 옮겨요")+f("M4 6h16v12H4zM3 21L21 3","광고 배너 없애기","찾기 화면에 나오는 배너를 숨겨요")+f("M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z","프로 탭 켜고 끄기","안 쓰는 프로 탭은 빼 두었다가 다시 넣어요")+f("M12 5v14M5 12h14","새로 나오는 프로 기능","추가되면 따로 결제하지 않고 바로 써요");
+  if(!on)return pfHead("프로 모드")+'<div class="pfo"><h2>내 앱을<br>내 마음대로</h2><p>먹은 것도 적고, 화면도 나에게 맞춰요</p>'+PFB+'</div>'+g+'<p class="small" style="margin-top:18px">지금은 시험 중이라 돈을 내지 않아요.</p><button class="btn go" data-pf="go" style="display:block;width:100%;min-height:56px;margin-top:14px;text-align:center;font-size:17px">결제 없이 시험해 보기</button>';
+  return pfHead("프로 모드",1)+'<div class="h2">아래 독</div><p class="small" style="margin:0 0 10px">≡ 를 잡고 끌어서 순서를 바꿔요. 톡 누르면 한 칸 위로 가요.</p><div id="dkl">'+d.o.map(function(k){var p=DKP.indexOf(k)>=0,b=nm(k),t=b.querySelector("span").textContent;return '<div class="dkr" data-k="'+k+'">'+b.querySelector("svg").outerHTML+'<b>'+t+(p?' <span class="pfb">PRO</span>':'')+'</b>'+(p?pfSw("tab",d.x.indexOf(k)<0,t+" 탭 보이기").replace("data-pf",'data-v="'+k+'" data-pf'):'')+'<button class="dkh" aria-label="'+t+' 한 칸 위로 옮기기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14M5 15.500h14"/></svg></button></div>';}).join("")+'</div><div class="h2">광고</div><div class="dkr"><b>광고 배너 없애기</b>'+pfSw("ad",!d.ad,"광고 배너 없애기")+'</div>'+g+'<button class="mer" data-pf="stop" style="margin-top:20px"><b>프로 모드 시험 중</b><span>끝내기</span></button>';
 }
+/* 독 순서: 손잡이를 잡으면 옆 줄들이 자리를 비켜 줌 */
+(function(){
+  var D=null,nc=false;
+  function move(r,up){var q=up?r.previousElementSibling:r.nextElementSibling;if(!q)return false;r.parentNode.insertBefore(up?r:q,up?q:r);return true;}
+  document.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.closest(".dkh");if(!h||D||e.button)return;nc=false;D={id:e.pointerId,r:h.closest(".dkr"),y:e.clientY,m:false};try{h.setPointerCapture(e.pointerId);}catch(_){}});
+  document.addEventListener("pointermove",function(e){
+    if(!D||e.pointerId!==D.id)return;var dy=e.clientY-D.y,r=D.r,H=r.offsetHeight,q;if(!D.m&&Math.abs(dy)<5)return;
+    if(!D.m){D.m=true;r.classList.add("dg");}
+    while(dy>H/2&&(q=r.nextElementSibling)){r.parentNode.insertBefore(q,r);D.y+=H;dy-=H;}
+    while(dy<-H/2&&(q=r.previousElementSibling)){r.parentNode.insertBefore(q,r.nextSibling);D.y-=H;dy+=H;}
+    dy=Math.max(r.previousElementSibling?-H:-10,Math.min(r.nextElementSibling?H:10,dy));r.style.transform="translateY("+dy+"px)";
+  });
+  function end(e){if(!D||e.pointerId!==D.id)return;var x=D;D=null;x.r.classList.remove("dg");x.r.style.transform="";if(x.m){nc=true;setTimeout(function(){nc=false;},400);if(x.r.isConnected)dkRows();}}
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+  function step(h,up){if(move(h.closest(".dkr"),up)){dkRows();h.focus({preventScroll:true});}}
+  document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest(".dkh");if(h&&!nc)step(h,true);});
+  document.addEventListener("keydown",function(e){var h=e.target.closest&&e.target.closest(".dkh");if(h&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();step(h,e.key==="ArrowUp");}});
+})();
+function renderFood(){var n=$i("pfn"),k=n?[n.value,$i("pfp").value]:null;$i("fbody").innerHTML=foodHtml();if(k&&$i("pfn")){$i("pfn").value=k[0];$i("pfp").value=k[1];}}
 function foodHtml(){
   var T=today(),A,D,s,g,x,i,ws,h,q=[],bx=[];if(!isDay(PF.d)||PF.d>T)PF.d=T;
   A=pfAll();D=pfDay(A,PF.d);s=pfSum(D);g=A.goal||0;ws=pfAdd(PF.d,-new Date(+PF.d.slice(0,4),+PF.d.slice(5,7)-1,+PF.d.slice(8)).getDay());
-  h=pfHead("식단 노트",1)+'<div class="pfw"><b>'+ +PF.d.slice(0,4)+'년 '+ +PF.d.slice(5,7)+'월</b><button class="pfi" data-pf="wk" data-v="-7" aria-label="지난주">‹</button><button class="pfi" data-pf="wk" data-v="7" aria-label="다음 주"'+(pfAdd(ws,7)>T?' disabled':'')+'>›</button></div><div class="pfd" role="group" aria-label="날짜">';
+  h='<div class="hrow"><h1>식단 노트</h1><span class="pfb">PRO</span></div>'+'<div class="pfw"><b>'+ +PF.d.slice(0,4)+'년 '+ +PF.d.slice(5,7)+'월</b><button class="pfi" data-pf="wk" data-v="-7" aria-label="지난주">‹</button><button class="pfi" data-pf="wk" data-v="7" aria-label="다음 주"'+(pfAdd(ws,7)>T?' disabled':'')+'>›</button></div><div class="pfd" role="group" aria-label="날짜">';
   for(i=0;i<7;i++){x=pfAdd(ws,i);h+='<button data-pf="day" data-v="'+x+'" class="'+(A[x]?"d":"")+'" aria-label="'+evDay(x)+(A[x]?", 기록 있음":"")+'" aria-pressed="'+(x===PF.d)+'"'+(x>T?" disabled":"")+'><small>'+"일월화수목금토"[i]+'</small>'+ +x.slice(8)+'<i></i></button>';}
   h+='</div><div class="pfs"><div><span><small>'+(PF.d===T?"오늘":evDay(PF.d))+' 단백질</small><b>'+s+'g</b></span>'+(PF.g?'':'<button data-pf="goal">'+(!g?"목표 정하기":s>=g?"목표 "+g+"g 채움":"목표까지 "+(g-s)+"g")+'</button>')+'</div>'+(g?'<u><i style="width:'+Math.min(100,s/g*100).toFixed(1)+'%"></i></u>':'')+(PF.g?'<form data-pff="goal"><input id="pfgo" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="'+(g||"")+'" placeholder="하루 목표 (g)" aria-label="하루 단백질 목표 g"><button>저장</button></form>':'')+'</div>';
   Object.keys(rec).concat(cal.list.map(function(e){return e.b;})).forEach(function(k,j,l){if(k&&l.indexOf(k)===j&&vDays(k).indexOf(PF.d)>=0){var b=boxById(k);if(b)bx.push(b.n);}});
@@ -2381,16 +2426,16 @@ function foodHtml(){
       (o?'<form data-pff="food"><input id="pfn" maxlength="30" autocomplete="off" placeholder="먹은 것" aria-label="먹은 것"><input id="pfp" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="단백질" aria-label="단백질 g, 몰라도 돼요"><button>넣기</button></form>'+(q.length?'<div class="pfq" role="group" aria-label="전에 먹은 것 다시 넣기">'+q.map(function(f,j){return '<button data-pf="q" data-v="'+j+'">'+esc(f[0])+(f[1]?" "+f[1]+"g":"")+'</button>';}).join("")+'</div>':'<p class="small" style="margin:10px 0 0">단백질은 몰라도 돼요. 비워 두면 이름만 적혀요.</p>'):'')+'</section>';});
   return h+'<div class="pfg"><b>물 '+D.w+'잔</b><div><button class="pfi" data-pf="w" data-v="-1" aria-label="물 한 잔 빼기"'+(D.w?'':' disabled')+'>−</button><button class="pfi" data-pf="w" data-v="1" aria-label="물 한 잔 더하기">+</button></div></div>';
 }
-function pfGo(v){var im=$i("imp");if(im)SIMP=im.value;SETV=v;PF.a=-1;PF.g=false;if(v==="food")PF.d=today();renderSet();$i("v-set").scrollTop=0;if(v==="me"){if(SIMP&&$i("imp"))$i("imp").value=SIMP;var c=document.querySelector(".pro");if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true});}}else{var b=document.querySelector(".pfh button");if(b)b.focus({preventScroll:true});}navq();}
+function pfGo(v){var im=$i("imp"),w=SETV;if(im)SIMP=im.value;SETV=v;renderSet();$i("v-set").scrollTop=0;if(v==="me"){if(SIMP&&$i("imp"))$i("imp").value=SIMP;var c=document.querySelector(w==="help"?'[data-pf="help"]':".pro");if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true});}}else{var b=document.querySelector(".pfh button");if(b)b.focus({preventScroll:true});}navq();}
 document.addEventListener("click",function(e){
   var c=e.target.closest&&e.target.closest("#cpr");
   if(c){clearTimeout(PF.t);PF.t=setTimeout(function(){PF.n=0;},1500);if(++PF.n<5)return;PF.n=0;var on=proSt();
-    if(!confirm(on?"프로 모드 시험을 이 휴대폰에서 끌까요? 적어 둔 식단은 지워지지 않아요.":"이 휴대폰에서 프로 모드를 시험해 볼까요? 돈은 내지 않아요."))return;proSet(on?0:1);pfGo("me");toast(on?"프로 모드 시험을 껐어요":"프로 모드 칸이 생겼어요");return;}
+    if(!confirm(on?"프로 모드 시험을 이 휴대폰에서 끌까요? 적어 둔 식단은 지워지지 않아요.":"이 휴대폰에서 프로 모드를 시험해 볼까요? 돈은 내지 않아요."))return;proSet(on?0:1);dockDraw();pfGo("me");toast(on?"프로 모드 시험을 껐어요":"프로 모드 칸이 생겼어요");return;}
   var t=e.target.closest&&e.target.closest("[data-pf]"),k,v,f,y;if(!t||t.disabled)return;k=t.getAttribute("data-pf");v=t.getAttribute("data-v");
-  if(k==="me"||k==="pro"){pfGo(k);return;}
-  if(k==="go"){proSet(2);pfGo("food");toast("프로 모드를 시작했어요");return;}
-  if(k==="food"){pfGo(proSt()>1?"food":"pro");return;}
-  if(k==="stop"){if(confirm("프로 모드 시험을 끝낼까요? 적어 둔 식단은 지워지지 않아요.")){proSet(1);pfGo("me");}return;}
+  if(k==="me"||k==="pro"||k==="help"){pfGo(k);return;}
+  if(k==="go"){proSet(2);dockDraw();pfGo("pro");toast("아래 독에 식단이 생겼어요");return;}
+  if(k==="tab"||k==="ad"){y=t.getAttribute("aria-checked")!=="true";t.setAttribute("aria-checked",y);dkSave(function(d){if(k==="ad")d.ad=y?0:1;else d.x=d.x.filter(function(q){return q!==v;}).concat(y?[]:[v]);});return;}
+  if(k==="stop"){if(confirm("프로 모드 시험을 끝낼까요? 적어 둔 식단은 지워지지 않아요.")){proSet(1);dockDraw();pfGo("me");}return;}
   if(k==="day"){PF.d=v;PF.a=-1;}
   else if(k==="wk"){y=pfAdd(PF.d,+v);PF.d=y>today()?today():y;PF.a=-1;}
   else if(k==="goal")PF.g=true;
@@ -2398,30 +2443,30 @@ document.addEventListener("click",function(e){
   else if(k==="del"){v=v.split("/");pfEdit(function(D){D.m[v[0]].splice(v[1],1);});}
   else if(k==="q"){f=PF.q[v];if(f)pfEdit(function(D){D.m[PF.a].push(f.slice());});PF.a=-1;}
   else if(k==="w")pfEdit(function(D){D.w=Math.max(0,Math.min(30,D.w+ +v));});
-  renderSet();f=k==="goal"?$i("pfgo"):k==="add"&&PF.a>=0?$i("pfn"):document.querySelector('[data-pf="'+k+'"][data-v="'+v+'"]');if(f)f.focus({preventScroll:k!=="add"&&k!=="goal"});
+  renderFood();f=k==="goal"?$i("pfgo"):k==="add"&&PF.a>=0?$i("pfn"):document.querySelector('[data-pf="'+k+'"][data-v="'+v+'"]');if(f)f.focus({preventScroll:k!=="add"&&k!=="goal"});
 });
 document.addEventListener("submit",function(e){
   var k=e.target.getAttribute("data-pff"),n,g;if(!k)return;e.preventDefault();
   if(k==="goal"){n=$i("pfgo").value.trim();g=pfNum(n.replace(/\s*g$/i,""),500);if(n&&!g&&!/^0+$/.test(n)){toast("숫자로 적어 주세요");return;}pfEdit(function(D,A){A.goal=g;});PF.g=false;}
   else{n=$i("pfn").value.trim();g=$i("pfp").value.trim().replace(/\s*g$/i,"");if(!n){toast("먹은 것을 적어 주세요");$i("pfn").focus();return;}if(g&&!/^\d+$/.test(g)){toast("단백질은 숫자로 적어 주세요");$i("pfp").focus();return;}pfEdit(function(D){D.m[PF.a].push([n,pfNum(g,300)]);});PF.a=-1;}
-  renderSet();
+  renderFood();
 });
+/* 내 정보의 도움말 화면 */
+function helpHtml(){
+  var h=pfHead("도움말")+'<div class="h2">손가락으로 지도 움직이는 법</div><p class="small" style="margin-top:0"><b>길게 누르기</b> 그 자리를 내 장소로 저장<br><b>두 번 톡톡</b> 확대<br><b>두 번째에 누른 채 위아래로 밀기</b> 한 손으로 확대·축소<br><b>두 손가락으로 톡</b> 축소<br><b>박스를 길게 누르기</b> 바로 상세 기록 열기</p><div class="h2">지도에 그린 선</div><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div><div class="h2">박스 목록 안내</div>'+CFG.guide;
+  if(fbOn)h+=(spPriv().replace("개인정보 안내","맛집 나눔 개인정보 안내")+bdPriv()).replace(/<details[^>]*><summary>(.*?)<\/summary>/g,'<div class="h2">$1</div>').replace(/<\/details>/g,"");
+  return '<div class="hlp">'+h+'<div class="h2">저작권 · 자료 출처</div><p>이 앱의 코드, 디자인, 로고와 직접 쓴 글은 허락 없이 복제하거나 배포할 수 없어요.</p><p>지도 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자. 박스 위치 Overture Maps, OpenStreetMap. 행정구역 경계 통계청. 글꼴 Pretendard, Black Han Sans(SIL OFL).</p><p>박스 이름과 상표는 각 주인의 것이에요. 박스 로고는 그 박스를 알아보기 위해 보여줘요. CrossFit은 CrossFit, LLC의 상표이고, 이 앱은 CrossFit 공식 앱이 아니에요. 이용자가 올린 글과 사진의 권리는 올린 사람에게 있어요.</p></div>';
+}
 function renderSet(){
-  var pv=SETV==="pro"||SETV==="food",n0=$i("pfn"),k0=pv&&n0?[n0.value,$i("pfp").value]:null;if(SETV==="food"&&proSt()<2||pv&&!proSt()){SETV="me";pv=false;}
+  if(SETV==="pro"&&!proSt())SETV="me";var pv=SETV==="pro"||SETV==="help";
   $i("v-set").classList.toggle("sub",pv);
-  if(pv){$i("sbody").innerHTML=SETV==="food"?foodHtml():proHtml();if(k0&&$i("pfn")){$i("pfn").value=k0[0];$i("pfp").value=k0[1];}return;}
+  if(pv){if(!document.querySelector(".dkr.dg"))$i("sbody").innerHTML=SETV==="pro"?proHtml():helpHtml();return;}
   if(SETV==="ev")evSee();
   var sb=$i("sbody"),sg='<div class="seg3 n2 evt" role="group" aria-label="내 정보에서 볼 것"><button data-act="setv" data-v="me" aria-pressed="'+(SETV==="me")+'">내 정보</button><button data-act="setv" data-v="ev" aria-pressed="'+(SETV==="ev")+'"'+(evNew()?' class="has"':'')+'>이벤트</button></div>';
   if(SETV==="ev"){sb.innerHTML=sg+evHtml();admDot();return;}
-  var tm=themeOf(),h=sg+'<div id="me1">'+meTop()+'</div><div class="h2">화면 밝기</div><div class="opt o3">'+[["light","밝게"],["dark","어둡게"],["auto","휴대폰 따라"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(tm===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
+  var h=sg+'<div id="me1">'+meTop()+'</div>';
   h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">'+(ACCT.on?'기록은 내 계정에 저절로 저장돼요. 따로 보관하고 싶으면 복사해 두세요.':'기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.')+'</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
-  h+='<div class="h2">상세 지도</div><div class="opt"><button data-act="tiles" data-v="1" aria-pressed="'+TL.on+'">켜기</button><button data-act="tiles" data-v="0" aria-pressed="'+(!TL.on)+'">끄기</button></div><p class="small">켜면 확대할 때 길·건물과 학교·관공서 같은 주요 장소 이름이 백지도 위에 나와요. 산·강·가게 이름은 넣지 않았어요. 인터넷이 필요해요. '+(!TL.on?'지금은 꺼져 있어요.':TL.state==="ok"?'지금 사용 중이에요.':TL.state==="fail"?'지금은 바깥 지도를 불러올 수 없어서, 앱에 들어 있는 국도·철도 지도를 보여줘요. (인터넷이 안 되거나, 미리보기처럼 외부 지도를 막는 화면이에요.)':'불러오는 중이에요.')+' 지도 자료 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자.</p>';
-  h+='<div class="cardp" style="margin-top:12px"><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div></div>';
-  h+='<div class="h2">도움말</div><details class="cardp pv"><summary>손가락으로 지도 움직이는 법</summary><p class="small" style="margin-top:0"><b>길게 누르기</b> 그 자리를 내 장소로 저장<br><b>두 번 톡톡</b> 확대<br><b>두 번째에 누른 채 위아래로 밀기</b> 한 손으로 확대·축소<br><b>두 손가락으로 톡</b> 축소<br><b>박스를 길게 누르기</b> 바로 상세 기록 열기</p></details>';
-  h+='<details class="cardp pv" style="margin-top:10px"><summary>박스 목록 안내</summary>'+CFG.guide+'</details>';
-  h+='<details class="cardp pv" style="margin-top:10px"><summary>저작권 · 자료 출처</summary><p>이 앱의 코드, 디자인, 로고와 직접 쓴 글은 허락 없이 복제하거나 배포할 수 없어요.</p><p>지도 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자. 박스 위치 Overture Maps, OpenStreetMap. 행정구역 경계 통계청. 글꼴 Pretendard, Black Han Sans(SIL OFL).</p><p>박스 이름과 상표는 각 주인의 것이에요. 박스 로고는 그 박스를 알아보기 위해 보여줘요. CrossFit은 CrossFit, LLC의 상표이고, 이 앱은 CrossFit 공식 앱이 아니에요. 이용자가 올린 글과 사진의 권리는 올린 사람에게 있어요.</p></details>';
-  if(fbOn)h+='<div class="cardp" style="margin-top:10px">'+spPriv()+bdPriv()+'</div>';
-  h+=proCard()+'<div id="me2">'+meEnd()+'</div>';
+  h+=proCard()+'<button class="mer" data-pf="help" style="margin-top:28px"><b>도움말</b><span>›</span></button><div id="me2">'+meEnd()+'</div>';
   h+='<p class="small"><span id="cpr" style="display:inline-block;padding:12px 0 2px">© 2026 DROP IN THE BOX. All rights reserved.</span><br><span id="apv" style="display:inline-block;padding:12px 24px 12px 0">앱 버전 '+APPV+(admDot()?' <i class="nw">새 글이나 신고</i>':'')+'</span></p>';
   document.getElementById("sbody").innerHTML=h;
 }
@@ -2503,7 +2548,7 @@ document.addEventListener("input",function(e){
 function acApply(){
   var r=ld("cfdi2:rec",{})||{};Object.keys(rec).forEach(function(k){delete rec[k];});Object.keys(r).forEach(function(k){rec[k]=r[k];});
   custom.length=0;(ld("cfdi3:custom",[])||[]).forEach(function(c){custom.push(c);});
-  my.list=(ld("cfdi3:places",[])||[]).map(my.clean).filter(Boolean);cal.list=(ld("cfdi3:log",[])||[]).map(cal.clean).filter(Boolean);QRM=ld("cfdi3:qr",{})||{};
+  my.list=(ld("cfdi3:places",[])||[]).map(my.clean).filter(Boolean);cal.list=(ld("cfdi3:log",[])||[]).map(cal.clean).filter(Boolean);QRM=ld("cfdi3:qr",{})||{};dockDraw();
   cal.paint=cal.cleanPaint(ld("cfdi3:paint",{}));cal.mark=cal.cleanMark(ld("cfdi3:mark",{}));cal.st=cal.cleanSt(ld("cfdi3:stamp",{}));cal.kit=cal.cleanKit(ld("cfdi3:stkit",{}));stIx();var g=+ld("cfdi3:goal",3);if(g>=1&&g<=7)cal.goal=Math.floor(g);
   stats();paint();drawMap();uiRefresh();
 }
@@ -2524,7 +2569,7 @@ function mbHtml(){
   return '<details class="mb"><summary class="eam">회원 '+MB.length+'명</summary>'+(MB.map(function(o){var b=o.b&&boxById(String(o.b));return '<div class="eat sp"><div><b>'+esc(o.nk)+(o.ban?' <em>글쓰기 막힘</em>':'')+'</b><small>'+esc(b?b.n+" · ":"")+esc(String(o.at).slice(0,10))+' 가입</small><p class="eb"><button data-me="'+(o.ban?"munban":"mban")+'" data-v="'+esc(o.d)+'">'+(o.ban?"글쓰기 풀기":"글쓰기 막기")+'</button></p></div></div>';}).join("")||'<p class="ean">아직 회원이 없어요</p>')+'</details>';
 }
 function uiRefresh(){
-  if(tab==="list")renderList();else if(tab==="rec")renderRec();else if(tab==="cal")renderCal();else if(tab==="map")renderNear();
+  if(tab==="list")renderList();else if(tab==="rec")renderRec();else if(tab==="cal")renderCal();else if(tab==="map")renderNear();else if(tab==="food")renderFood();else if(tab==="set"&&SETV==="pro")renderSet();
 }
 
 /* ---------- 입력 ---------- */
@@ -3715,7 +3760,7 @@ document.addEventListener("click",function(e){
   else if(act==="del"){CFG.delCustom(id);hidePlace();closeSheet();stats();paint();drawMap();toast("지웠어요");}
   else if(act==="save"){saveForm();}
   else if(act==="cancel"){closeSheet();}
-  else if(act==="theme"){try{localStorage.setItem("app:theme",t.getAttribute("data-v"));}catch(_){}[].forEach.call(t.parentNode.children,function(x){x.setAttribute("aria-pressed",String(x===t));});themeOn();}
+
   else if(act==="hero")bjOpen();
   else if(act==="setv"){var im=$i("imp"),iv=im&&im.value;if(im)SIMP=iv;SETV=t.getAttribute("data-v");renderSet();$i("v-set").scrollTop=0;if(SIMP&&$i("imp"))$i("imp").value=SIMP;im=document.querySelector('.evt [aria-pressed="true"]');if(im)im.focus({preventScroll:true});}
   else if(act==="rmd"){recMD=t.getAttribute("data-v");renderRec();var rb=document.querySelector('.rsw [aria-pressed="true"]');if(rb)rb.focus({preventScroll:true});}
@@ -3732,9 +3777,6 @@ document.addEventListener("click",function(e){
     if(navigator.share){navigator.share({title:b.n,text:txt}).catch(function(){});}
     else{try{navigator.clipboard.writeText(txt).then(function(){toast("박스 정보를 복사했어요");},function(){toast(b.n);});}catch(_){toast(b.n);}}
   }
-  else if(act==="tiles"){TL.on=t.getAttribute("data-v")==="1";try{localStorage.setItem("app:tiles",TL.on?"1":"0");}catch(_){}
-    if(TL.on){if(TL.state==="fail")TL.state="unknown";tileProbe();}
-    var lv=TL.live();MAXZ=lv?TL.zFor(TL.maxn):TL.oldMax;if(z>MAXZ)z=MAXZ;useGeo(lv);apply();renderSet();}
 });
 document.addEventListener("keydown",function(e){if(e.target.id==="feelt"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();feelTxt=e.target.value;feelAdd(e.target.getAttribute("data-id"));}});
 document.addEventListener("input",function(e){
@@ -4005,7 +4047,7 @@ var PX=(function(){
 })();
 var TL={on:true,state:"unknown",at:document.getElementById("attr"),pool:{},need:{},oldMax:MAXZ,
   url:"",items:[],f:0,moveT:0,getT:0,wait:0,maxn:18,f0:CFG.cc==="us"?9.4:10.4,f1:CFG.cc==="us"?10.2:11.2,cap:CFG.cc==="us"?15:14,alpha:0};
-try{TL.on=localStorage.getItem("app:tiles")!=="0";}catch(e){}
+
 function lg2(v){return Math.log(v)/Math.LN2;}
 TL.live=function(){return TL.on&&TL.state==="ok";};
 TL.ppd=function(lon,lat){var a=PX.proj(lon,lat),b=PX.proj(lon+.01,lat);return Math.hypot(b[0]-a[0],b[1]-a[1])/.01;};
@@ -4124,7 +4166,7 @@ stats();
 if(window.ResizeObserver)new ResizeObserver(function(){measure();}).observe(vp);else window.addEventListener("resize",measure);
 measure();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawMap();});
-admDot();admPeek();bdPeek();nearStart();bdLinked();navq();
+dockDraw();admDot();admPeek();bdPeek();nearStart();bdLinked();navq();
 /* 휴대폰 카메라로 박스의 QR을 찍고 들어왔을 때 */
 (function(){
   var q=/[?&]qr=(b\d+-[a-z0-9]+)(?:&|$)/i.exec(location.search);if(!q)return;

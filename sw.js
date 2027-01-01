@@ -1,5 +1,5 @@
 /* 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커 */
-var V="dropin-v149";
+var V="dropin-v150";
 var CORE=["./","index.html","box.html","box-us.html","street.js","geo.js","data.js","names-ko.js","promo.js","event.js","eats.js","fb.js","acct.js","login.html","shutter.js","terms.html","privacy.html","dropin.js","boxinfo.js","insta.js","qr.js","jsqr.js","logos/b235.webp","logos/b235-l.webp","logos/b235-p.webp","logos/b235-c.webp",
   "logos/b2.webp","logos/b2-l.webp","logos/b2-p.webp","logos/b2-c.webp",
   "logos/b28.webp","logos/b28-l.webp","logos/b28-p.webp","logos/b28-c.webp",
@@ -38,6 +38,10 @@ self.addEventListener("fetch",function(e){
   }
   if(/\/fonts\/[pk]\d+\.woff2$/.test(u.pathname)){ /* 글꼴은 바뀌지 않으니 앱 버전과 따로 저장해 두고 계속 씀 */
     e.respondWith(caches.open("font-1").then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res;});});}));
+    return;
+  }
+  if(/\/food\/\w+\.txt$/.test(u.pathname)){ /* 음식 자료는 커서 앱 버전과 따로 저장. 자료를 바꾸면 box.html의 FDV와 아래 이름을 같이 올림 */
+    e.respondWith(caches.open("food-1").then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res;});});}));
     return;
   }
   /* 앱 파일: 이 버전의 저장본을 쓰고, 없을 때만 인터넷에서 받음 (버전이 섞이지 않게) */

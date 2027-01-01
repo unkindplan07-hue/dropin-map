@@ -634,7 +634,7 @@ body.hs.hk #hdr{padding-bottom:calc(var(--kb,0px) + 78px)}body.hs.hk .trow{botto
     <div id="v-list" role="region" aria-label="박스 목록"><div id="lscr"><div class="lin"><p class="sub" id="lsub"></p><div id="lad"></div><div id="lbody"></div></div></div></div>
     <div class="topbar">
       <div class="trow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="q" id="q" type="search" placeholder="박스 이름이나 동네" autocomplete="off" enterkeyhint="search" aria-label="검색"></label><button id="regb" aria-expanded="false" aria-controls="fpan"><span id="regt">필터</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17.500 8H20M4 16h2.500M11 16h9"/><circle cx="15.200" cy="8" r="2.200"/><circle cx="8.800" cy="16" r="2.200"/></svg></button></div>
-      <div id="mode" role="group" aria-label="무엇을 찾을까요"><button data-m="box" aria-pressed="true">박스</button><button data-m="food" aria-pressed="false">맛집</button><button data-near="d" aria-pressed="false">드랍인 정보 있는 곳</button></div>
+      <div id="mode" role="group" aria-label="무엇을 찾을까요"><button data-m="box" aria-pressed="true">박스</button><button data-m="food" aria-pressed="false">맛집</button></div>
       <div id="fpan" hidden><b>보기</b><div class="pills" id="seg" role="group" aria-label="보기"><button data-f="all" data-g="box" aria-pressed="true">전체</button><button data-f="d" data-g="box" aria-pressed="false">드랍인 정보</button><button data-f="v" data-g="box" aria-pressed="false">다녀옴</button><button data-f="w" data-g="box" aria-pressed="false">가고싶어요</button><button data-f="n" data-g="box" aria-pressed="false">아직</button><button data-f="p" data-g="food" aria-pressed="false">내 장소</button></div><b>지역</b>
       <div class="regs" id="chips" role="group" aria-label="지역 고르기"></div></div>
     </div>
@@ -743,7 +743,7 @@ var flt="all",qs="",sel=null,addMode=false,clusters=[],activeSd=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function short(n){return n.replace(/^CrossFit\s+/i,"").replace(/\s+CrossFit$/i,"").replace(/^CrossFit$/i,n);}
 /* ---------- 검색: 박스 이름만 (영어·한글). 띄어쓰기와 대소문자는 상관없음 ---------- */
-var hayC={},APPV="148";
+var hayC={},APPV="149";
 function squash(t){return String(t).toLowerCase().replace(/[\s\-_.,·()'’&]+/g,"");}
 function hay(b){
   var key=b.id+"|"+b.n;if(hayC[key])return hayC[key];
@@ -1349,7 +1349,7 @@ var NVI=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.u
 function navTops(){return [
   [!$i("bdmn").hidden,bdmOff],[!$i("pmn").hidden,pmOff],[!$i("fpan").hidden,function(){openRegs(false);}],
   [bjzOn(),function(){$i("bjz").hidden=true;}],[!!RP&&!RP.w,rpEnd],[!!QC,qcShut],[!!QR,qrShut],[!!VC,vcShut],[!!pbox,navPop],[!$i("stm").hidden,stmOff],[ST.o,function(){stOpt(false);}],[!!SK,skShut],
-  [tab==="set"&&(SETV==="pro"||SETV==="help"),function(){pfGo("me");}],[tab==="bd"&&BD.so,function(){bdFindOn(false);}],[DS,dsEnd],[sheet.classList.contains("show"),closeSheet],
+  [tab==="set"&&SETV!=="me"&&SETV!=="ev",function(){pfGo("me");}],[tab==="bd"&&BD.so,function(){bdFindOn(false);}],[DS,dsEnd],[sheet.classList.contains("show"),closeSheet],
   [tab==="map"&&NP==="max",function(){setNP("mid");}],[tab==="list"||tab!=="map"&&!NVI,function(){setTab("map");}]].filter(function(x){return x[0];});}
 function navD(){return navTops().length+(pbox?NVP.length:0);}
 function navOne(){var x=navTops()[0];if(x)x[1]();navq();}
@@ -2426,13 +2426,13 @@ function foodHtml(){
       (o?'<form data-pff="food"><input id="pfn" maxlength="30" autocomplete="off" placeholder="먹은 것" aria-label="먹은 것"><input id="pfp" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="단백질" aria-label="단백질 g, 몰라도 돼요"><button>넣기</button></form>'+(q.length?'<div class="pfq" role="group" aria-label="전에 먹은 것 다시 넣기">'+q.map(function(f,j){return '<button data-pf="q" data-v="'+j+'">'+esc(f[0])+(f[1]?" "+f[1]+"g":"")+'</button>';}).join("")+'</div>':'<p class="small" style="margin:10px 0 0">단백질은 몰라도 돼요. 비워 두면 이름만 적혀요.</p>'):'')+'</section>';});
   return h+'<div class="pfg"><b>물 '+D.w+'잔</b><div><button class="pfi" data-pf="w" data-v="-1" aria-label="물 한 잔 빼기"'+(D.w?'':' disabled')+'>−</button><button class="pfi" data-pf="w" data-v="1" aria-label="물 한 잔 더하기">+</button></div></div>';
 }
-function pfGo(v){var im=$i("imp"),w=SETV;if(im)SIMP=im.value;SETV=v;renderSet();$i("v-set").scrollTop=0;if(v==="me"){if(SIMP&&$i("imp"))$i("imp").value=SIMP;var c=document.querySelector(w==="help"?'[data-pf="help"]':".pro");if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true});}}else{var b=document.querySelector(".pfh button");if(b)b.focus({preventScroll:true});}navq();}
+function pfGo(v){var w=SETV,c;SETV=v;renderSet();$i("v-set").scrollTop=0;if(v==="me"){c=document.querySelector(w==="pro"||w==="me"?".pro":'[data-pf="'+w+'"]');if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true});}}else{c=document.querySelector(".pfh button");if(c)c.focus({preventScroll:true});}navq();}
 document.addEventListener("click",function(e){
   var c=e.target.closest&&e.target.closest("#cpr");
   if(c){clearTimeout(PF.t);PF.t=setTimeout(function(){PF.n=0;},1500);if(++PF.n<5)return;PF.n=0;var on=proSt();
     if(!confirm(on?"프로 모드 시험을 이 휴대폰에서 끌까요? 적어 둔 식단은 지워지지 않아요.":"이 휴대폰에서 프로 모드를 시험해 볼까요? 돈은 내지 않아요."))return;proSet(on?0:1);dockDraw();pfGo("me");toast(on?"프로 모드 시험을 껐어요":"프로 모드 칸이 생겼어요");return;}
   var t=e.target.closest&&e.target.closest("[data-pf]"),k,v,f,y;if(!t||t.disabled)return;k=t.getAttribute("data-pf");v=t.getAttribute("data-v");
-  if(k==="me"||k==="pro"||k==="help"){pfGo(k);return;}
+  if(k==="me"||k==="pro"||k==="help"||k==="move"){pfGo(k);return;}
   if(k==="go"){proSet(2);dockDraw();pfGo("pro");toast("아래 독에 식단이 생겼어요");return;}
   if(k==="tab"||k==="ad"){y=t.getAttribute("aria-checked")!=="true";t.setAttribute("aria-checked",y);dkSave(function(d){if(k==="ad")d.ad=y?0:1;else d.x=d.x.filter(function(q){return q!==v;}).concat(y?[]:[v]);});return;}
   if(k==="stop"){if(confirm("프로 모드 시험을 끝낼까요? 적어 둔 식단은 지워지지 않아요.")){proSet(1);dockDraw();pfGo("me");}return;}
@@ -2451,6 +2451,8 @@ document.addEventListener("submit",function(e){
   else{n=$i("pfn").value.trim();g=$i("pfp").value.trim().replace(/\s*g$/i,"");if(!n){toast("먹은 것을 적어 주세요");$i("pfn").focus();return;}if(g&&!/^\d+$/.test(g)){toast("단백질은 숫자로 적어 주세요");$i("pfp").focus();return;}pfEdit(function(D){D.m[PF.a].push([n,pfNum(g,300)]);});PF.a=-1;}
   renderFood();
 });
+/* 내 정보의 기록 옮기기 화면 */
+function moveHtml(){return pfHead("기록 옮기기")+'<p class="small" style="margin-top:18px">'+(ACCT.on?'기록은 내 계정에 저절로 저장돼요. 따로 보관하고 싶으면 복사해 두세요.':'기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.')+'</p><div class="row" style="margin-bottom:28px"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div>';}
 /* 내 정보의 도움말 화면 */
 function helpHtml(){
   var h=pfHead("도움말")+'<div class="h2">손가락으로 지도 움직이는 법</div><p class="small" style="margin-top:0"><b>길게 누르기</b> 그 자리를 내 장소로 저장<br><b>두 번 톡톡</b> 확대<br><b>두 번째에 누른 채 위아래로 밀기</b> 한 손으로 확대·축소<br><b>두 손가락으로 톡</b> 축소<br><b>박스를 길게 누르기</b> 바로 상세 기록 열기</p><div class="h2">지도에 그린 선</div><div class="lg"><i style="background:'+MC.main+'"></i>국도·주요 도로</div><div class="lg"><i style="background:'+MC.road+'"></i>그 밖의 길</div><div class="lg"><i class="dash"></i>철도</div><div class="h2">박스 목록 안내</div>'+CFG.guide;
@@ -2458,15 +2460,14 @@ function helpHtml(){
   return '<div class="hlp">'+h+'<div class="h2">저작권 · 자료 출처</div><p>이 앱의 코드, 디자인, 로고와 직접 쓴 글은 허락 없이 복제하거나 배포할 수 없어요.</p><p>지도 © OpenFreeMap, © OpenMapTiles, © OpenStreetMap 기여자. 박스 위치 Overture Maps, OpenStreetMap. 행정구역 경계 통계청. 글꼴 Pretendard, Black Han Sans(SIL OFL).</p><p>박스 이름과 상표는 각 주인의 것이에요. 박스 로고는 그 박스를 알아보기 위해 보여줘요. CrossFit은 CrossFit, LLC의 상표이고, 이 앱은 CrossFit 공식 앱이 아니에요. 이용자가 올린 글과 사진의 권리는 올린 사람에게 있어요.</p></div>';
 }
 function renderSet(){
-  if(SETV==="pro"&&!proSt())SETV="me";var pv=SETV==="pro"||SETV==="help";
+  if(SETV==="pro"&&!proSt())SETV="me";var pv=SETV!=="me"&&SETV!=="ev",im=$i("imp");if(im)SIMP=im.value;
   $i("v-set").classList.toggle("sub",pv);
-  if(pv){if(!document.querySelector(".dkr.dg"))$i("sbody").innerHTML=SETV==="pro"?proHtml():helpHtml();return;}
+  if(pv){if(!document.querySelector(".dkr.dg"))$i("sbody").innerHTML=SETV==="pro"?proHtml():SETV==="move"?moveHtml():helpHtml();if(SETV==="move"&&SIMP)$i("imp").value=SIMP;return;}
   if(SETV==="ev")evSee();
   var sb=$i("sbody"),sg='<div class="seg3 n2 evt" role="group" aria-label="내 정보에서 볼 것"><button data-act="setv" data-v="me" aria-pressed="'+(SETV==="me")+'">내 정보</button><button data-act="setv" data-v="ev" aria-pressed="'+(SETV==="ev")+'"'+(evNew()?' class="has"':'')+'>이벤트</button></div>';
   if(SETV==="ev"){sb.innerHTML=sg+evHtml();admDot();return;}
   var h=sg+'<div id="me1">'+meTop()+'</div>';
-  h+='<div class="h2">기록 옮기기</div><div class="cardp"><p class="small" style="margin-top:0">'+(ACCT.on?'기록은 내 계정에 저절로 저장돼요. 따로 보관하고 싶으면 복사해 두세요.':'기록은 이 휴대폰에만 저장돼요. 다른 기기로 옮기거나 백업하려면 복사해서 붙여넣으세요.')+'</p><div class="row"><button class="btn" data-act="exp">기록 복사</button></div><label class="fld">불러올 기록 붙여넣기<textarea id="imp" rows="2" placeholder="복사한 기록을 여기에 붙여넣기"></textarea></label><div class="row"><button class="btn" data-act="imp">불러오기</button></div></div>';
-  h+=proCard()+'<button class="mer" data-pf="help" style="margin-top:28px"><b>도움말</b><span>›</span></button><div id="me2">'+meEnd()+'</div>';
+  h+=proCard()+'<button class="mer" data-pf="move" style="margin-top:28px"><b>기록 옮기기</b><span>›</span></button><button class="mer" data-pf="help"><b>도움말</b><span>›</span></button><div id="me2">'+meEnd()+'</div>';
   h+='<p class="small"><span id="cpr" style="display:inline-block;padding:12px 0 2px">© 2026 DROP IN THE BOX. All rights reserved.</span><br><span id="apv" style="display:inline-block;padding:12px 24px 12px 0">앱 버전 '+APPV+(admDot()?' <i class="nw">새 글이나 신고</i>':'')+'</span></p>';
   document.getElementById("sbody").innerHTML=h;
 }
@@ -2718,7 +2719,7 @@ function importRec(){
   if(Array.isArray(o.goals))sv("cfdi3:goals",ld("cfdi3:goals",[]).filter(function(g){return !o.goals.some(function(q){return q&&g&&q.id===g.id;});}).concat(o.goals));
   if(Array.isArray(o.topics))sv("cfdi3:topics",o.topics);
   if(o.food)sv("cfdi3:food",Object.assign(pfAll(),pfClean(o.food)));
-  saveCal();saveMy();saveRec();sv("cfdi3:custom",custom);stats();paint();drawMap();toast(n+"개 기록을 불러왔어요");mineSheet();
+  saveCal();saveMy();saveRec();sv("cfdi3:custom",custom);stats();paint();drawMap();el.value="";toast(n+"개 기록을 불러왔어요");mineSheet();
 }
 document.getElementById("zf").onclick=goHome;
 document.getElementById("seg").addEventListener("click",function(e){
@@ -3762,7 +3763,7 @@ document.addEventListener("click",function(e){
   else if(act==="cancel"){closeSheet();}
 
   else if(act==="hero")bjOpen();
-  else if(act==="setv"){var im=$i("imp"),iv=im&&im.value;if(im)SIMP=iv;SETV=t.getAttribute("data-v");renderSet();$i("v-set").scrollTop=0;if(SIMP&&$i("imp"))$i("imp").value=SIMP;im=document.querySelector('.evt [aria-pressed="true"]');if(im)im.focus({preventScroll:true});}
+  else if(act==="setv"){SETV=t.getAttribute("data-v");renderSet();$i("v-set").scrollTop=0;var im=document.querySelector('.evt [aria-pressed="true"]');if(im)im.focus({preventScroll:true});}
   else if(act==="rmd"){recMD=t.getAttribute("data-v");renderRec();var rb=document.querySelector('.rsw [aria-pressed="true"]');if(rb)rb.focus({preventScroll:true});}
   else if(act==="exp"){exportRec(t);}
   else if(act==="imp"){importRec();}
@@ -3789,7 +3790,6 @@ document.addEventListener("input",function(e){
 var MD="box",nearT=0,nearK="",NPB="",PST=false,FN={all:"전체",d:"드랍인 정보",v:"다녀옴",w:"가고싶어요",n:"아직",p:"내 장소",s:"전체"},NE=document.getElementById("near");
 function modeDraw(){
   [].forEach.call(document.querySelectorAll("#mode [data-m]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===MD));});
-  var db=document.querySelector('#mode [data-near="d"]');db.hidden=MD==="food";db.setAttribute("aria-pressed",String(flt==="d"));
   [].forEach.call(document.querySelectorAll("#seg button"),function(b){b.hidden=b.getAttribute("data-g")!==MD;});
   qi.placeholder=MD==="food"?"맛집 이름으로 찾기":"박스 이름이나 동네";
 }
@@ -3900,7 +3900,6 @@ document.getElementById("loc").onclick=function(){if(DS)dsEnd();getMe(flyMe);};
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-near]");if(!t)return;var k=t.getAttribute("data-near"),o;
   if(k==="loc"){if(DS)dsEnd();getMe(flyMe);}
-  else if(k==="d"){document.querySelector('#seg [data-f="'+(flt==="d"?"all":"d")+'"]').click();if(NP==="min")setNP("mid");}
   else if(k==="list"){qi.blur();setTab("list");}
   /* 검색 결과를 누르면 지도가 그곳으로 가고 카드가 뜸. 카드를 닫아도 지도가 보이게 목록은 접어 둠 */
   else if(k==="go"||k==="gomy"){o=t.getAttribute("data-id");if(DS)dsEnd();qi.blur();openRegs(false);setNP("min");if(k==="go"){o=boxById(o);if(o)select(o,true);}else{o=my.list.filter(function(p){return p.id===o;})[0];if(o)showMy(o,true);}}

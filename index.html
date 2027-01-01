@@ -41,7 +41,7 @@ noscript a{position:absolute;left:0;right:0;bottom:60px;text-align:center;font:7
   requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add("knock");setTimeout(function(){shown=1;both();},550);setTimeout(go,1600);});});
   setTimeout(go,4000);
   /* 보는 동안 지도 파일을 미리 받아 둠 */
-  Promise.all(["box.html","shutter.js","fonts/fonts.css","street.js","geo.js","data.js","names-ko.js","promo.js","eats.js","fb.js","acct.js","login.html","dropin.js","insta.js"].map(function(u){return fetch(u).then(function(r){return r.arrayBuffer();}).catch(function(){});})).then(function(){got=1;both();});
+  Promise.all(["box.html","shutter.js","fonts/fonts.css","street.js","geo.js","data.js","names-ko.js","promo.js","event.js","eats.js","fb.js","acct.js","login.html","dropin.js","insta.js"].map(function(u){return fetch(u).then(function(r){return r.arrayBuffer();}).catch(function(){});})).then(function(){got=1;both();});
   try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener("controllerchange",function(){try{sessionStorage.setItem("app:nointro","1");}catch(_){}});}catch(_){}
 })();
 </script>

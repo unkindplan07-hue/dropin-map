@@ -112,7 +112,7 @@ var ACCT=(function(){
   /* ---------- 기록 저장 users/{uid}/data/{묶음} ----------
      기록을 {묶음:{이름:값}}으로 나눠, 지난번에 맞춘 상태(cfdi3:base)와 견주어 바뀐 것만 합침.
      그래서 두 기기에서 따로 고쳐도 서로 지우지 않고, 지운 것은 지운 대로 전해짐 */
-  var MAPS=["pub","kept","bdv","bdhid","skill","stamp","stkit","qr"],ONE=["goal","goals","topics","bjseen"],
+  var MAPS=["pub","kept","bdv","bdhid","skill","stamp","stkit","qr","food"],ONE=["goal","goals","topics","bjseen"],
     RK=["cfdi2:rec","cfdi3:custom","cfdi3:places","cfdi3:log","cfdi3:paint","cfdi3:mark","cfdi3:nick","cfdi3:draft","cfdi3:bdmy","cfdi3:base"].concat(MAPS.concat(ONE).map(function(k){return "cfdi3:"+k;}));
   function hash(s){if(s===undefined)return undefined;var a=5381,b=52711,i=s.length,c;while(i--){c=s.charCodeAt(i);a=a*33^c;b=b*33^c;}return (a>>>0).toString(36)+(b>>>0).toString(36);}
   function read(g){
